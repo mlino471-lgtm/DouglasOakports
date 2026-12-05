@@ -1,62 +1,21 @@
 import { Link } from "@tanstack/react-router";
-
-const REPAIRS = [
-  {
-    model: "Oakley Juliet X-Metal",
-    desc: "Troca de lentes Fire Iridium + pinos centrais",
-    time: "2 dias úteis",
-    image: "/images/product-juliet.jpg",
-    servico: "troca_lentes",
-  },
-  {
-    model: "Bancada de Precisão",
-    desc: "Reaperto Torx, alinhamento e limpeza ultrassônica",
-    time: "Mesmo dia",
-    image: "/images/workshop-repair.jpg",
-    servico: "limpeza_polimento",
-  },
-  {
-    model: "Ray-Ban Wayfarer",
-    desc: "Polimento de acetato + lentes polarizadas novas",
-    time: "1 dia útil",
-    image: "/images/product-wayfarer.jpg",
-    servico: "reforma_pintura",
-  },
-  {
-    model: "Oakley Radar EV",
-    desc: "Lente Prizm Road + kit Unobtainium completo",
-    time: "Mesmo dia",
-    image: "/images/product-radar.jpg",
-    servico: "borrachas_unobtainium",
-  },
-  {
-    model: "Ray-Ban Aviator",
-    desc: "Solda fina na ponte + troca de plaquetas",
-    time: "2 dias úteis",
-    image: "/images/product-aviator.jpg",
-    servico: "solda_armacao",
-  },
-  {
-    model: "Oakley Holbrook",
-    desc: "Substituição de lentes Prizm Ruby + parafusos",
-    time: "1 dia útil",
-    image: "/images/product-holbrook.jpg",
-    servico: "troca_lentes",
-  },
-];
+import { useSiteContent } from "@/lib/site-content";
 
 export function RecentRepairs() {
+  const { content } = useSiteContent();
+  const rr = content.recentRepairs;
+
+  if (!rr.enabled || rr.items.length === 0) return null;
+
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-16 md:px-8">
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-widest text-primary">Oficina em Ribeirão Preto</p>
-          <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">
-            Reformas e serviços recentes
-          </h2>
+          <p className="text-xs uppercase tracking-widest text-primary">{rr.kicker}</p>
+          <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">{rr.title}</h2>
         </div>
         <a
-          href="https://www.instagram.com/douglasoakports"
+          href={content.business.instagram}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden text-sm font-semibold text-primary hover:underline sm:inline"
@@ -65,9 +24,9 @@ export function RecentRepairs() {
         </a>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {REPAIRS.map((r) => (
+        {rr.items.map((r, idx) => (
           <article
-            key={r.model}
+            key={`${r.model}-${idx}`}
             className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border metal-plate"
           >
             <img

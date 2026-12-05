@@ -165,7 +165,7 @@
 }
 
 select {
-  line-height: 1.25;
+  line-height: normal;
 }
 
 @layer base {

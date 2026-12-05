@@ -480,6 +480,20 @@ export const adminUpsertCouponFn = createServerFn({ method: "POST" })
     return { coupon, campaignRecipients };
   });
 
+export const adminDeleteCouponFn = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ code: z.string().min(1) }))
+  .handler(async ({ data }) => {
+    const { getDb } = await import("@/server/db.server");
+    const { requireAdminUser } = await import("@/server/auth.server");
+
+    requireAdminUser();
+    const db = getDb();
+    db.prepare("DELETE FROM coupons WHERE UPPER(code) = UPPER(?)").run(
+      data.code.trim(),
+    );
+    return { ok: true };
+  });
+
 export const adminListLeadsFn = createServerFn({ method: "GET" }).handler(
   async () => {
     const { getDb } = await import("@/server/db.server");

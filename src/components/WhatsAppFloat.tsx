@@ -1,7 +1,9 @@
 import { MessageCircle } from "lucide-react";
+import { useSiteContent } from "@/lib/site-content";
 
 export function WhatsAppFloat() {
-  const phone = "5516993862154";
+  const { content } = useSiteContent();
+  const phone = content.business.phoneRaw || "5516993862154";
   const msg = encodeURIComponent(
     "Olá Douglas! Vi o site e quero saber mais.",
   );

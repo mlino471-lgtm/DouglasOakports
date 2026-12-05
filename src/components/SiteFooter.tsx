@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
-import { BUSINESS } from "@/lib/site";
+import { useSiteContent } from "@/lib/site-content";
 
 function PaymentBadge({ label }: { label: string }) {
   return (
@@ -11,47 +11,49 @@ function PaymentBadge({ label }: { label: string }) {
 }
 
 export function SiteFooter() {
+  const { content } = useSiteContent();
+  const biz = content.business;
+  const waHref = `https://wa.me/${biz.phoneRaw}`;
+
   return (
     <footer className="mt-20 border-t border-border bg-card">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
           <Logo />
           <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
-            Especialistas em óculos e lentes Oakley, Ray-Ban, Prada e Carrera em{" "}
-            <strong className="text-foreground">Ribeirão Preto – SP</strong>. Manutenção
-            completa: troca de lentes, borrachas Unobtainium, parafusos, reformas de pintura e soldas X-Metal.
+            {biz.footerTagline}
           </p>
 
           <div className="mt-5 space-y-1.5 text-sm text-muted-foreground">
             <p className="flex items-start gap-2">
               <span aria-hidden="true">📍</span>
               <span>
-                {BUSINESS.address.street}
+                {biz.street}
                 <br />
-                {BUSINESS.address.city} – {BUSINESS.address.state}, CEP {BUSINESS.address.postalCode}
+                {biz.city} – {biz.state}, CEP {biz.postalCode}
               </span>
             </p>
             <p className="flex items-center gap-2">
               <span aria-hidden="true">📞</span>
-              <a href={`tel:+${BUSINESS.phoneRaw}`} className="hover:text-primary">
-                {BUSINESS.phone}
+              <a href={`tel:+${biz.phoneRaw}`} className="hover:text-primary">
+                {biz.phone}
               </a>
             </p>
             <p className="flex items-center gap-2">
               <span aria-hidden="true">✉️</span>
-              <a href={`mailto:${BUSINESS.email}`} className="hover:text-primary">
-                {BUSINESS.email}
+              <a href={`mailto:${biz.email}`} className="hover:text-primary">
+                {biz.email}
               </a>
             </p>
             <p className="flex items-center gap-2">
               <span aria-hidden="true">🏛️</span>
-              <span>CNPJ: {BUSINESS.cnpj}</span>
+              <span>CNPJ: {biz.cnpj}</span>
             </p>
           </div>
 
           <div className="mt-5 flex items-center gap-3">
             <a
-              href={BUSINESS.instagram}
+              href={biz.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -64,7 +66,7 @@ export function SiteFooter() {
               </svg>
             </a>
             <a
-              href={BUSINESS.facebook}
+              href={biz.facebook}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -75,7 +77,7 @@ export function SiteFooter() {
               </svg>
             </a>
             <a
-              href={BUSINESS.whatsapp}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -99,10 +101,10 @@ export function SiteFooter() {
           </ul>
 
           <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-foreground">
-            Horário (Ribeirão Preto)
+            Horário ({biz.city})
           </h4>
           <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-            {BUSINESS.hours.map((h) => (
+            {biz.hours.map((h) => (
               <li key={h.days} className="flex justify-between gap-3">
                 <span>{h.days}</span>
                 <span className="text-foreground">{h.time}</span>
@@ -146,7 +148,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted-foreground md:flex-row md:px-8">
-          <p>© {new Date().getFullYear()} Douglas Oakports. Todos os direitos reservados. · Ribeirão Preto – SP</p>
+          <p>© {new Date().getFullYear()} {biz.name}. Todos os direitos reservados. · {biz.city} – {biz.state}</p>
           <p>
             Ótica &amp; Oficina Especializada ·{" "}
             <Link to="/rastrear" className="underline hover:text-primary">

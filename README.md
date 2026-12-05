@@ -34,7 +34,11 @@ Plataforma completa de e-commerce, catálogo técnico, logística integrada Corr
   - **Itens no Carrinho (Carrinho Abandonado)**: sincroniza o carrinho no banco (`abandoned_carts`) e envia lembretes automáticos via worker em segundo plano (ou disparo manual no `/admin`)
   - **Promoções para Todos os Clientes**: disparo automático ao criar cupons/ofertas ou campanhas manuais para toda a base opt-in
 - **Painel Administrativo (`/admin`)**:
-  - **Dashboard**, **Produtos** (CRUD + estoque), **Pedidos** (com botão *Postar Correios*), **Oficina (OS)**, **E-mails & Marketing** (campanhas, carrinhos abandonados, Caixa de Saída HTML), **Correios & SMTP** (simulador oficial + configurações), **Cupons** e **Leads & Contatos**.
+  - Layout intuitivo com **menu lateral fixo**, **Atalhos Rápidos** no Dashboard e acesso direto à loja
+  - **Produtos (Gestão Completa)**: criar, editar todos os campos (preço, preço promocional com cálculo de `% OFF`, SKU, marca, categoria, descrição, badge, peso, dimensões, destaques e variantes de cor com seletor hexadecimal), duplicar, excluir, ativar/pausar, ajustar estoque com `−/+` inline e **enviar foto do computador ou escolher da galeria**
+  - **Editor Visual da Página Inicial (CMS Completo)**: edição ao vivo de todas as seções da home (`Hero`, `Barra de Promoções`, `Selos de Confiança`, `Antes & Depois`, `Categorias`, `Banners`, `Reparos Recentes`, `Avaliações`, `Perguntas Frequentes`) + dados da loja (`WhatsApp`, endereço, horários, redes sociais, texto do rodapé) com botão de restauração padrão
+  - **Cupons**: criar, editar, ativar/desativar, excluir cupons (percentual ou valor fixo, pedido mínimo, limite de usos) com prévia de desconto e opção de disparo de e-mail promocional
+  - **Pedidos** (com botão *Postar Correios*), **Oficina (OS)**, **E-mails & Marketing**, **Correios & SMTP** e **Leads & Contatos**.
 
 ---
 

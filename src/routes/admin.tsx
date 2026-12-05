@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   Bar,
@@ -10,8 +10,10 @@ import {
   YAxis,
 } from "recharts";
 import { toast } from "sonner";
+import { AdminCouponsPanel } from "@/components/admin/AdminCouponsPanel";
+import { AdminHomeEditorPanel } from "@/components/admin/AdminHomeEditorPanel";
+import { AdminProductsPanel } from "@/components/admin/AdminProductsPanel";
 import {
-  adminDeleteProductFn,
   adminGetMarketingDataFn,
   adminListCouponsFn,
   adminListLeadsFn,
@@ -26,8 +28,6 @@ import {
   adminTestSmtpFn,
   adminUpdateOrderStatusFn,
   adminUpdateRepairFn,
-  adminUpsertCouponFn,
-  adminUpsertProductFn,
   getAdminOverviewFn,
 } from "@/lib/api/admin.functions";
 import { getCurrentUserFn, loginFn, logoutFn } from "@/lib/api/auth.functions";
@@ -40,7 +40,6 @@ import {
 } from "@/lib/site";
 import type {
   AbandonedCart,
-  Brand,
   ContactMessage,
   Coupon,
   EmailLog,
@@ -49,7 +48,6 @@ import type {
   Order,
   OrderStatus,
   Product,
-  ProductCategory,
   RepairOrder,
   RepairStatus,
   SessionUser,
@@ -72,23 +70,13 @@ type OverviewData = Awaited<ReturnType<typeof getAdminOverviewFn>>;
 type AdminTab =
   | "dashboard"
   | "produtos"
+  | "pagina_inicial"
+  | "cupons"
   | "pedidos"
   | "oficina"
   | "marketing"
   | "correios"
-  | "cupons"
   | "leads";
-
-const IMAGE_PRESETS = [
-  { label: "Holbrook Prizm", url: "/images/product-holbrook.jpg" },
-  { label: "Juliet X-Metal", url: "/images/product-juliet.jpg" },
-  { label: "Radar EV", url: "/images/product-radar.jpg" },
-  { label: "Ray-Ban Aviator", url: "/images/product-aviator.jpg" },
-  { label: "Ray-Ban Wayfarer", url: "/images/product-wayfarer.jpg" },
-  { label: "Kit Lentes", url: "/images/product-lenses-kit.jpg" },
-  { label: "Hero Escuro", url: "/images/hero-glasses.jpg" },
-  { label: "Bancada Oficina", url: "/images/workshop-repair.jpg" },
-];
 
 function AdminPage() {
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -124,20 +112,6 @@ function AdminPage() {
     smtp_from: "Douglas Oakports <contato@douglasoakports.com.br>",
   });
   const [loadingData, setLoadingData] = useState(false);
-
-  const [prodSearch, setProdSearch] = useState("");
-  const [editingProduct, setEditingProduct] = useState<
-    (Partial<Product> & { notifyPromo?: boolean }) | null
-  >(null);
-  const [newCoupon, setNewCoupon] = useState({
-    code: "",
-    type: "percent" as "percent" | "fixed",
-    value: "10",
-    minOrder: "0",
-    maxUses: "100",
-    description: "",
-    notifyAllCustomers: true,
-  });
 
   const [promoForm, setPromoForm] = useState({
     title: "Semana Oakley & Lentes Ribeirão Preto",
@@ -220,89 +194,6 @@ function AdminPage() {
     }
   }
 
-  async function handleSaveProduct(e: FormEvent) {
-    e.preventDefault();
-    if (!editingProduct) return;
-    try {
-      await adminUpsertProductFn({
-        data: {
-          id: editingProduct.id,
-          name: editingProduct.name || "",
-          slug: editingProduct.slug,
-          brand: (editingProduct.brand || "Oakley") as Brand,
-          category: (editingProduct.category || "Óculos") as ProductCategory,
-          model: editingProduct.model || null,
-          sku: editingProduct.sku || "SKU-NEW",
-          price: Number(editingProduct.price || 0),
-          comparePrice: editingProduct.comparePrice
-            ? Number(editingProduct.comparePrice)
-            : null,
-          stock: Number(editingProduct.stock ?? 0),
-          active: editingProduct.active ?? true,
-          featured: editingProduct.featured ?? false,
-          description:
-            editingProduct.description || "Produto original Douglas Oakports.",
-          features: editingProduct.features?.length
-            ? editingProduct.features
-            : ["Original", "Garantia"],
-          colors: editingProduct.colors?.length
-            ? editingProduct.colors
-            : [{ name: "Preto", hex: "#0a0a0a" }],
-          imageUrl: editingProduct.imageUrl || "/images/product-holbrook.jpg",
-          badge: editingProduct.badge || null,
-          notifyPromo: Boolean(editingProduct.notifyPromo),
-        },
-      });
-      toast.success("Produto salvo!");
-      setEditingProduct(null);
-      await refreshAll();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao salvar produto.");
-    }
-  }
-
-  async function handleQuickStock(p: Product, delta: number) {
-    const nextStock = Math.max(0, p.stock + delta);
-    try {
-      await adminUpsertProductFn({
-        data: {
-          id: p.id,
-          name: p.name,
-          slug: p.slug,
-          brand: p.brand,
-          category: p.category,
-          model: p.model,
-          sku: p.sku,
-          price: p.price,
-          comparePrice: p.comparePrice,
-          stock: nextStock,
-          active: p.active,
-          featured: p.featured,
-          description: p.description,
-          features: p.features,
-          colors: p.colors,
-          imageUrl: p.imageUrl,
-          badge: p.badge,
-        },
-      });
-      toast.success(`Estoque de ${p.name}: ${nextStock}`);
-      await refreshAll();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao ajustar estoque.");
-    }
-  }
-
-  async function handleDeleteProduct(id: string, name: string) {
-    if (!confirm(`Excluir permanentemente "${name}"?`)) return;
-    try {
-      await adminDeleteProductFn({ data: { id } });
-      toast.success("Produto removido.");
-      await refreshAll();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao excluir.");
-    }
-  }
-
   async function handleUpdateOrder(
     order: Order,
     status: OrderStatus,
@@ -340,41 +231,6 @@ function AdminPage() {
       await refreshAll();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao atualizar OS.");
-    }
-  }
-
-  async function handleCreateCoupon(e: FormEvent) {
-    e.preventDefault();
-    try {
-      const res = await adminUpsertCouponFn({
-        data: {
-          code: newCoupon.code,
-          type: newCoupon.type,
-          value: Number(newCoupon.value),
-          minOrder: Number(newCoupon.minOrder || 0),
-          maxUses: newCoupon.maxUses ? Number(newCoupon.maxUses) : null,
-          active: true,
-          description: newCoupon.description || "Cupom promocional",
-          notifyAllCustomers: newCoupon.notifyAllCustomers,
-        },
-      });
-      toast.success(
-        res.campaignRecipients > 0
-          ? `Cupom salvo e e-mail disparado para ${res.campaignRecipients} clientes!`
-          : "Cupom criado/atualizado!",
-      );
-      setNewCoupon({
-        code: "",
-        type: "percent",
-        value: "10",
-        minOrder: "0",
-        maxUses: "100",
-        description: "",
-        notifyAllCustomers: true,
-      });
-      await refreshAll();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao salvar cupom.");
     }
   }
 
@@ -452,7 +308,7 @@ function AdminPage() {
             Painel Douglas Oakports
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">
-            Faça login como administrador para gerenciar estoque, Correios, e-mails automáticos e oficina.
+            Entre como administrador para gerenciar produtos, editar a página inicial, criar cupons e acompanhar pedidos.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -497,1037 +353,906 @@ function AdminPage() {
     );
   }
 
-  const filteredProducts = products.filter((p) => {
-    if (!prodSearch.trim()) return true;
-    const t = prodSearch.toLowerCase();
-    return (
-      p.name.toLowerCase().includes(t) ||
-      p.brand.toLowerCase().includes(t) ||
-      p.sku.toLowerCase().includes(t) ||
-      (p.model ?? "").toLowerCase().includes(t)
-    );
-  });
+  const navItems: Array<{
+    id: AdminTab;
+    icon: string;
+    label: string;
+    badge?: number | string;
+  }> = [
+    { id: "dashboard", icon: "📊", label: "Visão Geral" },
+    { id: "produtos", icon: "🕶️", label: "Produtos", badge: products.length },
+    { id: "pagina_inicial", icon: "🎨", label: "Página Inicial" },
+    { id: "cupons", icon: "🏷️", label: "Cupons", badge: coupons.length },
+    { id: "pedidos", icon: "📦", label: "Pedidos", badge: orders.length },
+    { id: "oficina", icon: "🔧", label: "Oficina OS", badge: repairs.length },
+    {
+      id: "marketing",
+      icon: "✉️",
+      label: "E-mails & Marketing",
+      badge: emails.length,
+    },
+    { id: "correios", icon: "🚚", label: "Correios & SMTP" },
+    {
+      id: "leads",
+      icon: "👥",
+      label: "Leads & Contatos",
+      badge: leads.length + messages.length,
+    },
+  ];
 
   const filteredEmails = emails.filter((e) =>
     emailFilter === "todos" ? true : e.type === emailFilter,
   );
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-8 md:py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-        <div>
-          <p className="text-xs uppercase tracking-widest text-primary">
-            Sistema Operacional · Ribeirão Preto
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold md:text-4xl">
-            Painel Administrativo
-          </h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={refreshAll}
-            disabled={loadingData}
-            className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold hover:border-primary"
-          >
-            {loadingData ? "Atualizando..." : "↻ Atualizar"}
-          </button>
-          <button
-            type="button"
-            onClick={async () => {
-              await logoutFn();
-              window.location.reload();
-            }}
-            className="rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-destructive"
-          >
-            Sair
-          </button>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2">
-        {(
-          [
-            ["dashboard", "Dashboard"],
-            ["produtos", `Produtos (${products.length})`],
-            ["pedidos", `Pedidos (${orders.length})`],
-            ["oficina", `Oficina OS (${repairs.length})`],
-            ["marketing", `E-mails & Marketing (${emails.length})`],
-            ["correios", "Correios & SMTP"],
-            ["cupons", `Cupons (${coupons.length})`],
-            ["leads", `Leads & Contatos (${leads.length + messages.length})`],
-          ] as Array<[AdminTab, string]>
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
-              tab === id
-                ? "border-primary bg-primary text-primary-foreground shadow-glow"
-                : "border-border bg-card text-muted-foreground hover:border-primary"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* TAB 1: DASHBOARD */}
-      {tab === "dashboard" && overview && (
-        <div className="mt-8 space-y-8">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              title="Faturamento Loja"
-              value={formatBRL(overview.kpis.revenue)}
-              sub={`${overview.kpis.totalOrders} pedidos ativos`}
-            />
-            <KpiCard
-              title="Pedidos Pendentes"
-              value={String(overview.kpis.pendingOrders)}
-              sub="Para separar / postar"
-            />
-            <KpiCard
-              title="OS em Aberto"
-              value={String(overview.kpis.openRepairs)}
-              sub="Oficina Ribeirão Preto"
-            />
-            <KpiCard
-              title="E-mails & Carrinhos"
-              value={`${overview.kpis.emailsSent} / ${overview.kpis.abandonedCarts}`}
-              sub="Enviados / Carrinhos abertos"
-            />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-xl font-bold">Pedidos por Status</h2>
-              <div className="mt-4 h-64">
-                {mounted && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={overview.ordersByStatus}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#55555544" />
-                      <XAxis dataKey="status" stroke="#888" fontSize={12} />
-                      <YAxis stroke="#888" fontSize={12} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#1a1a1d",
-                          borderColor: "#333",
-                          borderRadius: "12px",
-                          color: "#fff",
-                        }}
-                      />
-                      <Bar
-                        dataKey="count"
-                        name="Pedidos"
-                        fill="#e63b2e"
-                        radius={[6, 6, 0, 0]}
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-xl font-bold">
-                Estoque por Categoria
-              </h2>
-              <div className="mt-4 h-64">
-                {mounted && (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={overview.productsByCategory}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#55555544" />
-                      <XAxis dataKey="category" stroke="#888" fontSize={12} />
-                      <YAxis stroke="#888" fontSize={12} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#1a1a1d",
-                          borderColor: "#333",
-                          borderRadius: "12px",
-                          color: "#fff",
-                        }}
-                      />
-                      <Bar
-                        dataKey="total_stock"
-                        name="Unidades em estoque"
-                        fill="#f59e0b"
-                        radius={[6, 6, 0, 0]}
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-amber-500/30 bg-card p-6">
-            <h2 className="font-display text-xl font-bold text-amber-300">
-              ⚠ Alerta de estoque baixo (≤ 3 unidades)
-            </h2>
-            {overview.lowStockProducts.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Todos os itens estão com estoque confortável.
-              </p>
-            ) : (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {overview.lowStockProducts.map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between rounded-xl border border-border bg-background p-3 text-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold">{p.name}</p>
-                      <p className="text-xs text-muted-foreground">{p.sku}</p>
-                    </div>
-                    <span className="ml-2 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-300">
-                      {p.stock} un.
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: PRODUTOS */}
-      {tab === "produtos" && (
-        <div className="mt-8 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <input
-              value={prodSearch}
-              onChange={(e) => setProdSearch(e.target.value)}
-              placeholder="Buscar produto, SKU ou código..."
-              className="h-10 w-full max-w-sm rounded-full border border-border bg-card px-4 text-sm focus:border-primary focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() =>
-                setEditingProduct({
-                  brand: "Oakley",
-                  category: "Óculos",
-                  stock: 5,
-                  price: 990,
-                  active: true,
-                  featured: false,
-                  imageUrl: "/images/product-holbrook.jpg",
-                  colors: [{ name: "Matte Black", hex: "#0a0a0a" }],
-                  features: ["Original", "Garantia"],
-                  notifyPromo: false,
-                })
-              }
-              className="rounded-full bg-gradient-ignition px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow"
-            >
-              + Novo Produto
-            </button>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="p-4">Produto</th>
-                  <th className="p-4">SKU / Ref</th>
-                  <th className="p-4">Preço</th>
-                  <th className="p-4">Estoque</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4 text-right">Ações</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {filteredProducts.map((p) => (
-                  <tr key={p.id} className="hover:bg-background/40">
-                    <td className="p-4">
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={p.imageUrl}
-                          alt={p.name}
-                          className="h-10 w-12 rounded-lg object-cover"
-                        />
-                        <div>
-                          <p className="font-semibold text-foreground">{p.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {p.brand} · {p.category}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-4 font-mono text-xs text-muted-foreground">
-                      {p.sku}
-                      {p.model ? ` · ${p.model}` : ""}
-                    </td>
-                    <td className="p-4 font-semibold text-primary">
-                      {formatBRL(p.price)}
-                    </td>
-                    <td className="p-4">
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => handleQuickStock(p, -1)}
-                          className="h-6 w-6 rounded border border-border text-xs hover:border-primary"
-                        >
-                          −
-                        </button>
-                        <span className="w-7 text-center font-mono text-xs font-bold">
-                          {p.stock}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleQuickStock(p, 1)}
-                          className="h-6 w-6 rounded border border-border text-xs hover:border-primary"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                          p.active
-                            ? "bg-emerald-500/15 text-emerald-400"
-                            : "bg-zinc-500/20 text-zinc-400"
-                        }`}
-                      >
-                        {p.active ? "Ativo" : "Inativo"}
-                      </span>
-                    </td>
-                    <td className="space-x-2 p-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => setEditingProduct(p)}
-                        className="text-xs font-semibold text-primary hover:underline"
-                      >
-                        Editar
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteProduct(p.id, p.name)}
-                        className="text-xs font-semibold text-muted-foreground hover:text-destructive"
-                      >
-                        Excluir
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: PEDIDOS */}
-      {tab === "pedidos" && (
-        <div className="mt-8 space-y-4">
-          {orders.map((o) => (
-            <OrderAdminCard key={o.id} order={o} onUpdate={handleUpdateOrder} />
-          ))}
-        </div>
-      )}
-
-      {/* TAB 4: OFICINA OS */}
-      {tab === "oficina" && (
-        <div className="mt-8 space-y-4">
-          {repairs.map((r) => (
-            <RepairAdminCard
-              key={r.id}
-              repair={r}
-              onUpdate={handleUpdateRepair}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* TAB 5: E-MAILS & MARKETING AUTOMÁTICO */}
-      {tab === "marketing" && (
-        <div className="mt-8 space-y-8">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              title="Base Alcançável"
-              value={String(audienceCount)}
-              sub="Clientes e leads ativos"
-            />
-            <KpiCard
-              title="E-mails Enviados"
-              value={String(emails.length)}
-              sub="Automáticos + campanhas"
-            />
-            <KpiCard
-              title="Carrinhos Abertos"
-              value={String(
-                abandonedCarts.filter((c) => !c.recovered && !c.reminderSentAt)
-                  .length,
-              )}
-              sub="Elegíveis para lembrete"
-            />
-            <KpiCard
-              title="Campanhas Promo"
-              value={String(campaigns.length)}
-              sub="Disparos realizados"
-            />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-            {/* Disparo de Promoção */}
-            <form
-              onSubmit={handleSendPromoCampaign}
-              className="rounded-2xl border border-border metal-plate p-6 space-y-3"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="font-display text-2xl font-bold">
-                  Disparar Promoção para Todos ({audienceCount})
-                </h2>
-                <span className="rounded-full bg-primary/15 px-3 py-1 text-[10px] font-bold uppercase text-primary">
-                  Automático
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Envia um e-mail promocional com cupom para todos os clientes e leads inscritos.
-              </p>
-
-              <input
-                required
-                placeholder="Título interno da campanha"
-                value={promoForm.title}
-                onChange={(e) =>
-                  setPromoForm({ ...promoForm, title: e.target.value })
-                }
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                required
-                placeholder="Assunto do e-mail"
-                value={promoForm.subject}
-                onChange={(e) =>
-                  setPromoForm({ ...promoForm, subject: e.target.value })
-                }
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                required
-                placeholder="Chamada principal (Headline)"
-                value={promoForm.headline}
-                onChange={(e) =>
-                  setPromoForm({ ...promoForm, headline: e.target.value })
-                }
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <textarea
-                required
-                rows={3}
-                placeholder="Mensagem promocional..."
-                value={promoForm.bodyText}
-                onChange={(e) =>
-                  setPromoForm({ ...promoForm, bodyText: e.target.value })
-                }
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <div className="flex flex-wrap items-center gap-3">
-                <select
-                  value={promoForm.couponCode}
-                  onChange={(e) =>
-                    setPromoForm({ ...promoForm, couponCode: e.target.value })
-                  }
-                  className="h-11 rounded-lg border border-border bg-background px-3 text-xs font-mono font-bold"
-                >
-                  <option value="">Sem cupom</option>
-                  {coupons
-                    .filter((c) => c.active)
-                    .map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.code} ({c.type === "percent" ? `${c.value}%` : formatBRL(c.value)})
-                      </option>
-                    ))}
-                </select>
-                <button
-                  type="submit"
-                  className="h-11 flex-1 rounded-full bg-gradient-ignition px-6 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow"
-                >
-                  Enviar Promoção Agora
-                </button>
-              </div>
-            </form>
-
-            {/* Carrinhos Abandonados */}
-            <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-display text-2xl font-bold">
-                    Carrinhos Abandonados
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Itens aguardando no carrinho + disparo automático a cada 60s
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleRunAbandonedCarts}
-                  className="rounded-full bg-primary px-4 py-2 text-xs font-bold uppercase text-primary-foreground"
-                >
-                  Disparar Lembretes Agora
-                </button>
-              </div>
-
-              <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
-                {abandonedCarts.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    Nenhum carrinho registrado ainda.
-                  </p>
-                ) : (
-                  abandonedCarts.map((c) => (
-                    <div
-                      key={c.id}
-                      className="rounded-xl border border-border bg-background p-3.5 text-xs"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-foreground">
-                          {c.email || "Visitante (sem e-mail)"}
-                        </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                            c.recovered
-                              ? "bg-emerald-500/15 text-emerald-400"
-                              : c.reminderSentAt
-                                ? "bg-sky-500/15 text-sky-300"
-                                : "bg-amber-500/15 text-amber-300"
-                          }`}
-                        >
-                          {c.recovered
-                            ? "Convertido"
-                            : c.reminderSentAt
-                              ? "Lembrete enviado"
-                              : "Aguardando"}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-muted-foreground">
-                        {c.items.map((i) => `${i.qty}x ${i.name}`).join(", ")} ·{" "}
-                        <strong className="text-primary">
-                          {formatBRL(c.subtotal)}
-                        </strong>
-                      </p>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Caixa de Saída de E-mails */}
-          <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-bold">
-                Caixa de Saída (E-mails Automáticos &amp; Marketing)
-              </h2>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  ["todos", "Todos"],
-                  ["order_confirmed", "Compra Confirmada"],
-                  ["order_shipped", "Rastreio Correios"],
-                  ["abandoned_cart", "Carrinho"],
-                  ["promo_campaign", "Promoções"],
-                  ["welcome", "Boas-vindas"],
-                ].map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => setEmailFilter(val)}
-                    className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
-                      emailFilter === val
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border text-muted-foreground"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-border uppercase text-muted-foreground">
-                  <tr>
-                    <th className="p-3">Destino</th>
-                    <th className="p-3">Tipo</th>
-                    <th className="p-3">Assunto</th>
-                    <th className="p-3">Status</th>
-                    <th className="p-3 text-right">Ação</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {filteredEmails.map((em) => (
-                    <tr key={em.id} className="hover:bg-background/40">
-                      <td className="p-3 font-medium">{em.toEmail}</td>
-                      <td className="p-3">
-                        <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary">
-                          {em.type}
-                        </span>
-                      </td>
-                      <td className="p-3">{em.subject}</td>
-                      <td className="p-3 text-muted-foreground">
-                        {em.status} · {em.createdAt}
-                      </td>
-                      <td className="p-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setPreviewEmail(em)}
-                          className="rounded-full border border-primary px-3 py-1 text-[11px] font-bold text-primary hover:bg-primary hover:text-primary-foreground"
-                        >
-                          Visualizar HTML
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 6: CORREIOS & SMTP */}
-      {tab === "correios" && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {/* Simulador Correios */}
-          <div className="rounded-2xl border border-border metal-plate p-6 space-y-4">
-            <h2 className="font-display text-2xl font-bold">
-              Teste Integrado de Frete Correios
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Simule CEP de destino, peso real em gramas e valor declarado usando o motor exato dos Correios (origem Ribeirão Preto – SP).
+    <div className="mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6 md:py-10">
+      <div className="grid gap-6 lg:grid-cols-[250px_1fr]">
+        {/* Sidebar de Navegação Fácil */}
+        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-20">
+          <div className="border-b border-border pb-3">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
+              Administração da Loja
             </p>
-            <form onSubmit={handleRunCorreiosTest} className="grid gap-3 sm:grid-cols-3">
-              <input
-                required
-                value={correiosTest.cep}
-                onChange={(e) =>
-                  setCorreiosTest({ ...correiosTest, cep: e.target.value })
-                }
-                placeholder="CEP destino"
-                className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
-              />
-              <input
-                required
-                type="number"
-                value={correiosTest.weightGrams}
-                onChange={(e) =>
-                  setCorreiosTest({ ...correiosTest, weightGrams: e.target.value })
-                }
-                placeholder="Peso (g)"
-                className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
-              />
-              <input
-                required
-                type="number"
-                value={correiosTest.declaredValue}
-                onChange={(e) =>
-                  setCorreiosTest({
-                    ...correiosTest,
-                    declaredValue: e.target.value,
-                  })
-                }
-                placeholder="Valor (R$)"
-                className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
-              />
-              <button
-                type="submit"
-                className="sm:col-span-3 rounded-full bg-gradient-ignition py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground"
-              >
-                Simular Cotação Correios
-              </button>
-            </form>
-
-            {correiosResult && (
-              <div className="space-y-3 border-t border-border pt-4 text-xs">
-                <p className="font-semibold">
-                  Origem {correiosResult.originCep} → {correiosResult.city} –{" "}
-                  {correiosResult.state} ({correiosResult.cep}) · Peso cobrado:{" "}
-                  {(correiosResult.billedWeightGrams / 1000).toFixed(2)} kg (
-                  {correiosResult.dimensions})
-                </p>
-                {correiosResult.options.map((opt) => (
-                  <div
-                    key={opt.id}
-                    className="flex items-center justify-between rounded-xl border border-border bg-background p-3"
-                  >
-                    <div>
-                      <p className="font-bold text-foreground">{opt.label}</p>
-                      <p className="text-emerald-400">
-                        Chega em: {opt.estimatedDateFormatted} ({opt.days})
-                      </p>
-                      <p className="text-muted-foreground">{opt.provider}</p>
-                    </div>
-                    <span className="font-display text-lg font-bold text-primary">
-                      {opt.price === 0 ? "GRÁTIS" : formatBRL(opt.price)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+            <p className="mt-0.5 font-display text-xl font-bold">Douglas Oakports</p>
+            <p className="truncate text-[11px] text-muted-foreground">{user.email}</p>
           </div>
 
-          {/* Configurações Correios / SMTP */}
-          <form
-            onSubmit={handleSaveSettings}
-            className="rounded-2xl border border-border bg-card p-6 space-y-3"
-          >
-            <h2 className="font-display text-2xl font-bold">
-              Configurações Correios, Automação &amp; SMTP
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-xs">
-                <span className="font-semibold text-muted-foreground">CEP Origem (RP)</span>
-                <input
-                  value={settings.origin_cep}
-                  onChange={(e) =>
-                    setSettings({ ...settings, origin_cep: e.target.value })
-                  }
-                  className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-                />
-              </label>
-              <label className="block text-xs">
-                <span className="font-semibold text-muted-foreground">
-                  Delay Carrinho Abandonado (min)
-                </span>
-                <input
-                  type="number"
-                  value={settings.abandoned_cart_minutes}
-                  onChange={(e) =>
-                    setSettings({
-                      ...settings,
-                      abandoned_cart_minutes: e.target.value,
-                    })
-                  }
-                  className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-                />
-              </label>
-            </div>
+          <nav className="flex flex-wrap gap-1.5 lg:flex-col">
+            {navItems.map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition-colors ${
+                    active
+                      ? "bg-primary text-primary-foreground shadow"
+                      : "text-foreground hover:bg-background"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span>{item.icon}</span>
+                    <span>{item.label}</span>
+                  </span>
+                  {item.badge !== undefined && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] ${
+                        active
+                          ? "bg-black/25 text-white"
+                          : "bg-background text-muted-foreground"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
 
-            <label className="block text-xs">
-              <span className="font-semibold text-muted-foreground">
-                Token Oficial Correios CWS (opcional)
-              </span>
-              <input
-                value={settings.correios_api_token}
-                onChange={(e) =>
-                  setSettings({ ...settings, correios_api_token: e.target.value })
-                }
-                placeholder="Deixe vazio para usar tabela nacional exata"
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-            </label>
-
-            <label className="block text-xs">
-              <span className="font-semibold text-muted-foreground">
-                Token Melhor Envio (opcional)
-              </span>
-              <input
-                value={settings.melhor_envio_token}
-                onChange={(e) =>
-                  setSettings({ ...settings, melhor_envio_token: e.target.value })
-                }
-                placeholder="Bearer token Melhor Envio"
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-            </label>
-
-            <div className="grid gap-3 border-t border-border pt-3 sm:grid-cols-3">
-              <input
-                placeholder="SMTP Host (ex: smtp.gmail.com)"
-                value={settings.smtp_host}
-                onChange={(e) =>
-                  setSettings({ ...settings, smtp_host: e.target.value })
-                }
-                className="sm:col-span-2 rounded-lg border border-border bg-background px-3 py-2 text-xs"
-              />
-              <input
-                placeholder="Porta (587)"
-                value={settings.smtp_port}
-                onChange={(e) =>
-                  setSettings({ ...settings, smtp_port: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
-              />
-              <input
-                placeholder="SMTP Usuário"
-                value={settings.smtp_user}
-                onChange={(e) =>
-                  setSettings({ ...settings, smtp_user: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
-              />
-              <input
-                type="password"
-                placeholder="SMTP Senha"
-                value={settings.smtp_pass}
-                onChange={(e) =>
-                  setSettings({ ...settings, smtp_pass: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
-              />
-              <input
-                placeholder="Remetente (From)"
-                value={settings.smtp_from}
-                onChange={(e) =>
-                  setSettings({ ...settings, smtp_from: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-2">
+          <div className="space-y-2 border-t border-border pt-3">
+            <Link
+              to="/"
+              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 py-2 text-xs font-bold uppercase text-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              👁️ Ver Loja Online
+            </Link>
+            <div className="flex gap-2">
               <button
-                type="submit"
-                className="rounded-full bg-gradient-ignition px-6 py-2.5 text-xs font-bold uppercase text-primary-foreground"
+                type="button"
+                onClick={refreshAll}
+                disabled={loadingData}
+                className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold hover:border-primary"
               >
-                Salvar Configurações
+                {loadingData ? "..." : "↻ Atualizar"}
               </button>
               <button
                 type="button"
                 onClick={async () => {
-                  const res = await adminTestSmtpFn();
-                  if (res.ok) toast.success(res.message);
-                  else toast.info(res.message);
+                  await logoutFn();
+                  window.location.reload();
                 }}
-                className="rounded-full border border-border px-4 py-2.5 text-xs font-semibold hover:border-primary"
+                className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold text-muted-foreground hover:text-destructive"
               >
-                Testar Conexão SMTP
+                Sair
               </button>
             </div>
-          </form>
-        </div>
-      )}
+          </div>
+        </aside>
 
-      {/* TAB 7: CUPONS */}
-      {tab === "cupons" && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          <div className="space-y-3">
-            {coupons.map((c) => (
-              <div
-                key={c.code}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-lg font-bold text-primary">
-                      {c.code}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
-                        c.active
-                          ? "bg-emerald-500/15 text-emerald-400"
-                          : "bg-red-500/15 text-red-400"
-                      }`}
-                    >
-                      {c.active ? "Ativo" : "Inativo"}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {c.description}
-                  </p>
-                  <p className="mt-1 text-xs text-foreground">
-                    Desconto:{" "}
-                    {c.type === "percent" ? `${c.value}%` : formatBRL(c.value)} ·
-                    Mínimo: {formatBRL(c.minOrder)} · Usos: {c.uses}
-                    {c.maxUses ? `/${c.maxUses}` : ""}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await adminUpsertCouponFn({
-                      data: {
-                        code: c.code,
-                        type: c.type,
-                        value: c.value,
-                        minOrder: c.minOrder,
-                        maxUses: c.maxUses,
-                        active: !c.active,
-                        description: c.description,
-                        notifyAllCustomers: false,
-                      },
-                    });
-                    toast.success("Status do cupom alterado!");
-                    await refreshAll();
-                  }}
-                  className="rounded-full border border-border px-4 py-1.5 text-xs font-semibold hover:border-primary"
-                >
-                  {c.active ? "Desativar" : "Ativar"}
-                </button>
-              </div>
-            ))}
+        {/* Área Principal */}
+        <div className="min-w-0 space-y-6">
+          {/* Cabeçalho da seção atual */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-primary">
+                Painel de Controle Fácil
+              </p>
+              <h1 className="font-display text-3xl font-bold">
+                {navItems.find((n) => n.id === tab)?.icon}{" "}
+                {navItems.find((n) => n.id === tab)?.label}
+              </h1>
+            </div>
           </div>
 
-          <form
-            onSubmit={handleCreateCoupon}
-            className="h-fit space-y-3 rounded-2xl border border-border metal-plate p-6"
-          >
-            <h2 className="font-display text-xl font-bold">
-              Criar / Atualizar Cupom
-            </h2>
-            <input
-              required
-              placeholder="Código (ex: VERAO15)"
-              value={newCoupon.code}
-              onChange={(e) =>
-                setNewCoupon({
-                  ...newCoupon,
-                  code: e.target.value.toUpperCase(),
-                })
-              }
-              className="w-full rounded-lg border border-border bg-background px-4 py-2.5 font-mono text-sm uppercase"
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <select
-                value={newCoupon.type}
-                onChange={(e) =>
-                  setNewCoupon({
-                    ...newCoupon,
-                    type: e.target.value as "percent" | "fixed",
-                  })
-                }
-                className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
-              >
-                <option value="percent">Percentual (%)</option>
-                <option value="fixed">Valor Fixo (R$)</option>
-              </select>
-              <input
-                required
-                type="number"
-                step="0.01"
-                placeholder="Valor"
-                value={newCoupon.value}
-                onChange={(e) =>
-                  setNewCoupon({ ...newCoupon, value: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-4 py-2.5 text-sm"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <input
-                type="number"
-                placeholder="Pedido mínimo (R$)"
-                value={newCoupon.minOrder}
-                onChange={(e) =>
-                  setNewCoupon({ ...newCoupon, minOrder: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-4 py-2.5 text-sm"
-              />
-              <input
-                type="number"
-                placeholder="Limite usos"
-                value={newCoupon.maxUses}
-                onChange={(e) =>
-                  setNewCoupon({ ...newCoupon, maxUses: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-4 py-2.5 text-sm"
-              />
-            </div>
-            <input
-              placeholder="Descrição curta"
-              value={newCoupon.description}
-              onChange={(e) =>
-                setNewCoupon({ ...newCoupon, description: e.target.value })
-              }
-              className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm"
-            />
-            <label className="flex items-center gap-2 text-xs text-muted-foreground">
-              <input
-                type="checkbox"
-                checked={newCoupon.notifyAllCustomers}
-                onChange={(e) =>
-                  setNewCoupon({
-                    ...newCoupon,
-                    notifyAllCustomers: e.target.checked,
-                  })
-                }
-              />
-              Disparar e-mail promocional automaticamente para todos os clientes
-            </label>
-            <button
-              type="submit"
-              className="w-full rounded-full bg-gradient-ignition py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground"
-            >
-              Salvar Cupom
-            </button>
-          </form>
-        </div>
-      )}
-
-      {/* TAB 8: LEADS & CONTATOS */}
-      {tab === "leads" && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="font-display text-xl font-bold">
-              Mensagens de Contato ({messages.length})
-            </h2>
-            <div className="mt-4 space-y-3">
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className="rounded-xl border border-border bg-background p-4 text-sm"
+          {/* TAB: DASHBOARD */}
+          {tab === "dashboard" && overview && (
+            <div className="space-y-6">
+              {/* Atalhos Rápidos */}
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <button
+                  type="button"
+                  onClick={() => setTab("produtos")}
+                  className="rounded-2xl border border-primary/40 bg-primary/10 p-4 text-left transition-transform hover:scale-[1.01]"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <p className="text-lg">🕶️</p>
+                  <p className="mt-1 font-display text-lg font-bold text-foreground">
+                    Gerenciar Produtos
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Adicionar, editar fotos, preços e estoque
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("pagina_inicial")}
+                  className="rounded-2xl border border-border metal-plate p-4 text-left transition-transform hover:scale-[1.01] hover:border-primary"
+                >
+                  <p className="text-lg">🎨</p>
+                  <p className="mt-1 font-display text-lg font-bold text-foreground">
+                    Editar Página Inicial
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Alterar textos, capa, banners, FAQ e rodapé
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("cupons")}
+                  className="rounded-2xl border border-border metal-plate p-4 text-left transition-transform hover:scale-[1.01] hover:border-primary"
+                >
+                  <p className="text-lg">🏷️</p>
+                  <p className="mt-1 font-display text-lg font-bold text-foreground">
+                    Criar Cupons
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Descontos em % ou R$ + aviso por e-mail
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("marketing")}
+                  className="rounded-2xl border border-border metal-plate p-4 text-left transition-transform hover:scale-[1.01] hover:border-primary"
+                >
+                  <p className="text-lg">✉️</p>
+                  <p className="mt-1 font-display text-lg font-bold text-foreground">
+                    Disparar Promoção
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Enviar ofertas e lembretes de carrinho
+                  </p>
+                </button>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <KpiCard
+                  title="Faturamento Loja"
+                  value={formatBRL(overview.kpis.revenue)}
+                  sub={`${overview.kpis.totalOrders} pedidos ativos`}
+                />
+                <KpiCard
+                  title="Pedidos Pendentes"
+                  value={String(overview.kpis.pendingOrders)}
+                  sub="Para separar / postar"
+                />
+                <KpiCard
+                  title="OS em Aberto"
+                  value={String(overview.kpis.openRepairs)}
+                  sub="Oficina Ribeirão Preto"
+                />
+                <KpiCard
+                  title="E-mails & Carrinhos"
+                  value={`${overview.kpis.emailsSent} / ${overview.kpis.abandonedCarts}`}
+                  sub="Enviados / Carrinhos abertos"
+                />
+              </div>
+
+              <div className="grid gap-6 lg:grid-cols-2">
+                <div className="rounded-2xl border border-border bg-card p-6">
+                  <h2 className="font-display text-xl font-bold">
+                    Pedidos por Status
+                  </h2>
+                  <div className="mt-4 h-64">
+                    {mounted && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={overview.ordersByStatus}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#55555544" />
+                          <XAxis dataKey="status" stroke="#888" fontSize={12} />
+                          <YAxis stroke="#888" fontSize={12} />
+                          <Tooltip
+                            contentStyle={{
+                              backgroundColor: "#1a1a1d",
+                              borderColor: "#333",
+                              borderRadius: "12px",
+                              color: "#fff",
+                            }}
+                          />
+                          <Bar
+                            dataKey="count"
+                            name="Pedidos"
+                            fill="#e63b2e"
+                            radius={[6, 6, 0, 0]}
+                            isAnimationActive={false}
+                          />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-border bg-card p-6">
+                  <h2 className="font-display text-xl font-bold">
+                    Estoque por Categoria
+                  </h2>
+                  <div className="mt-4 h-64">
+                    {mounted && (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={overview.productsByCategory}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#55555544" />
+                          <XAxis dataKey="category" stroke="#888" fontSize={12} />
+                          <YAxis stroke="#888" fontSize={12} />
+                          <Tooltip
+                            contentStyle={{
+                              backgroundColor: "#1a1a1d",
+                              borderColor: "#333",
+                              borderRadius: "12px",
+                              color: "#fff",
+                            }}
+                          />
+                          <Bar
+                            dataKey="total_stock"
+                            name="Unidades em estoque"
+                            fill="#f59e0b"
+                            radius={[6, 6, 0, 0]}
+                            isAnimationActive={false}
+                          />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-amber-500/30 bg-card p-6">
+                <h2 className="font-display text-xl font-bold text-amber-300">
+                  ⚠ Alerta de estoque baixo (≤ 3 unidades)
+                </h2>
+                {overview.lowStockProducts.length === 0 ? (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Todos os itens estão com estoque confortável.
+                  </p>
+                ) : (
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {overview.lowStockProducts.map((p) => (
+                      <div
+                        key={p.id}
+                        className="flex items-center justify-between rounded-xl border border-border bg-background p-3 text-sm"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold">{p.name}</p>
+                          <p className="text-xs text-muted-foreground">{p.sku}</p>
+                        </div>
+                        <span className="ml-2 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+                          {p.stock} un.
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: PRODUTOS COMPLETO */}
+          {tab === "produtos" && (
+            <AdminProductsPanel products={products} onRefresh={refreshAll} />
+          )}
+
+          {/* TAB: EDITOR VISUAL DA PÁGINA INICIAL */}
+          {tab === "pagina_inicial" && (
+            <AdminHomeEditorPanel products={products} />
+          )}
+
+          {/* TAB: CUPONS COMPLETO */}
+          {tab === "cupons" && (
+            <AdminCouponsPanel coupons={coupons} onRefresh={refreshAll} />
+          )}
+
+          {/* TAB: PEDIDOS */}
+          {tab === "pedidos" && (
+            <div className="space-y-4">
+              {orders.map((o) => (
+                <OrderAdminCard
+                  key={o.id}
+                  order={o}
+                  onUpdate={handleUpdateOrder}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* TAB: OFICINA OS */}
+          {tab === "oficina" && (
+            <div className="space-y-4">
+              {repairs.map((r) => (
+                <RepairAdminCard
+                  key={r.id}
+                  repair={r}
+                  onUpdate={handleUpdateRepair}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* TAB: E-MAILS & MARKETING AUTOMÁTICO */}
+          {tab === "marketing" && (
+            <div className="space-y-8">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <KpiCard
+                  title="Base Alcançável"
+                  value={String(audienceCount)}
+                  sub="Clientes e leads ativos"
+                />
+                <KpiCard
+                  title="E-mails Enviados"
+                  value={String(emails.length)}
+                  sub="Automáticos + campanhas"
+                />
+                <KpiCard
+                  title="Carrinhos Abertos"
+                  value={String(
+                    abandonedCarts.filter(
+                      (c) => !c.recovered && !c.reminderSentAt,
+                    ).length,
+                  )}
+                  sub="Elegíveis para lembrete"
+                />
+                <KpiCard
+                  title="Campanhas Promo"
+                  value={String(campaigns.length)}
+                  sub="Disparos realizados"
+                />
+              </div>
+
+              <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+                <form
+                  onSubmit={handleSendPromoCampaign}
+                  className="space-y-3 rounded-2xl border border-border metal-plate p-6"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-display text-2xl font-bold">
+                      Disparar Promoção para Todos ({audienceCount})
+                    </h2>
+                    <span className="rounded-full bg-primary/15 px-3 py-1 text-[10px] font-bold uppercase text-primary">
+                      Automático
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Envia um e-mail promocional com cupom para todos os clientes e leads inscritos.
+                  </p>
+
+                  <input
+                    required
+                    placeholder="Título interno da campanha"
+                    value={promoForm.title}
+                    onChange={(e) =>
+                      setPromoForm({ ...promoForm, title: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+                  />
+                  <input
+                    required
+                    placeholder="Assunto do e-mail"
+                    value={promoForm.subject}
+                    onChange={(e) =>
+                      setPromoForm({ ...promoForm, subject: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+                  />
+                  <input
+                    required
+                    placeholder="Chamada principal (Headline)"
+                    value={promoForm.headline}
+                    onChange={(e) =>
+                      setPromoForm({ ...promoForm, headline: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+                  />
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Mensagem promocional..."
+                    value={promoForm.bodyText}
+                    onChange={(e) =>
+                      setPromoForm({ ...promoForm, bodyText: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <select
+                      value={promoForm.couponCode}
+                      onChange={(e) =>
+                        setPromoForm({
+                          ...promoForm,
+                          couponCode: e.target.value,
+                        })
+                      }
+                      className="h-11 rounded-lg border border-border bg-background px-3 font-mono text-xs font-bold"
+                    >
+                      <option value="">Sem cupom</option>
+                      {coupons
+                        .filter((c) => c.active)
+                        .map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.code} (
+                            {c.type === "percent"
+                              ? `${c.value}%`
+                              : formatBRL(c.value)}
+                            )
+                          </option>
+                        ))}
+                    </select>
+                    <button
+                      type="submit"
+                      className="h-11 flex-1 rounded-full bg-gradient-ignition px-6 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow"
+                    >
+                      Enviar Promoção Agora
+                    </button>
+                  </div>
+                </form>
+
+                <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-semibold">{m.name}</p>
+                      <h2 className="font-display text-2xl font-bold">
+                        Carrinhos Abandonados
+                      </h2>
                       <p className="text-xs text-muted-foreground">
-                        {m.email} {m.phone ? `· ${m.phone}` : ""}
+                        Itens aguardando no carrinho + disparo automático a cada 60s
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={async () => {
-                        await adminMarkMessageRepliedFn({
-                          data: {
-                            id: m.id,
-                            status: m.status === "novo" ? "respondido" : "novo",
-                          },
-                        });
-                        await refreshAll();
-                      }}
-                      className={`rounded-full px-3 py-0.5 text-[10px] font-bold uppercase ${
-                        m.status === "novo"
-                          ? "bg-amber-500/20 text-amber-300"
-                          : "bg-emerald-500/20 text-emerald-400"
-                      }`}
+                      onClick={handleRunAbandonedCarts}
+                      className="rounded-full bg-primary px-4 py-2 text-xs font-bold uppercase text-primary-foreground"
                     >
-                      {m.status === "novo" ? "Marcar respondido" : "Respondido"}
+                      Disparar Lembretes Agora
                     </button>
                   </div>
-                  <p className="mt-2 text-xs font-semibold text-primary">
-                    {m.subject}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {m.message}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="font-display text-xl font-bold">
-              Leads Cadastrados ({leads.length})
-            </h2>
-            <div className="mt-4 space-y-2">
-              {leads.map((l) => (
-                <div
-                  key={l.id}
-                  className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm"
-                >
-                  <span>{l.email}</span>
-                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary">
-                    {l.source}
-                  </span>
+                  <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
+                    {abandonedCarts.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">
+                        Nenhum carrinho registrado ainda.
+                      </p>
+                    ) : (
+                      abandonedCarts.map((c) => (
+                        <div
+                          key={c.id}
+                          className="rounded-xl border border-border bg-background p-3.5 text-xs"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-foreground">
+                              {c.email || "Visitante (sem e-mail)"}
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                c.recovered
+                                  ? "bg-emerald-500/15 text-emerald-400"
+                                  : c.reminderSentAt
+                                    ? "bg-sky-500/15 text-sky-300"
+                                    : "bg-amber-500/15 text-amber-300"
+                              }`}
+                            >
+                              {c.recovered
+                                ? "Convertido"
+                                : c.reminderSentAt
+                                  ? "Lembrete enviado"
+                                  : "Aguardando"}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-muted-foreground">
+                            {c.items
+                              .map((i) => `${i.qty}x ${i.name}`)
+                              .join(", ")}{" "}
+                            ·{" "}
+                            <strong className="text-primary">
+                              {formatBRL(c.subtotal)}
+                            </strong>
+                          </p>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
-              ))}
+              </div>
+
+              <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="font-display text-2xl font-bold">
+                    Caixa de Saída (E-mails Automáticos &amp; Marketing)
+                  </h2>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      ["todos", "Todos"],
+                      ["order_confirmed", "Compra Confirmada"],
+                      ["order_shipped", "Rastreio Correios"],
+                      ["abandoned_cart", "Carrinho"],
+                      ["promo_campaign", "Promoções"],
+                      ["welcome", "Boas-vindas"],
+                    ].map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => setEmailFilter(val)}
+                        className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
+                          emailFilter === val
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border text-muted-foreground"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border uppercase text-muted-foreground">
+                      <tr>
+                        <th className="p-3">Destino</th>
+                        <th className="p-3">Tipo</th>
+                        <th className="p-3">Assunto</th>
+                        <th className="p-3">Status</th>
+                        <th className="p-3 text-right">Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {filteredEmails.map((em) => (
+                        <tr key={em.id} className="hover:bg-background/40">
+                          <td className="p-3 font-medium">{em.toEmail}</td>
+                          <td className="p-3">
+                            <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary">
+                              {em.type}
+                            </span>
+                          </td>
+                          <td className="p-3">{em.subject}</td>
+                          <td className="p-3 text-muted-foreground">
+                            {em.status} · {em.createdAt}
+                          </td>
+                          <td className="p-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => setPreviewEmail(em)}
+                              className="rounded-full border border-primary px-3 py-1 text-[11px] font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+                            >
+                              Visualizar HTML
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* TAB: CORREIOS & SMTP */}
+          {tab === "correios" && (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="space-y-4 rounded-2xl border border-border metal-plate p-6">
+                <h2 className="font-display text-2xl font-bold">
+                  Teste Integrado de Frete Correios
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Simule CEP de destino, peso real em gramas e valor declarado usando o motor exato dos Correios (origem Ribeirão Preto – SP).
+                </p>
+                <form
+                  onSubmit={handleRunCorreiosTest}
+                  className="grid gap-3 sm:grid-cols-3"
+                >
+                  <input
+                    required
+                    value={correiosTest.cep}
+                    onChange={(e) =>
+                      setCorreiosTest({ ...correiosTest, cep: e.target.value })
+                    }
+                    placeholder="CEP destino"
+                    className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                  />
+                  <input
+                    required
+                    type="number"
+                    value={correiosTest.weightGrams}
+                    onChange={(e) =>
+                      setCorreiosTest({
+                        ...correiosTest,
+                        weightGrams: e.target.value,
+                      })
+                    }
+                    placeholder="Peso (g)"
+                    className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                  />
+                  <input
+                    required
+                    type="number"
+                    value={correiosTest.declaredValue}
+                    onChange={(e) =>
+                      setCorreiosTest({
+                        ...correiosTest,
+                        declaredValue: e.target.value,
+                      })
+                    }
+                    placeholder="Valor (R$)"
+                    className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-full bg-gradient-ignition py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground sm:col-span-3"
+                  >
+                    Simular Cotação Correios
+                  </button>
+                </form>
+
+                {correiosResult && (
+                  <div className="space-y-3 border-t border-border pt-4 text-xs">
+                    <p className="font-semibold">
+                      Origem {correiosResult.originCep} → {correiosResult.city} –{" "}
+                      {correiosResult.state} ({correiosResult.cep}) · Peso cobrado:{" "}
+                      {(correiosResult.billedWeightGrams / 1000).toFixed(2)} kg (
+                      {correiosResult.dimensions})
+                    </p>
+                    {correiosResult.options.map((opt) => (
+                      <div
+                        key={opt.id}
+                        className="flex items-center justify-between rounded-xl border border-border bg-background p-3"
+                      >
+                        <div>
+                          <p className="font-bold text-foreground">
+                            {opt.label}
+                          </p>
+                          <p className="text-emerald-400">
+                            Chega em: {opt.estimatedDateFormatted} ({opt.days})
+                          </p>
+                          <p className="text-muted-foreground">{opt.provider}</p>
+                        </div>
+                        <span className="font-display text-lg font-bold text-primary">
+                          {opt.price === 0 ? "GRÁTIS" : formatBRL(opt.price)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <form
+                onSubmit={handleSaveSettings}
+                className="space-y-3 rounded-2xl border border-border bg-card p-6"
+              >
+                <h2 className="font-display text-2xl font-bold">
+                  Configurações Correios, Automação &amp; SMTP
+                </h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block text-xs">
+                    <span className="font-semibold text-muted-foreground">
+                      CEP Origem (RP)
+                    </span>
+                    <input
+                      value={settings.origin_cep}
+                      onChange={(e) =>
+                        setSettings({ ...settings, origin_cep: e.target.value })
+                      }
+                      className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                    />
+                  </label>
+                  <label className="block text-xs">
+                    <span className="font-semibold text-muted-foreground">
+                      Delay Carrinho Abandonado (min)
+                    </span>
+                    <input
+                      type="number"
+                      value={settings.abandoned_cart_minutes}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          abandoned_cart_minutes: e.target.value,
+                        })
+                      }
+                      className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                    />
+                  </label>
+                </div>
+
+                <label className="block text-xs">
+                  <span className="font-semibold text-muted-foreground">
+                    Token Oficial Correios CWS (opcional)
+                  </span>
+                  <input
+                    value={settings.correios_api_token}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        correios_api_token: e.target.value,
+                      })
+                    }
+                    placeholder="Deixe vazio para usar tabela nacional exata"
+                    className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                  />
+                </label>
+
+                <label className="block text-xs">
+                  <span className="font-semibold text-muted-foreground">
+                    Token Melhor Envio (opcional)
+                  </span>
+                  <input
+                    value={settings.melhor_envio_token}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        melhor_envio_token: e.target.value,
+                      })
+                    }
+                    placeholder="Bearer token Melhor Envio"
+                    className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                  />
+                </label>
+
+                <div className="grid gap-3 border-t border-border pt-3 sm:grid-cols-3">
+                  <input
+                    placeholder="SMTP Host (ex: smtp.gmail.com)"
+                    value={settings.smtp_host}
+                    onChange={(e) =>
+                      setSettings({ ...settings, smtp_host: e.target.value })
+                    }
+                    className="rounded-lg border border-border bg-background px-3 py-2 text-xs sm:col-span-2"
+                  />
+                  <input
+                    placeholder="Porta (587)"
+                    value={settings.smtp_port}
+                    onChange={(e) =>
+                      setSettings({ ...settings, smtp_port: e.target.value })
+                    }
+                    className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                  />
+                  <input
+                    placeholder="SMTP Usuário"
+                    value={settings.smtp_user}
+                    onChange={(e) =>
+                      setSettings({ ...settings, smtp_user: e.target.value })
+                    }
+                    className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                  />
+                  <input
+                    type="password"
+                    placeholder="SMTP Senha"
+                    value={settings.smtp_pass}
+                    onChange={(e) =>
+                      setSettings({ ...settings, smtp_pass: e.target.value })
+                    }
+                    className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                  />
+                  <input
+                    placeholder="Remetente (From)"
+                    value={settings.smtp_from}
+                    onChange={(e) =>
+                      setSettings({ ...settings, smtp_from: e.target.value })
+                    }
+                    className="rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                  />
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <button
+                    type="submit"
+                    className="rounded-full bg-gradient-ignition px-6 py-2.5 text-xs font-bold uppercase text-primary-foreground"
+                  >
+                    Salvar Configurações
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await adminTestSmtpFn();
+                      if (res.ok) toast.success(res.message);
+                      else toast.info(res.message);
+                    }}
+                    className="rounded-full border border-border px-4 py-2.5 text-xs font-semibold hover:border-primary"
+                  >
+                    Testar Conexão SMTP
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* TAB: LEADS & CONTATOS */}
+          {tab === "leads" && (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-border bg-card p-6">
+                <h2 className="font-display text-xl font-bold">
+                  Mensagens de Contato ({messages.length})
+                </h2>
+                <div className="mt-4 space-y-3">
+                  {messages.map((m) => (
+                    <div
+                      key={m.id}
+                      className="rounded-xl border border-border bg-background p-4 text-sm"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-semibold">{m.name}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {m.email} {m.phone ? `· ${m.phone}` : ""}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await adminMarkMessageRepliedFn({
+                              data: {
+                                id: m.id,
+                                status:
+                                  m.status === "novo" ? "respondido" : "novo",
+                              },
+                            });
+                            await refreshAll();
+                          }}
+                          className={`rounded-full px-3 py-0.5 text-[10px] font-bold uppercase ${
+                            m.status === "novo"
+                              ? "bg-amber-500/20 text-amber-300"
+                              : "bg-emerald-500/20 text-emerald-400"
+                          }`}
+                        >
+                          {m.status === "novo"
+                            ? "Marcar respondido"
+                            : "Respondido"}
+                        </button>
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-primary">
+                        {m.subject}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {m.message}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-card p-6">
+                <h2 className="font-display text-xl font-bold">
+                  Leads Cadastrados ({leads.length})
+                </h2>
+                <div className="mt-4 space-y-2">
+                  {leads.map((l) => (
+                    <div
+                      key={l.id}
+                      className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm"
+                    >
+                      <span>{l.email}</span>
+                      <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary">
+                        {l.source}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
 
       {/* Modal Preview HTML E-mail */}
       {previewEmail && (
@@ -1560,220 +1285,6 @@ function AdminPage() {
               className="h-[70vh] w-full bg-white"
             />
           </div>
-        </div>
-      )}
-
-      {/* Modal Produto */}
-      {editingProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setEditingProduct(null)}
-        >
-          <form
-            onSubmit={handleSaveProduct}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-3xl border border-border metal-plate p-6 md:p-8"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold">
-                {editingProduct.id ? "Editar Produto" : "Novo Produto"}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="h-8 w-8 rounded-full border border-border text-sm"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <input
-                required
-                placeholder="Nome do produto"
-                value={editingProduct.name || ""}
-                onChange={(e) =>
-                  setEditingProduct({ ...editingProduct, name: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                required
-                placeholder="SKU (ex: OAK-OO9102)"
-                value={editingProduct.sku || ""}
-                onChange={(e) =>
-                  setEditingProduct({ ...editingProduct, sku: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <select
-                value={editingProduct.brand || "Oakley"}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    brand: e.target.value as Brand,
-                  })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              >
-                <option value="Oakley">Oakley</option>
-                <option value="Ray-Ban">Ray-Ban</option>
-                <option value="Prada">Prada</option>
-                <option value="Carrera">Carrera</option>
-              </select>
-              <select
-                value={editingProduct.category || "Óculos"}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    category: e.target.value as ProductCategory,
-                  })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              >
-                <option value="Óculos">Óculos</option>
-                <option value="Lentes">Lentes</option>
-                <option value="Acessórios">Acessórios</option>
-              </select>
-              <input
-                placeholder="Código modelo (ex: OO9102)"
-                value={editingProduct.model || ""}
-                onChange={(e) =>
-                  setEditingProduct({ ...editingProduct, model: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                placeholder="Badge (ex: Mais vendido)"
-                value={editingProduct.badge || ""}
-                onChange={(e) =>
-                  setEditingProduct({ ...editingProduct, badge: e.target.value })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                required
-                type="number"
-                step="0.01"
-                placeholder="Preço (R$)"
-                value={editingProduct.price ?? ""}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    price: Number(e.target.value),
-                  })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-              <input
-                required
-                type="number"
-                placeholder="Estoque"
-                value={editingProduct.stock ?? 0}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    stock: Number(e.target.value),
-                  })
-                }
-                className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              />
-            </div>
-
-            <div>
-              <span className="text-xs font-semibold uppercase text-muted-foreground">
-                Imagem do catálogo
-              </span>
-              <select
-                value={editingProduct.imageUrl || "/images/product-holbrook.jpg"}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    imageUrl: e.target.value,
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-              >
-                {IMAGE_PRESETS.map((img) => (
-                  <option key={img.url} value={img.url}>
-                    {img.label} ({img.url})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <textarea
-              required
-              rows={3}
-              placeholder="Descrição detalhada"
-              value={editingProduct.description || ""}
-              onChange={(e) =>
-                setEditingProduct({
-                  ...editingProduct,
-                  description: e.target.value,
-                })
-              }
-              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
-            />
-
-            <div className="flex flex-wrap items-center gap-6 text-sm">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={editingProduct.active ?? true}
-                  onChange={(e) =>
-                    setEditingProduct({
-                      ...editingProduct,
-                      active: e.target.checked,
-                    })
-                  }
-                />
-                Ativo na loja
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={editingProduct.featured ?? false}
-                  onChange={(e) =>
-                    setEditingProduct({
-                      ...editingProduct,
-                      featured: e.target.checked,
-                    })
-                  }
-                />
-                Destaque
-              </label>
-              <label className="flex items-center gap-2 text-primary">
-                <input
-                  type="checkbox"
-                  checked={editingProduct.notifyPromo ?? false}
-                  onChange={(e) =>
-                    setEditingProduct({
-                      ...editingProduct,
-                      notifyPromo: e.target.checked,
-                    })
-                  }
-                />
-                Notificar todos os clientes sobre esta oferta
-              </label>
-            </div>
-
-            <div className="flex justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="rounded-full border border-border px-5 py-2.5 text-xs font-semibold"
-              >
-                Cancelar
-              </button>
-              <button
-                type="submit"
-                className="rounded-full bg-gradient-ignition px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground"
-              >
-                Salvar Produto
-              </button>
-            </div>
-          </form>
         </div>
       )}
     </div>

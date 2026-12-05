@@ -19,6 +19,8 @@ import { PromoBar } from "../components/PromoBar";
 import { Newsletter } from "../components/Newsletter";
 import { ExitIntentModal } from "../components/ExitIntentModal";
 import { CartProvider } from "../lib/cart";
+import { getSiteContentFn } from "../lib/api/cms.functions";
+import { SiteContentProvider, type SiteContent } from "../lib/site-content";
 import { ThemeProvider, useTheme } from "../lib/theme";
 import { BUSINESS, SITE_URL } from "../lib/site";
 
@@ -127,6 +129,10 @@ const localBusinessJsonLd = {
 const themeInitScript = `(function(){try{var t=localStorage.getItem('do_theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async () => {
+    const siteContent = await getSiteContentFn();
+    return { siteContent };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -219,11 +225,14 @@ function ThemedShell() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { siteContent } = Route.useLoaderData() as { siteContent: SiteContent };
 
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <ThemedShell />
+        <SiteContentProvider initialContent={siteContent}>
+          <ThemedShell />
+        </SiteContentProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
