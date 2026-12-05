@@ -14,6 +14,7 @@ import {
   confirmOrderPaymentFn,
   listMyOrdersFn,
   trackCodeFn,
+  verifyInfinitePayOrderFn,
 } from "@/lib/api/orders.functions";
 import { useCart } from "@/lib/cart";
 import { formatBRL } from "@/lib/products";
@@ -576,7 +577,55 @@ function ContaPage() {
                     <span className="text-muted-foreground">
                       {o.items.map((i) => `${i.qty}x ${i.name}`).join(" · ")}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {o.paymentStatus !== "aprovado" && o.checkoutUrl && (
+                        <a
+                          href={o.checkoutUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full bg-gradient-ignition px-4 py-1.5 font-bold uppercase text-primary-foreground"
+                        >
+                          💳 Pagar na InfinitePay
+                        </a>
+                      )}
+                      {o.paymentStatus !== "aprovado" &&
+                        o.paymentMethod.startsWith("infinitepay") && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                const res = await verifyInfinitePayOrderFn({
+                                  data: { code: o.code },
+                                });
+                                if (res.paid) {
+                                  toast.success(res.message);
+                                  await router.invalidate();
+                                } else {
+                                  toast.info(res.message);
+                                }
+                              } catch (err) {
+                                toast.error(
+                                  err instanceof Error
+                                    ? err.message
+                                    : "Erro ao verificar pagamento.",
+                                );
+                              }
+                            }}
+                            className="rounded-full border border-emerald-500/50 px-3.5 py-1.5 font-bold uppercase text-emerald-400 hover:bg-emerald-600 hover:text-white"
+                          >
+                            🔄 Verificar pagamento
+                          </button>
+                        )}
+                      {o.infinitepayReceiptUrl && (
+                        <a
+                          href={o.infinitepayReceiptUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full border border-emerald-500/40 px-3.5 py-1.5 font-semibold text-emerald-400 hover:bg-emerald-500/10"
+                        >
+                          🧾 Comprovante
+                        </a>
+                      )}
                       {o.paymentStatus !== "aprovado" && o.paymentMethod === "pix" && (
                         <button
                           type="button"

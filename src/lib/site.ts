@@ -196,6 +196,8 @@ export const DELIVERY_TYPE_LABELS: Record<string, string> = {
 };
 
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  infinitepay_pix: "InfinitePay · PIX (5% OFF)",
+  infinitepay_cartao: "InfinitePay · Cartão até 12x",
   pix: "PIX (5% de desconto)",
   cartao_credito: "Cartão de Crédito (até 12x sem juros)",
   boleto: "Boleto Bancário",

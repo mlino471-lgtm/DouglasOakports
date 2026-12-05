@@ -118,6 +118,10 @@ export type OrderRow = {
   package_dimensions?: string | null;
   shipping_provider?: string | null;
   tracking_events_json?: string;
+  checkout_url?: string | null;
+  infinitepay_slug?: string | null;
+  infinitepay_nsu?: string | null;
+  infinitepay_receipt_url?: string | null;
   notes: string | null;
   items_json: string;
   created_at: string;
@@ -160,6 +164,10 @@ export function mapOrderRow(row: OrderRow): Order {
       row.tracking_events_json,
       [],
     ),
+    checkoutUrl: row.checkout_url ?? null,
+    infinitepaySlug: row.infinitepay_slug ?? null,
+    infinitepayNsu: row.infinitepay_nsu ?? null,
+    infinitepayReceiptUrl: row.infinitepay_receipt_url ?? null,
     notes: row.notes,
     items: safeJsonParse<OrderItem[]>(row.items_json, []),
     createdAt: row.created_at,

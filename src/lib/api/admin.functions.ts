@@ -570,6 +570,9 @@ export const adminGetMarketingDataFn = createServerFn({ method: "GET" }).handler
       auto_promo_on_coupon: rawSettings.auto_promo_on_coupon || "1",
       correios_api_token: rawSettings.correios_api_token || "",
       melhor_envio_token: rawSettings.melhor_envio_token || "",
+      infinitepay_handle: rawSettings.infinitepay_handle || "",
+      infinitepay_api_key: rawSettings.infinitepay_api_key ? "••••••••" : "",
+      infinitepay_site_url: rawSettings.infinitepay_site_url || "",
       smtp_host: rawSettings.smtp_host || "",
       smtp_port: rawSettings.smtp_port || "587",
       smtp_user: rawSettings.smtp_user || "",
@@ -632,6 +635,9 @@ export const adminSaveSettingsFn = createServerFn({ method: "POST" })
       auto_promo_on_coupon: z.string().trim(),
       correios_api_token: z.string().optional(),
       melhor_envio_token: z.string().optional(),
+      infinitepay_handle: z.string().trim().max(80).optional(),
+      infinitepay_api_key: z.string().trim().max(240).optional(),
+      infinitepay_site_url: z.string().trim().max(240).optional(),
       smtp_host: z.string().optional(),
       smtp_port: z.string().optional(),
       smtp_user: z.string().optional(),
@@ -651,11 +657,18 @@ export const adminSaveSettingsFn = createServerFn({ method: "POST" })
       auto_promo_on_coupon: data.auto_promo_on_coupon,
       correios_api_token: data.correios_api_token ?? "",
       melhor_envio_token: data.melhor_envio_token ?? "",
+      infinitepay_handle: (data.infinitepay_handle ?? "").replace(/^\$+/, "").trim(),
+      infinitepay_site_url: (data.infinitepay_site_url ?? "").trim().replace(/\/+$/, ""),
       smtp_host: data.smtp_host ?? "",
       smtp_port: data.smtp_port ?? "587",
       smtp_user: data.smtp_user ?? "",
       smtp_from: data.smtp_from ?? "",
     };
+    if (data.infinitepay_api_key && data.infinitepay_api_key !== "••••••••") {
+      toSave.infinitepay_api_key = data.infinitepay_api_key.trim();
+    } else {
+      toSave.infinitepay_api_key = getSetting("infinitepay_api_key", "");
+    }
     if (data.smtp_pass && data.smtp_pass !== "••••••••") {
       toSave.smtp_pass = data.smtp_pass;
     } else {
@@ -694,5 +707,82 @@ export const adminTestSmtpFn = createServerFn({ method: "POST" }).handler(
 
     requireAdminUser();
     return testSmtpConnection();
+  },
+);
+
+export const adminTestInfinitePayFn = createServerFn({ method: "POST" }).handler(
+  async () => {
+    const { requireAdminUser } = await import("@/server/auth.server");
+    const { createInfinitePayCheckoutLink, getInfinitePayConfig } =
+      await import("@/server/infinitepay.server");
+
+    requireAdminUser();
+    const cfg = getInfinitePayConfig();
+    if (!cfg.configured) {
+      return {
+        ok: false,
+        message:
+          "Informe sua InfiniteTag (handle) e salve as configurações antes de testar.",
+        checkoutUrl: null,
+      };
+    }
+
+    const res = await createInfinitePayCheckoutLink({
+      id: "test-ip",
+      code: `TESTE-IP-${Date.now().toString().slice(-4)}`,
+      userId: null,
+      customerName: "Teste InfinitePay Douglas Oakports",
+      customerEmail: "contato@douglasoakports.com.br",
+      customerPhone: "16993862154",
+      deliveryType: "retirada_rp",
+      cep: "14010-170",
+      address: "Rua Garibaldi, 190, Sala 2 — Centro",
+      city: "Ribeirão Preto",
+      state: "SP",
+      paymentMethod: "infinitepay_pix",
+      paymentStatus: "aguardando",
+      installments: 1,
+      couponCode: null,
+      subtotal: 1,
+      discount: 0,
+      shippingCost: 0,
+      total: 1,
+      status: "pendente",
+      trackingCode: null,
+      estimatedDeliveryDate: null,
+      estimatedDeliveryDays: null,
+      packageWeightGrams: 300,
+      packageDimensions: null,
+      shippingProvider: null,
+      trackingEvents: [],
+      notes: null,
+      items: [
+        {
+          productId: "teste",
+          slug: "teste",
+          name: "Teste de Conexão Checkout InfinitePay",
+          brand: "Oakley",
+          color: "Padrão",
+          qty: 1,
+          unitPrice: 1,
+        },
+      ],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    if (res.ok && res.checkoutUrl) {
+      return {
+        ok: true,
+        message: `Link InfinitePay gerado com sucesso para @${cfg.handle}!`,
+        checkoutUrl: res.checkoutUrl,
+      };
+    }
+
+    return {
+      ok: false,
+      message: res.error || "Falha ao conectar com a API da InfinitePay.",
+      checkoutUrl: null,
+    };
   },
 );

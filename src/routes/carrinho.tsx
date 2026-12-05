@@ -7,7 +7,9 @@ import {
   confirmOrderPaymentFn,
   createOrderFn,
   getEmailPreviewByOrderFn,
+  getPaymentConfigPublicFn,
   validateCouponFn,
+  verifyInfinitePayOrderFn,
 } from "@/lib/api/orders.functions";
 import { useCart } from "@/lib/cart";
 import { formatBRL, whatsappUrl } from "@/lib/products";
@@ -38,21 +40,6 @@ export const Route = createFileRoute("/carrinho")({
   component: CartPage,
 });
 
-function detectCardBrand(num: string): string {
-  const digits = num.replace(/\D/g, "");
-  if (digits.startsWith("4")) return "Visa";
-  if (/^(5[1-5]|2[2-7])/.test(digits)) return "Mastercard";
-  if (/^(34|37)/.test(digits)) return "Amex";
-  if (/^(636|4011|4312|4389|4514|4576|5041|5066|5090|6277|650|651|655)/.test(digits))
-    return "Elo";
-  return "Cartão";
-}
-
-function formatCardNumber(val: string): string {
-  const digits = val.replace(/\D/g, "").slice(0, 16);
-  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
-}
-
 function CartPage() {
   const { items, hydrated, sessionKey, setQty, remove, subtotal, clear, syncLeadInfo } =
     useCart();
@@ -82,12 +69,10 @@ function CartPage() {
   } | null>(null);
   const [couponLoading, setCouponLoading] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix");
-  const [installments, setInstallments] = useState(1);
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardHolder, setCardHolder] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvv, setCardCvv] = useState("");
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethod>("infinitepay_pix");
+  const [infinitePayConfigured, setInfinitePayConfigured] = useState(false);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
 
   const [createAccount, setCreateAccount] = useState(false);
   const [accountPassword, setAccountPassword] = useState("");
@@ -98,6 +83,9 @@ function CartPage() {
   const [completed, setCompleted] = useState<{
     order: Order;
     pixCopyPaste: string | null;
+    checkoutUrl?: string | null;
+    infinitePayConfigured?: boolean;
+    infinitePayError?: string | null;
     emailSent: { id: string; subject: string; toEmail: string } | null;
     orderAccessToken?: string;
   } | null>(null);
@@ -118,7 +106,56 @@ function CartPage() {
         }
       })
       .catch(() => {});
+
+    getPaymentConfigPublicFn()
+      .then((cfg) => setInfinitePayConfigured(cfg.infinitePayConfigured))
+      .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const isReturn = params.get("infinitepay_return") === "1";
+    const orderNsu = params.get("order_nsu")?.trim();
+    if (!isReturn || !orderNsu) return;
+
+    const transactionNsu = params.get("transaction_nsu");
+    const slug = params.get("slug") || params.get("invoice_slug");
+    const receiptUrl = params.get("receipt_url");
+
+    setVerifyingPayment(true);
+    verifyInfinitePayOrderFn({
+      data: {
+        code: orderNsu,
+        transactionNsu,
+        slug,
+        receiptUrl,
+      },
+    })
+      .then((res) => {
+        setCompleted({
+          order: res.order,
+          pixCopyPaste: null,
+          checkoutUrl: res.order.checkoutUrl,
+          infinitePayConfigured: true,
+          emailSent: res.emailSent,
+        });
+        if (res.paid) {
+          clear();
+          toast.success(res.message);
+        } else {
+          toast.info(res.message);
+        }
+      })
+      .catch((err) => {
+        toast.error(
+          err instanceof Error
+            ? err.message
+            : "Erro ao verificar retorno da InfinitePay.",
+        );
+      })
+      .finally(() => setVerifyingPayment(false));
+  }, [clear]);
 
   useEffect(() => {
     if (customerEmail.includes("@")) {
@@ -178,7 +215,7 @@ function CartPage() {
   const couponDiscount = appliedCoupon?.discount ?? 0;
   const afterCoupon = Math.max(0, subtotal - couponDiscount);
   const pixDiscount =
-    paymentMethod === "pix"
+    paymentMethod === "pix" || paymentMethod === "infinitepay_pix"
       ? Math.round(afterCoupon * PIX_DISCOUNT_RATE * 100) / 100
       : 0;
   const selectedShipOption = shipResult?.options.find((o) => o.id === deliveryType);
@@ -192,13 +229,6 @@ function CartPage() {
       toast.error("Calcule o frete pelo CEP antes de finalizar.");
       return;
     }
-    if (paymentMethod === "cartao_credito") {
-      const cleanCard = cardNumber.replace(/\D/g, "");
-      if (cleanCard.length < 13 || !cardHolder.trim() || !cardExpiry.trim() || cardCvv.length < 3) {
-        toast.error("Preencha todos os dados do cartão de crédito.");
-        return;
-      }
-    }
     const fullAddress = [
       street,
       number ? `nº ${number}` : "",
@@ -210,7 +240,6 @@ function CartPage() {
 
     setSubmitting(true);
     try {
-      const cardDigits = cardNumber.replace(/\D/g, "");
       const res = await createOrderFn({
         data: {
           customerName,
@@ -223,9 +252,7 @@ function CartPage() {
           city,
           state,
           paymentMethod,
-          installments: paymentMethod === "cartao_credito" ? installments : 1,
-          cardLast4: cardDigits.slice(-4) || undefined,
-          cardBrand: cardDigits ? detectCardBrand(cardDigits) : undefined,
+          installments: paymentMethod === "infinitepay_cartao" ? 12 : 1,
           couponCode: appliedCoupon?.coupon.code,
           notes,
           createAccount: !user && createAccount,
@@ -240,11 +267,46 @@ function CartPage() {
       });
       setCompleted(res);
       clear();
-      toast.success(`Pedido ${res.order.code} finalizado com sucesso!`);
+      if (res.checkoutUrl) {
+        toast.success(
+          `Pedido ${res.order.code} criado! Prossiga para pagar na InfinitePay.`,
+        );
+      } else {
+        toast.success(`Pedido ${res.order.code} finalizado com sucesso!`);
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao finalizar pedido.");
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleVerifyInfinitePay() {
+    if (!completed) return;
+    setVerifyingPayment(true);
+    try {
+      const res = await verifyInfinitePayOrderFn({
+        data: {
+          code: completed.order.code,
+          accessToken: completed.orderAccessToken,
+        },
+      });
+      setCompleted({
+        ...completed,
+        order: res.order,
+        emailSent: res.emailSent || completed.emailSent,
+      });
+      if (res.paid) {
+        toast.success(res.message);
+      } else {
+        toast.info(res.message);
+      }
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Erro ao verificar na InfinitePay.",
+      );
+    } finally {
+      setVerifyingPayment(false);
     }
   }
 
@@ -358,6 +420,64 @@ function CartPage() {
               </span>
             </div>
           </div>
+
+          {order.paymentStatus !== "aprovado" &&
+            (completed.checkoutUrl ||
+              order.checkoutUrl ||
+              order.paymentMethod.startsWith("infinitepay")) && (
+              <div className="mt-5 rounded-2xl border border-primary/40 bg-primary/10 p-5 text-left">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                  Pagamento Seguro via InfinitePay
+                </p>
+                {completed.checkoutUrl || order.checkoutUrl ? (
+                  <>
+                    <p className="mt-1.5 text-xs text-muted-foreground">
+                      Clique abaixo para concluir o pagamento na página oficial da{" "}
+                      <strong className="text-foreground">InfinitePay</strong> por PIX ou
+                      Cartão em até 12x. Assim que aprovado, o status atualiza automaticamente.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <a
+                        href={(completed.checkoutUrl || order.checkoutUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-gradient-ignition px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:opacity-95"
+                      >
+                        💳 Pagar Agora na InfinitePay →
+                      </a>
+                      <button
+                        type="button"
+                        disabled={verifyingPayment}
+                        onClick={handleVerifyInfinitePay}
+                        className="rounded-full border border-emerald-500/60 bg-emerald-600/20 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-emerald-300 hover:bg-emerald-600 hover:text-white"
+                      >
+                        {verifyingPayment
+                          ? "Verificando..."
+                          : "🔄 Já paguei — Verificar"}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {completed.infinitePayError ||
+                      "Para gerar o link automático InfinitePay, acesse Painel Admin → Pagamentos, Correios & SMTP e informe sua InfiniteTag ($handle). Enquanto isso, você pode concluir pelo botão WhatsApp abaixo."}
+                  </p>
+                )}
+              </div>
+            )}
+
+          {order.infinitepayReceiptUrl && (
+            <div className="mt-4">
+              <a
+                href={order.infinitepayReceiptUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20"
+              >
+                🧾 Ver Comprovante InfinitePay
+              </a>
+            </div>
+          )}
 
           {pixCopyPaste && order.paymentStatus !== "aprovado" && (
             <div className="mt-5 rounded-2xl border border-primary/40 bg-primary/10 p-5 text-left">
@@ -504,9 +624,6 @@ function CartPage() {
       </div>
     );
   }
-
-  const cardDigitsOnly = cardNumber.replace(/\D/g, "");
-  const cardBrand = detectCardBrand(cardDigitsOnly);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-8 md:py-14">
@@ -791,86 +908,61 @@ function CartPage() {
 
           {/* Pagamento */}
           <div className="border-t border-border pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              3. Pagamento
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                3. Pagamento InfinitePay
+              </p>
+              <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-primary">
+                Ambiente Seguro
+              </span>
+            </div>
             <div className="mt-2 space-y-2">
-              {(["pix", "cartao_credito", "boleto", "whatsapp"] as PaymentMethod[]).map(
-                (pm) => (
-                  <button
-                    key={pm}
-                    type="button"
-                    onClick={() => setPaymentMethod(pm)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-left text-xs font-semibold ${
-                      paymentMethod === pm
-                        ? "border-primary bg-primary/15 text-foreground"
-                        : "border-border bg-background/70 text-muted-foreground"
-                    }`}
-                  >
-                    <span>{PAYMENT_METHOD_LABELS[pm]}</span>
-                    {pm === "pix" && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] text-emerald-400">
-                        −5%
-                      </span>
-                    )}
-                  </button>
-                ),
-              )}
+              {(
+                ["infinitepay_pix", "infinitepay_cartao", "whatsapp"] as PaymentMethod[]
+              ).map((pm) => (
+                <button
+                  key={pm}
+                  type="button"
+                  onClick={() => setPaymentMethod(pm)}
+                  className={`flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-left text-xs font-semibold ${
+                    paymentMethod === pm
+                      ? "border-primary bg-primary/15 text-foreground"
+                      : "border-border bg-background/70 text-muted-foreground"
+                  }`}
+                >
+                  <span>{PAYMENT_METHOD_LABELS[pm]}</span>
+                  {pm === "infinitepay_pix" && (
+                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] text-emerald-400">
+                      −5%
+                    </span>
+                  )}
+                  {pm === "infinitepay_cartao" && (
+                    <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] text-primary">
+                      12x
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
 
-            {paymentMethod === "cartao_credito" && (
-              <div className="mt-3 space-y-2.5 rounded-xl border border-border bg-background/80 p-3.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-muted-foreground">Dados do Cartão</span>
-                  <span className="rounded bg-primary/15 px-2 py-0.5 font-mono text-[10px] font-bold text-primary">
-                    {cardBrand}
-                  </span>
-                </div>
-                <input
-                  required
-                  inputMode="numeric"
-                  value={cardNumber}
-                  onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-                  placeholder="0000 0000 0000 0000"
-                  className="w-full rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
-                />
-                <input
-                  required
-                  value={cardHolder}
-                  onChange={(e) => setCardHolder(e.target.value.toUpperCase())}
-                  placeholder="Nome impresso no cartão"
-                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs uppercase focus:border-primary focus:outline-none"
-                />
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    required
-                    maxLength={5}
-                    value={cardExpiry}
-                    onChange={(e) => setCardExpiry(e.target.value)}
-                    placeholder="MM/AA"
-                    className="rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
-                  />
-                  <input
-                    required
-                    maxLength={4}
-                    inputMode="numeric"
-                    value={cardCvv}
-                    onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, ""))}
-                    placeholder="CVV"
-                    className="rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
-                  />
-                </div>
-                <select
-                  value={installments}
-                  onChange={(e) => setInstallments(Number(e.target.value))}
-                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold"
-                >
-                  {Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => (
-                    <option key={n} value={n}>
-                      {n}x de {formatBRL(total / n)} sem juros
-                    </option>
-                  ))}
-                </select>
+            {paymentMethod !== "whatsapp" && (
+              <div className="mt-3 rounded-xl border border-border bg-background/80 p-3.5 text-xs text-muted-foreground">
+                <p className="font-semibold text-foreground">
+                  💳 Checkout Integrado InfinitePay
+                </p>
+                <p className="mt-1">
+                  Ao finalizar a compra, você será direcionado ao link oficial e criptografado da{" "}
+                  <strong>InfinitePay</strong> para pagar com segurança via{" "}
+                  {paymentMethod === "infinitepay_pix"
+                    ? "PIX com 5% de desconto na hora"
+                    : "Cartão de Crédito em até 12x"}
+                  . Não pedimos dados do seu cartão neste site.
+                </p>
+                {!infinitePayConfigured && (
+                  <p className="mt-1.5 text-[11px] text-amber-400">
+                    Obs.: InfiniteTag ainda não vinculada no Painel Admin (o pedido ficará salvo com opção de WhatsApp até configurar).
+                  </p>
+                )}
               </div>
             )}
           </div>

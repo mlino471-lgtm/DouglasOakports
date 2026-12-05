@@ -144,6 +144,7 @@ export function SiteFooter() {
             Formas de pagamento
           </h4>
           <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Formas de pagamento aceitas">
+            <PaymentBadge label="InfinitePay" />
             <PaymentBadge label="PIX 5% OFF" />
             <PaymentBadge label="Visa" />
             <PaymentBadge label="Master" />

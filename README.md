@@ -17,7 +17,7 @@ Plataforma completa de e-commerce, catálogo técnico, logística integrada Corr
   - Cálculo exato de frete **Correios PAC (03298)** e **SEDEX (03220)** por peso real, peso cúbico e dimensões da embalagem + **data exata de chegada** considerando dias úteis e feriados nacionais
   - Opções locais em Ribeirão Preto: **Retirada Grátis na Oficina** e **Motoboy Expresso RP** (grátis acima de R$ 400)
   - Validação de cupons (`DOUGLAS10`, `OAKLEY15`, `RIBEIRAO50`)
-  - Pagamento completo: **PIX 5% OFF** (com confirmação imediata), **Cartão de Crédito até 12x sem juros**, **Boleto** e **WhatsApp**
+  - Pagamento completo via **Checkout Integrado InfinitePay**: geração de link oficial hospedado para **PIX (5% OFF)** e **Cartão de Crédito até 12x**, verificação automática (`payment_check`), webhook em `/api/webhooks/infinitepay` e opção **WhatsApp**
   - Criação automática de conta opcional e visualização imediata do **e-mail automático de compra confirmada**
 - **Portal do Cliente (`/conta`)**:
   - Cadastro completo (CPF, CEP, endereço, opt-in promocional) com envio automático de **E-mail de Boas-Vindas**
@@ -62,6 +62,9 @@ npm start
 ```
 
 ### Variáveis de Ambiente Opcionais (`.env`)
+- `INFINITEPAY_HANDLE=` *(sua InfiniteTag sem `$`, também configurável direto no painel `/admin`)*
+- `INFINITEPAY_API_KEY=` *(chave opcional `inchk_...`, também configurável no `/admin`)*
+- `VITE_SITE_URL=` *(URL pública da loja para retorno e webhook `/api/webhooks/infinitepay`)*
 - `CORREIOS_ORIGIN_CEP=14010170`
 - `CORREIOS_API_TOKEN=` *(token CWS opcional; sem ele o sistema usa a tabela nacional exata)*
 - `MELHOR_ENVIO_TOKEN=` *(opcional)*

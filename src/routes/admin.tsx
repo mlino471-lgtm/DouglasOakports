@@ -25,6 +25,7 @@ import {
   adminSaveSettingsFn,
   adminSendPromoCampaignFn,
   adminTestCorreiosFn,
+  adminTestInfinitePayFn,
   adminTestSmtpFn,
   adminUpdateOrderStatusFn,
   adminUpdateRepairFn,
@@ -105,6 +106,9 @@ function AdminPage() {
     auto_promo_on_coupon: "1",
     correios_api_token: "",
     melhor_envio_token: "",
+    infinitepay_handle: "",
+    infinitepay_api_key: "",
+    infinitepay_site_url: "",
     smtp_host: "",
     smtp_port: "587",
     smtp_user: "",
@@ -371,7 +375,7 @@ function AdminPage() {
       label: "E-mails & Marketing",
       badge: emails.length,
     },
-    { id: "correios", icon: "🚚", label: "Correios & SMTP" },
+    { id: "correios", icon: "💳", label: "Pagamentos, Correios & SMTP" },
     {
       id: "leads",
       icon: "👥",
@@ -1040,11 +1044,112 @@ function AdminPage() {
 
               <form
                 onSubmit={handleSaveSettings}
-                className="space-y-3 rounded-2xl border border-border bg-card p-6"
+                className="space-y-4 rounded-2xl border border-border bg-card p-6"
               >
                 <h2 className="font-display text-2xl font-bold">
-                  Configurações Correios, Automação &amp; SMTP
+                  Pagamentos InfinitePay, Correios &amp; SMTP
                 </h2>
+
+                {/* InfinitePay Block */}
+                <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                        💳 InfinitePay — Checkout Integrado
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">
+                        Informe sua InfiniteTag (sem o $) para gerar links de pagamento PIX e Cartão até 12x automaticamente no checkout.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="block text-xs">
+                      <span className="font-semibold text-muted-foreground">
+                        InfiniteTag / Handle (sem $)
+                      </span>
+                      <input
+                        value={settings.infinitepay_handle}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            infinitepay_handle: e.target.value.replace(/^\$+/, ""),
+                          })
+                        }
+                        placeholder="Ex: douglasoakports"
+                        className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <label className="block text-xs">
+                      <span className="font-semibold text-muted-foreground">
+                        API Key InfinitePay (opcional — inchk_...)
+                      </span>
+                      <input
+                        type="password"
+                        value={settings.infinitepay_api_key}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            infinitepay_api_key: e.target.value,
+                          })
+                        }
+                        placeholder="inchk_... (se habilitada no painel)"
+                        className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                      />
+                    </label>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="block text-xs">
+                      <span className="font-semibold text-muted-foreground">
+                        URL pública do site (para retorno/webhook)
+                      </span>
+                      <input
+                        value={settings.infinitepay_site_url}
+                        onChange={(e) =>
+                          setSettings({
+                            ...settings,
+                            infinitepay_site_url: e.target.value,
+                          })
+                        }
+                        placeholder="https://douglasoakports.com.br"
+                        className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-xs"
+                      />
+                    </label>
+                    <label className="block text-xs">
+                      <span className="font-semibold text-muted-foreground">
+                        Endpoint de Webhook (automático)
+                      </span>
+                      <input
+                        readOnly
+                        value="/api/webhooks/infinitepay"
+                        className="mt-1 w-full rounded-lg border border-border bg-background/60 px-3 py-2 font-mono text-xs text-muted-foreground"
+                      />
+                    </label>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const res = await adminTestInfinitePayFn();
+                          if (res.ok) {
+                            toast.success(res.message);
+                          } else {
+                            toast.info(res.message);
+                          }
+                        } catch (err) {
+                          toast.error(
+                            err instanceof Error
+                              ? err.message
+                              : "Erro ao testar InfinitePay.",
+                          );
+                        }
+                      }}
+                      className="rounded-full border border-primary/50 bg-background px-4 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      ⚡ Testar Conexão InfinitePay
+                    </button>
+                  </div>
+                </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block text-xs">
                     <span className="font-semibold text-muted-foreground">

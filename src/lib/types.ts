@@ -93,7 +93,13 @@ export type ShippingLookupResult = {
   options: ShippingOption[];
 };
 
-export type PaymentMethod = "pix" | "cartao_credito" | "boleto" | "whatsapp";
+export type PaymentMethod =
+  | "infinitepay_pix"
+  | "infinitepay_cartao"
+  | "pix"
+  | "cartao_credito"
+  | "boleto"
+  | "whatsapp";
 export type PaymentStatus = "aguardando" | "aprovado" | "recusado";
 
 export type OrderStatus =
@@ -152,6 +158,10 @@ export type Order = {
   packageDimensions: string | null;
   shippingProvider: string | null;
   trackingEvents: TrackingEvent[];
+  checkoutUrl?: string | null;
+  infinitepaySlug?: string | null;
+  infinitepayNsu?: string | null;
+  infinitepayReceiptUrl?: string | null;
   notes: string | null;
   items: OrderItem[];
   createdAt: string;
@@ -288,6 +298,9 @@ export type StoreSettings = {
   auto_promo_on_coupon: string;
   correios_api_token: string;
   melhor_envio_token: string;
+  infinitepay_handle: string;
+  infinitepay_api_key: string;
+  infinitepay_site_url: string;
   smtp_host: string;
   smtp_port: string;
   smtp_user: string;

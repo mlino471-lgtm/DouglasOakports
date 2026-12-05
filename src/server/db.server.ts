@@ -281,6 +281,10 @@ function initSchema(db: DatabaseSync) {
   ensureColumn(db, "orders", "package_dimensions", "TEXT");
   ensureColumn(db, "orders", "shipping_provider", "TEXT");
   ensureColumn(db, "orders", "tracking_events_json", "TEXT NOT NULL DEFAULT '[]'");
+  ensureColumn(db, "orders", "checkout_url", "TEXT");
+  ensureColumn(db, "orders", "infinitepay_slug", "TEXT");
+  ensureColumn(db, "orders", "infinitepay_nsu", "TEXT");
+  ensureColumn(db, "orders", "infinitepay_receipt_url", "TEXT");
 }
 
 function seedIfEmpty(db: DatabaseSync) {
@@ -1166,6 +1170,9 @@ function seedIfEmpty(db: DatabaseSync) {
     auto_promo_on_coupon: "1",
     correios_api_token: "",
     melhor_envio_token: "",
+    infinitepay_handle: "",
+    infinitepay_api_key: "",
+    infinitepay_site_url: "",
     smtp_host: "",
     smtp_port: "587",
     smtp_user: "",

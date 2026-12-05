@@ -58,9 +58,44 @@ function withSecurityHeaders(response: Response): Response {
   });
 }
 
+async function handleInfinitePayWebhookRequest(
+  request: Request,
+): Promise<Response> {
+  try {
+    const rawText = await request.text();
+    if (!rawText || rawText.length > 256 * 1024) {
+      return Response.json(
+        { ok: false, error: "Payload inválido ou excede 256 KB." },
+        { status: 400 },
+      );
+    }
+    const payload = JSON.parse(rawText) as Record<string, unknown>;
+    const { processInfinitePayWebhook } = await import(
+      "./server/infinitepay.server"
+    );
+    const result = await processInfinitePayWebhook(payload);
+    return Response.json(result, { status: 200 });
+  } catch (err) {
+    console.error("[webhook:infinitepay]", err);
+    return Response.json(
+      { ok: false, error: "JSON inválido no webhook InfinitePay." },
+      { status: 400 },
+    );
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (
+        url.pathname === "/api/webhooks/infinitepay" &&
+        request.method.toUpperCase() === "POST"
+      ) {
+        const res = await handleInfinitePayWebhookRequest(request);
+        return withSecurityHeaders(res);
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);

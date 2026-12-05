@@ -94,7 +94,14 @@ export const createOrderFn = createServerFn({ method: "POST" })
       address: z.string().trim().max(240).optional(),
       city: z.string().trim().max(80).optional(),
       state: z.string().trim().max(8).optional(),
-      paymentMethod: z.enum(["pix", "cartao_credito", "boleto", "whatsapp"]),
+      paymentMethod: z.enum([
+        "infinitepay_pix",
+        "infinitepay_cartao",
+        "pix",
+        "cartao_credito",
+        "boleto",
+        "whatsapp",
+      ]),
       installments: z.number().int().min(1).max(12).default(1),
       cardLast4: z.string().trim().max(4).optional(),
       cardBrand: z.string().trim().max(30).optional(),
@@ -254,7 +261,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
           : Math.min(subtotal, coupon.value);
     }
 
-    if (data.paymentMethod === "pix") {
+    if (data.paymentMethod === "pix" || data.paymentMethod === "infinitepay_pix") {
       const baseAfterCoupon = Math.max(0, subtotal - discount);
       const pixDiscount =
         Math.round(baseAfterCoupon * PIX_DISCOUNT_RATE * 100) / 100;
@@ -415,7 +422,35 @@ export const createOrderFn = createServerFn({ method: "POST" })
     const inserted = db
       .prepare("SELECT * FROM orders WHERE id = ?")
       .get(orderId) as never;
-    const order = mapOrderRow(inserted);
+    let order = mapOrderRow(inserted);
+
+    const isInfinitePay =
+      data.paymentMethod === "infinitepay_pix" ||
+      data.paymentMethod === "infinitepay_cartao";
+
+    let checkoutUrl: string | null = null;
+    let infinitePayConfigured = false;
+    let infinitePayError: string | null = null;
+
+    if (isInfinitePay) {
+      const { createInfinitePayCheckoutLink } = await import(
+        "@/server/infinitepay.server"
+      );
+      const ipRes = await createInfinitePayCheckoutLink(order);
+      infinitePayConfigured = ipRes.configured;
+      checkoutUrl = ipRes.checkoutUrl;
+      infinitePayError = ipRes.error ?? null;
+
+      if (ipRes.checkoutUrl || ipRes.slug) {
+        db.prepare(
+          "UPDATE orders SET checkout_url = ?, infinitepay_slug = ?, updated_at = datetime('now') WHERE id = ?",
+        ).run(ipRes.checkoutUrl ?? null, ipRes.slug ?? null, order.id);
+        const refreshed = db
+          .prepare("SELECT * FROM orders WHERE id = ?")
+          .get(order.id) as never;
+        order = mapOrderRow(refreshed);
+      }
+    }
 
     const pixCopyPaste =
       data.paymentMethod === "pix"
@@ -436,7 +471,96 @@ export const createOrderFn = createServerFn({ method: "POST" })
 
     const orderAccessToken = signOrderAccessToken(order.id, order.code);
 
-    return { order, pixCopyPaste, emailSent, orderAccessToken };
+    return {
+      order,
+      pixCopyPaste,
+      checkoutUrl,
+      infinitePayConfigured,
+      infinitePayError,
+      emailSent,
+      orderAccessToken,
+    };
+  });
+
+export const getPaymentConfigPublicFn = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { getInfinitePayConfig } = await import("@/server/infinitepay.server");
+    const cfg = getInfinitePayConfig();
+    return {
+      infinitePayConfigured: cfg.configured,
+      providerName: "InfinitePay",
+    };
+  },
+);
+
+export const verifyInfinitePayOrderFn = createServerFn({ method: "POST" })
+  .inputValidator(
+    z.object({
+      code: z.string().trim().min(3).max(40),
+      transactionNsu: z.string().trim().max(120).optional().nullable(),
+      slug: z.string().trim().max(120).optional().nullable(),
+      receiptUrl: z.string().trim().max(400).optional().nullable(),
+      accessToken: z.string().trim().optional(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const { getDb } = await import("@/server/db.server");
+    const {
+      checkInfinitePayPayment,
+      markOrderPaidViaInfinitePay,
+    } = await import("@/server/infinitepay.server");
+    const { mapOrderRow } = await import("@/server/mappers.server");
+
+    const db = getDb();
+    const row = db
+      .prepare("SELECT * FROM orders WHERE UPPER(code) = UPPER(?) LIMIT 1")
+      .get(data.code.trim()) as never;
+    if (!row) {
+      throw new Error("Pedido não encontrado.");
+    }
+    const existing = mapOrderRow(row);
+
+    if (existing.paymentStatus === "aprovado") {
+      return {
+        paid: true,
+        order: existing,
+        emailSent: null,
+        message: "Pagamento já aprovado!",
+      };
+    }
+
+    const check = await checkInfinitePayPayment({
+      orderNsu: existing.code,
+      transactionNsu: data.transactionNsu ?? existing.infinitepayNsu,
+      slug: data.slug ?? existing.infinitepaySlug,
+    });
+
+    if (!check.paid) {
+      return {
+        paid: false,
+        order: existing,
+        emailSent: null,
+        message:
+          check.error ||
+          "Pagamento ainda não confirmado na InfinitePay. Se você acabou de pagar, aguarde alguns segundos e clique em verificar novamente.",
+      };
+    }
+
+    const res = await markOrderPaidViaInfinitePay({
+      orderCode: existing.code,
+      transactionNsu: data.transactionNsu,
+      slug: data.slug ?? existing.infinitepaySlug,
+      receiptUrl: check.receiptUrl || data.receiptUrl || null,
+      captureMethod: check.captureMethod,
+      installments: check.installments,
+    });
+
+    return {
+      paid: true,
+      order: res.order,
+      emailSent: res.emailSent,
+      message: "Pagamento confirmado via InfinitePay!",
+    };
   });
 
 export const confirmOrderPaymentFn = createServerFn({ method: "POST" })
