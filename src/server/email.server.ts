@@ -48,7 +48,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
     <tr>
       <td style="background:#f9fafb;padding:18px 28px;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a;">
         <strong>Douglas Oakports Ótica &amp; Oficina Especializada</strong><br>
-        ${BUSINESS.address.street} · ${BUSINESS.address.city} – ${BUSINESS.address.state}<br>
+        CNPJ: ${BUSINESS.cnpj} · ${BUSINESS.address.street} · ${BUSINESS.address.city} – ${BUSINESS.address.state}<br>
         WhatsApp: ${BUSINESS.phone} · <a href="${SITE_URL}" style="color:#dc2626;text-decoration:none;">Acessar loja</a>
       </td>
     </tr>

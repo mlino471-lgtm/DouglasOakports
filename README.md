@@ -74,4 +74,4 @@ npm start
 - **Painel Admin (`/admin`):** `admin@douglasoakports.com.br` / `Douglas@2026`
 - **Conta Cliente (`/conta`):** `cliente@exemplo.com` / `Cliente@123`
 - **Cupons pré-cadastrados:** `DOUGLAS10` (10% OFF), `OAKLEY15` (15% OFF acima de R$ 1.500), `RIBEIRAO50` (R$ 50 OFF acima de R$ 350)
-- **Localização:** Rua Álvares Cabral, 642 — Centro, Ribeirão Preto – SP (`14010-080`) · WhatsApp `+55 16 99386-2154`
+- **Localização:** Rua Álvares Cabral, 642 — Centro, Ribeirão Preto – SP (`14010-080`) · **CNPJ:** `66.488.387/0001-85` · WhatsApp `+55 16 99386-2154`

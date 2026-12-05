@@ -16,7 +16,7 @@ export const BUSINESS = {
   name: "Douglas Oakports",
   shortBrand: "Douglas X-Ports",
   legalName: "Douglas Oakports Ótica & Oficina Especializada",
-  cnpj: "00.000.000/0001-00",
+  cnpj: "66.488.387/0001-85",
   phone: "+55 16 99386-2154",
   phoneRaw: "5516993862154",
   email: "contato@douglasoakports.com.br",

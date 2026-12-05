@@ -99,6 +99,7 @@ const localBusinessJsonLd = {
   url: SITE_URL,
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
+  taxID: BUSINESS.cnpj,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

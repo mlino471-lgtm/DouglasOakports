@@ -438,6 +438,12 @@ export function mergeSiteContent(partial?: Partial<SiteContent> | null): SiteCon
     business: {
       ...DEFAULT_SITE_CONTENT.business,
       ...(partial.business || {}),
+      cnpj:
+        partial.business?.cnpj &&
+        partial.business.cnpj.trim() !== "" &&
+        partial.business.cnpj !== "00.000.000/0001-00"
+          ? partial.business.cnpj
+          : DEFAULT_SITE_CONTENT.business.cnpj,
       hours:
         Array.isArray(partial.business?.hours) && partial.business.hours.length > 0
           ? partial.business.hours

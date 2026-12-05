@@ -37,9 +37,12 @@ const NAV: NavItem[] = [
       { to: "/identificar-modelo", label: "Identificar por código" },
     ],
   },
-  { label: "Manutenção", to: "/manutencao" },
-  { label: "Identificar", to: "/identificar-modelo" },
-  { label: "Rastrear", to: "/rastrear" },
+  { label: "Oficina", to: "/manutencao" },
+];
+
+const MOBILE_EXTRA: { label: string; to: SubItem["to"] }[] = [
+  { label: "Identificar Modelo", to: "/identificar-modelo" },
+  { label: "Rastrear Pedido", to: "/rastrear" },
   { label: "Contato", to: "/contato" },
 ];
 
@@ -74,12 +77,12 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl transition-colors">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-2.5 md:px-6">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-2.5 md:px-6">
           <Link to="/" aria-label="Página inicial" className="shrink-0">
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav className="hidden items-center gap-2 lg:flex">
             {NAV.map((item) => {
               if (item.children) {
                 const isOpen = openMenu === item.label;
@@ -142,44 +145,31 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            {/* Theme Switcher Pill (Claro / Escuro) */}
-            <div
-              role="group"
-              aria-label="Selecionar tema de fundo"
-              className="hidden shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-card p-0.5 sm:inline-flex"
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Theme toggle icon button */}
+            <button
+              type="button"
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              title={theme === "light" ? "Mudar para fundo escuro" : "Mudar para fundo branco"}
+              aria-label="Alternar tema claro/escuro"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              <button
-                type="button"
-                onClick={() => setTheme("light")}
-                aria-pressed={theme === "light"}
-                title="Fundo Branco (Claro)"
-                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                  theme === "light"
-                    ? "bg-primary text-primary-foreground shadow"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                ☀ Branco
-              </button>
-              <button
-                type="button"
-                onClick={() => setTheme("dark")}
-                aria-pressed={theme === "dark"}
-                title="Fundo Escuro"
-                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                  theme === "dark"
-                    ? "bg-primary text-primary-foreground shadow"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                🌙 Escuro
-              </button>
-            </div>
+              {theme === "light" ? (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+              )}
+            </button>
 
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
+              title="Buscar"
               aria-label="Buscar produtos ou código"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
@@ -189,39 +179,59 @@ export function SiteHeader() {
               </svg>
             </button>
 
+            <Link
+              to="/rastrear"
+              title="Rastrear pedido"
+              aria-label="Rastrear pedido"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:flex"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </Link>
+
             {user?.role === "admin" && (
               <Link
                 to="/admin"
-                className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-primary/50 bg-primary/15 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground xl:inline-flex"
+                title="Painel Administrativo"
+                aria-label="Painel Administrativo"
+                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:flex"
               >
-                Admin
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
               </Link>
             )}
 
             <Link
               to="/conta"
+              title={user ? `Minha Conta (${user.name})` : "Minha Conta"}
               aria-label="Minha Conta"
-              className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+              className="relative hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:flex"
             >
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
               </svg>
-              <span>{user ? user.name.split(" ")[0] : "Conta"}</span>
+              {user && (
+                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-card" />
+              )}
             </Link>
 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
+              title="Carrinho"
               aria-label="Abrir carrinho"
-              className="relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 text-xs font-semibold transition-colors hover:border-primary"
+              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M3 3h2l2.5 13h11l2.5-9H6" />
                 <circle cx="9" cy="20" r="1.5" />
                 <circle cx="18" cy="20" r="1.5" />
               </svg>
-              <span className="hidden xl:inline">Carrinho</span>
               {count > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
                   {count}
@@ -339,6 +349,16 @@ export function SiteHeader() {
               >
                 {user ? `Minha Conta (${user.name.split(" ")[0]})` : "Minha Conta"}
               </Link>
+              {MOBILE_EXTRA.map((m) => (
+                <Link
+                  key={m.to}
+                  to={m.to}
+                  onClick={() => setOpen(false)}
+                  className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-primary"
+                >
+                  {m.label}
+                </Link>
+              ))}
               <Link
                 to="/admin"
                 onClick={() => setOpen(false)}

@@ -90,6 +90,11 @@ function ContatoPage() {
             value={`${BUSINESS.address.street} · ${BUSINESS.address.city} – ${BUSINESS.address.state}`}
           />
           <ContactCard
+            icon="🏛️"
+            title="CNPJ Oficial"
+            value={BUSINESS.cnpj}
+          />
+          <ContactCard
             icon="⏰"
             title="Horário de Funcionamento"
             value="Seg a Sex: 9h às 18h30 · Sáb: 9h às 13h"
