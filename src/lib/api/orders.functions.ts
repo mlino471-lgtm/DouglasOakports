@@ -80,43 +80,48 @@ export const validateCouponFn = createServerFn({ method: "POST" })
 export const createOrderFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      customerName: z.string().trim().min(2, "Informe seu nome completo"),
-      customerEmail: z.string().trim().email("Informe um e-mail válido"),
-      customerPhone: z.string().trim().min(8, "Informe seu WhatsApp para contato"),
-      customerCpf: z.string().trim().optional(),
+      customerName: z.string().trim().min(2, "Informe seu nome completo").max(120),
+      customerEmail: z.string().trim().email("Informe um e-mail válido").max(160),
+      customerPhone: z.string().trim().min(8, "Informe seu WhatsApp para contato").max(30),
+      customerCpf: z.string().trim().max(20).optional(),
       deliveryType: z.enum([
         "retirada_rp",
         "motoboy_rp",
         "correios_pac",
         "correios_sedex",
       ]),
-      cep: z.string().trim().optional(),
-      address: z.string().trim().optional(),
-      city: z.string().trim().optional(),
-      state: z.string().trim().optional(),
+      cep: z.string().trim().max(12).optional(),
+      address: z.string().trim().max(240).optional(),
+      city: z.string().trim().max(80).optional(),
+      state: z.string().trim().max(8).optional(),
       paymentMethod: z.enum(["pix", "cartao_credito", "boleto", "whatsapp"]),
       installments: z.number().int().min(1).max(12).default(1),
-      cardLast4: z.string().trim().optional(),
-      cardBrand: z.string().trim().optional(),
-      couponCode: z.string().trim().optional(),
-      notes: z.string().trim().optional(),
+      cardLast4: z.string().trim().max(4).optional(),
+      cardBrand: z.string().trim().max(30).optional(),
+      couponCode: z.string().trim().max(32).optional(),
+      notes: z.string().trim().max(600).optional(),
       createAccount: z.boolean().optional(),
-      accountPassword: z.string().optional(),
-      sessionKey: z.string().optional(),
+      accountPassword: z.string().max(128).optional(),
+      sessionKey: z.string().max(100).optional(),
       items: z
         .array(
           z.object({
-            productId: z.string().min(1),
-            color: z.string().min(1),
+            productId: z.string().min(1).max(80),
+            color: z.string().min(1).max(60),
             qty: z.number().int().min(1).max(20),
           }),
         )
-        .min(1, "O carrinho está vazio"),
+        .min(1, "O carrinho está vazio")
+        .max(30),
     }),
   )
   .handler(async ({ data }) => {
     const { getDb, hashPassword } = await import("@/server/db.server");
-    const { createSession, getSessionUser } = await import("@/server/auth.server");
+    const {
+      createSession,
+      getSessionUser,
+      signOrderAccessToken,
+    } = await import("@/server/auth.server");
     const {
       addBrazilianBusinessDays,
       appendCorreiosTrackingEvent,
@@ -339,9 +344,14 @@ export const createOrderFn = createServerFn({ method: "POST" })
       }
 
       if (appliedCouponCode) {
-        db.prepare("UPDATE coupons SET uses = uses + 1 WHERE code = ?").run(
-          appliedCouponCode,
-        );
+        const couponRes = db
+          .prepare(
+            "UPDATE coupons SET uses = uses + 1 WHERE code = ? AND active = 1 AND (max_uses IS NULL OR uses < max_uses)",
+          )
+          .run(appliedCouponCode);
+        if (couponRes.changes === 0) {
+          throw new Error("Cupom esgotado ou indisponível.");
+        }
       }
 
       db.prepare(
@@ -424,13 +434,23 @@ export const createOrderFn = createServerFn({ method: "POST" })
       // non-blocking
     }
 
-    return { order, pixCopyPaste, emailSent };
+    const orderAccessToken = signOrderAccessToken(order.id, order.code);
+
+    return { order, pixCopyPaste, emailSent, orderAccessToken };
   });
 
 export const confirmOrderPaymentFn = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ code: z.string().trim().min(3) }))
+  .inputValidator(
+    z.object({
+      code: z.string().trim().min(3).max(40),
+      accessToken: z.string().trim().optional(),
+    }),
+  )
   .handler(async ({ data }) => {
     const { getDb } = await import("@/server/db.server");
+    const { getSessionUser, verifyOrderAccessToken } = await import(
+      "@/server/auth.server"
+    );
     const { appendCorreiosTrackingEvent } = await import(
       "@/server/correios.server"
     );
@@ -444,6 +464,34 @@ export const confirmOrderPaymentFn = createServerFn({ method: "POST" })
     if (!row) throw new Error("Pedido não encontrado.");
 
     const existing = mapOrderRow(row);
+    const sessionUser = getSessionUser();
+
+    const isAdmin = sessionUser?.role === "admin";
+    const isOwner = Boolean(
+      sessionUser &&
+        ((existing.userId && existing.userId === sessionUser.id) ||
+          existing.customerEmail.toLowerCase() === sessionUser.email.toLowerCase()),
+    );
+    const hasSignedToken = verifyOrderAccessToken(
+      existing.id,
+      existing.code,
+      data.accessToken,
+    );
+
+    if (!isAdmin && !isOwner && !hasSignedToken) {
+      throw new Error(
+        "Sem permissão para confirmar este pedido. Faça login na conta usada na compra.",
+      );
+    }
+
+    if (existing.status === "cancelado") {
+      throw new Error("Pedido cancelado não pode ser confirmado.");
+    }
+
+    if (existing.paymentStatus === "aprovado") {
+      return { order: existing, emailSent: null };
+    }
+
     const nextEvents = appendCorreiosTrackingEvent(
       existing.trackingEvents,
       "confirmado",
@@ -484,20 +532,22 @@ export const confirmOrderPaymentFn = createServerFn({ method: "POST" })
 export const syncAbandonedCartFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      sessionKey: z.string().min(4),
-      email: z.string().trim().email().optional().or(z.literal("")),
-      customerName: z.string().trim().optional(),
-      items: z.array(
-        z.object({
-          productId: z.string(),
-          name: z.string(),
-          brand: z.string(),
-          color: z.string(),
-          qty: z.number().int().min(1),
-          price: z.number().min(0),
-          imageUrl: z.string().optional(),
-        }),
-      ),
+      sessionKey: z.string().min(8).max(100),
+      email: z.string().trim().email().max(160).optional().or(z.literal("")),
+      customerName: z.string().trim().max(120).optional(),
+      items: z
+        .array(
+          z.object({
+            productId: z.string().max(80),
+            name: z.string().max(160),
+            brand: z.string().max(60),
+            color: z.string().max(60),
+            qty: z.number().int().min(1).max(20),
+            price: z.number().min(0),
+            imageUrl: z.string().max(300).optional(),
+          }),
+        )
+        .max(30),
       subtotal: z.number().min(0),
     }),
   )
@@ -508,6 +558,14 @@ export const syncAbandonedCartFn = createServerFn({ method: "POST" })
 
     const db = getDb();
     const user = getSessionUser();
+
+    const existingCart = db
+      .prepare("SELECT user_id FROM abandoned_carts WHERE session_key = ? LIMIT 1")
+      .get(data.sessionKey) as { user_id: string | null } | undefined;
+    if (existingCart?.user_id && existingCart.user_id !== user?.id) {
+      return { ok: false };
+    }
+
     const email = (data.email?.trim() || user?.email || "").toLowerCase() || null;
     const customerName = data.customerName?.trim() || user?.name || null;
 
@@ -675,16 +733,44 @@ export const listMyOrdersFn = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const getEmailPreviewByOrderFn = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ code: z.string().min(3) }))
+  .inputValidator(
+    z.object({
+      code: z.string().min(3).max(40),
+      accessToken: z.string().trim().optional(),
+    }),
+  )
   .handler(async ({ data }) => {
     const { getDb } = await import("@/server/db.server");
+    const { getSessionUser, verifyOrderAccessToken } = await import(
+      "@/server/auth.server"
+    );
     const { mapEmailLogRow } = await import("@/server/mappers.server");
 
     const db = getDb();
+    const codeUpper = data.code.trim().toUpperCase();
     const row = db
       .prepare(
-        "SELECT * FROM email_logs WHERE UPPER(COALESCE(related_code, '')) = UPPER(?) ORDER BY created_at DESC LIMIT 1",
+        "SELECT * FROM email_logs WHERE UPPER(COALESCE(related_code, '')) = ? ORDER BY created_at DESC LIMIT 1",
       )
-      .get(data.code.trim()) as never;
-    return row ? mapEmailLogRow(row) : null;
+      .get(codeUpper) as ({ to_email: string } & Record<string, unknown>) | undefined;
+    if (!row) return null;
+
+    const sessionUser = getSessionUser();
+    const orderRow = db
+      .prepare("SELECT id, code FROM orders WHERE UPPER(code) = ? LIMIT 1")
+      .get(codeUpper) as { id: string; code: string } | undefined;
+
+    const isAdmin = sessionUser?.role === "admin";
+    const isOwner = Boolean(
+      sessionUser && row.to_email.toLowerCase() === sessionUser.email.toLowerCase(),
+    );
+    const hasSignedToken = Boolean(
+      orderRow && verifyOrderAccessToken(orderRow.id, orderRow.code, data.accessToken),
+    );
+
+    if (!isAdmin && !isOwner && !hasSignedToken) {
+      throw new Error("Acesso negado à prévia deste e-mail.");
+    }
+
+    return mapEmailLogRow(row as never);
   });

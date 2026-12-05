@@ -15,14 +15,17 @@ export const getCurrentUserFn = createServerFn({ method: "GET" }).handler(
 export const registerFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      name: z.string().trim().min(2, "Informe seu nome completo"),
-      email: z.string().trim().email("Informe um e-mail válido"),
-      phone: z.string().trim().optional(),
-      cpf: z.string().trim().optional(),
-      defaultCep: z.string().trim().optional(),
-      defaultAddress: z.string().trim().optional(),
+      name: z.string().trim().min(2, "Informe seu nome completo").max(120),
+      email: z.string().trim().email("Informe um e-mail válido").max(160),
+      phone: z.string().trim().max(30).optional(),
+      cpf: z.string().trim().max(20).optional(),
+      defaultCep: z.string().trim().max(12).optional(),
+      defaultAddress: z.string().trim().max(240).optional(),
       marketingOptIn: z.boolean().default(true),
-      password: z.string().min(6, "A senha deve ter ao menos 6 caracteres"),
+      password: z
+        .string()
+        .min(6, "A senha deve ter ao menos 6 caracteres")
+        .max(128, "A senha deve ter no máximo 128 caracteres"),
     }),
   )
   .handler(async ({ data }) => {
@@ -30,9 +33,22 @@ export const registerFn = createServerFn({ method: "POST" })
     const { createSession, mapUserRow } = await import("@/server/auth.server");
     const { sendWelcomeEmail } = await import("@/server/email.server");
     const { newId } = await import("@/server/mappers.server");
+    const { checkRateLimit, recordRateLimitHit } = await import(
+      "@/server/rate-limit.server"
+    );
 
     const db = getDb();
     const emailLower = data.email.trim().toLowerCase();
+    const WINDOW_15M = 15 * 60 * 1000;
+    const globalCheck = checkRateLimit("register:global", 15, WINDOW_15M);
+    const emailCheck = checkRateLimit(`register:${emailLower}`, 5, WINDOW_15M);
+    if (!globalCheck.allowed || !emailCheck.allowed) {
+      throw new Error(
+        "Muitas tentativas de cadastro em sequência. Aguarde alguns minutos e tente novamente.",
+      );
+    }
+    recordRateLimitHit("register:global", WINDOW_15M);
+    recordRateLimitHit(`register:${emailLower}`, WINDOW_15M);
     const existing = db
       .prepare("SELECT id FROM users WHERE LOWER(email) = ? LIMIT 1")
       .get(emailLower);
@@ -79,30 +95,95 @@ export const registerFn = createServerFn({ method: "POST" })
     return mapUserRow(userRow);
   });
 
+const DUMMY_SCRYPT_HASH =
+  "0123456789abcdef0123456789abcdef:" + "0".repeat(128);
+
 export const loginFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      email: z.string().trim().email("Informe um e-mail válido"),
-      password: z.string().min(1, "Informe sua senha"),
+      email: z.string().trim().email("Informe um e-mail válido").max(160),
+      password: z.string().min(1, "Informe sua senha").max(128),
     }),
   )
   .handler(async ({ data }) => {
     const { getDb, verifyPassword } = await import("@/server/db.server");
     const { createSession, mapUserRow } = await import("@/server/auth.server");
+    const { clearRateLimit, checkRateLimit, recordRateLimitHit } = await import(
+      "@/server/rate-limit.server"
+    );
+
+    const emailLower = data.email.trim().toLowerCase();
+    const failKey = `login-fail:${emailLower}`;
+    const WINDOW_15M = 15 * 60 * 1000;
+    const rl = checkRateLimit(failKey, 8, WINDOW_15M);
+    if (!rl.allowed) {
+      throw new Error(
+        "Muitas tentativas incorretas. Aguarde alguns minutos e tente novamente.",
+      );
+    }
 
     const db = getDb();
     const row = db
       .prepare("SELECT * FROM users WHERE LOWER(email) = LOWER(?) LIMIT 1")
-      .get(data.email.trim()) as
+      .get(emailLower) as
       | (Parameters<typeof mapUserRow>[0] & { password_hash: string })
       | undefined;
 
-    if (!row || !verifyPassword(data.password, row.password_hash)) {
+    if (!row) {
+      // Equalize scrypt work factor to prevent timing-based account enumeration
+      verifyPassword(data.password, DUMMY_SCRYPT_HASH);
+      recordRateLimitHit(failKey, WINDOW_15M);
       throw new Error("E-mail ou senha incorretos.");
     }
 
+    if (!verifyPassword(data.password, row.password_hash)) {
+      recordRateLimitHit(failKey, WINDOW_15M);
+      throw new Error("E-mail ou senha incorretos.");
+    }
+
+    clearRateLimit(failKey);
     createSession(row.id);
     return mapUserRow(row);
+  });
+
+export const changePasswordFn = createServerFn({ method: "POST" })
+  .inputValidator(
+    z.object({
+      currentPassword: z.string().min(1, "Informe sua senha atual").max(128),
+      newPassword: z
+        .string()
+        .min(6, "A nova senha deve ter ao menos 6 caracteres")
+        .max(128, "A senha deve ter no máximo 128 caracteres"),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const { getDb, hashPassword, verifyPassword } = await import(
+      "@/server/db.server"
+    );
+    const {
+      createSession,
+      destroyAllUserSessions,
+      requireAuthUser,
+    } = await import("@/server/auth.server");
+
+    const user = requireAuthUser();
+    const db = getDb();
+    const row = db
+      .prepare("SELECT id, password_hash FROM users WHERE id = ? LIMIT 1")
+      .get(user.id) as { id: string; password_hash: string } | undefined;
+
+    if (!row || !verifyPassword(data.currentPassword, row.password_hash)) {
+      throw new Error("A senha atual informada está incorreta.");
+    }
+
+    db.prepare(
+      "UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?",
+    ).run(hashPassword(data.newPassword), user.id);
+
+    destroyAllUserSessions(user.id);
+    createSession(user.id);
+
+    return { ok: true };
   });
 
 export const logoutFn = createServerFn({ method: "POST" }).handler(async () => {
@@ -114,11 +195,11 @@ export const logoutFn = createServerFn({ method: "POST" }).handler(async () => {
 export const updateProfileFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      name: z.string().trim().min(2, "Informe seu nome"),
-      phone: z.string().trim().optional(),
-      cpf: z.string().trim().optional(),
-      defaultCep: z.string().trim().optional(),
-      defaultAddress: z.string().trim().optional(),
+      name: z.string().trim().min(2, "Informe seu nome").max(120),
+      phone: z.string().trim().max(30).optional(),
+      cpf: z.string().trim().max(20).optional(),
+      defaultCep: z.string().trim().max(12).optional(),
+      defaultAddress: z.string().trim().max(240).optional(),
       marketingOptIn: z.boolean().optional(),
     }),
   )

@@ -5,13 +5,13 @@ import { REPAIR_SERVICES_CATALOG } from "@/lib/site";
 export const createRepairOrderFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      customerName: z.string().trim().min(2, "Informe seu nome"),
-      customerPhone: z.string().trim().min(8, "Informe seu WhatsApp"),
-      customerEmail: z.string().trim().email("E-mail inválido").optional().or(z.literal("")),
-      brand: z.string().trim().min(2, "Informe a marca"),
-      modelRef: z.string().trim().min(2, "Informe o modelo ou código"),
-      services: z.array(z.string()).min(1, "Selecione pelo menos um serviço"),
-      description: z.string().trim().min(5, "Descreva o estado do óculos"),
+      customerName: z.string().trim().min(2, "Informe seu nome").max(120),
+      customerPhone: z.string().trim().min(8, "Informe seu WhatsApp").max(30),
+      customerEmail: z.string().trim().email("E-mail inválido").max(160).optional().or(z.literal("")),
+      brand: z.string().trim().min(2, "Informe a marca").max(60),
+      modelRef: z.string().trim().min(2, "Informe o modelo ou código").max(120),
+      services: z.array(z.string().max(80)).min(1, "Selecione pelo menos um serviço").max(20),
+      description: z.string().trim().min(5, "Descreva o estado do óculos").max(1500),
       deliveryMode: z.enum(["balcao_rp", "correios"]),
     }),
   )

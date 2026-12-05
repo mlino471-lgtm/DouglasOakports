@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 import type { SessionUser, UserRole } from "@/lib/types";
-import { getDb } from "./db.server";
+import { getDb, getSetting, setSettings } from "./db.server";
 
 export const SESSION_COOKIE = "do_session";
 const SESSION_TTL_DAYS = 14;
@@ -39,6 +39,7 @@ export function createSession(userId: string): string {
     Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000,
   ).toISOString();
 
+  db.prepare("DELETE FROM sessions WHERE expires_at < datetime('now')").run();
   db.prepare(
     "INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)",
   ).run(token, userId, expires);
@@ -101,6 +102,53 @@ export function getSessionUser(): SessionUser | null {
   }
 
   return mapUserRow(row);
+}
+
+export function destroyAllUserSessions(userId: string, exceptToken?: string): void {
+  const db = getDb();
+  if (exceptToken) {
+    db.prepare("DELETE FROM sessions WHERE user_id = ? AND token != ?").run(
+      userId,
+      exceptToken,
+    );
+  } else {
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+  }
+}
+
+export function getOrderHmacSecret(): string {
+  const envSecret = process.env.SESSION_SECRET?.trim();
+  if (envSecret && envSecret.length >= 16) {
+    return envSecret;
+  }
+  const stored = getSetting("order_hmac_secret", "");
+  if (stored && stored.length >= 32) {
+    return stored;
+  }
+  const generated = crypto.randomBytes(32).toString("hex");
+  setSettings({ order_hmac_secret: generated });
+  return generated;
+}
+
+export function signOrderAccessToken(orderId: string, orderCode: string): string {
+  const payload = `${orderId}:${orderCode.trim().toUpperCase()}`;
+  return crypto
+    .createHmac("sha256", getOrderHmacSecret())
+    .update(payload)
+    .digest("hex");
+}
+
+export function verifyOrderAccessToken(
+  orderId: string,
+  orderCode: string,
+  token?: string | null,
+): boolean {
+  if (!token || typeof token !== "string") return false;
+  const expected = signOrderAccessToken(orderId, orderCode);
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(token.trim(), "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 export function requireAuthUser(): SessionUser {

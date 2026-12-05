@@ -99,6 +99,7 @@ function CartPage() {
     order: Order;
     pixCopyPaste: string | null;
     emailSent: { id: string; subject: string; toEmail: string } | null;
+    orderAccessToken?: string;
   } | null>(null);
   const [emailPreview, setEmailPreview] = useState<EmailLog | null>(null);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
@@ -252,12 +253,16 @@ function CartPage() {
     setConfirmingPix(true);
     try {
       const res = await confirmOrderPaymentFn({
-        data: { code: completed.order.code },
+        data: {
+          code: completed.order.code,
+          accessToken: completed.orderAccessToken,
+        },
       });
       setCompleted({
         order: res.order,
         pixCopyPaste: null,
         emailSent: res.emailSent,
+        orderAccessToken: completed.orderAccessToken,
       });
       toast.success("Pagamento PIX confirmado e e-mail atualizado enviado!");
     } catch (err) {
@@ -271,7 +276,10 @@ function CartPage() {
     if (!completed) return;
     try {
       const log = await getEmailPreviewByOrderFn({
-        data: { code: completed.order.code },
+        data: {
+          code: completed.order.code,
+          accessToken: completed.orderAccessToken,
+        },
       });
       if (log) {
         setEmailPreview(log);
@@ -458,6 +466,7 @@ function CartPage() {
               </div>
               <iframe
                 title="Prévia do E-mail"
+                sandbox=""
                 srcDoc={emailPreview.htmlBody}
                 className="h-[70vh] w-full bg-white"
               />

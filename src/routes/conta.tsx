@@ -2,6 +2,7 @@ import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import {
+  changePasswordFn,
   getCurrentUserFn,
   loginFn,
   logoutFn,
@@ -95,6 +96,12 @@ function ContaPage() {
   const [quickTracking, setQuickTracking] = useState<TrackingResult | null>(null);
   const [quickSearched, setQuickSearched] = useState(false);
   const [selectedEmail, setSelectedEmail] = useState<EmailLog | null>(null);
+  const [pwdForm, setPwdForm] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  const [pwdLoading, setPwdLoading] = useState(false);
 
   useEffect(() => {
     if (loaderData.user) {
@@ -169,6 +176,33 @@ function ContaPage() {
       toast.error(err instanceof Error ? err.message : "Erro ao salvar perfil.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleChangePassword(e: FormEvent) {
+    e.preventDefault();
+    if (pwdForm.newPassword.length < 6) {
+      toast.error("A nova senha deve ter pelo menos 6 caracteres.");
+      return;
+    }
+    if (pwdForm.newPassword !== pwdForm.confirmPassword) {
+      toast.error("A confirmação da nova senha não confere.");
+      return;
+    }
+    setPwdLoading(true);
+    try {
+      await changePasswordFn({
+        data: {
+          currentPassword: pwdForm.currentPassword,
+          newPassword: pwdForm.newPassword,
+        },
+      });
+      setPwdForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      toast.success("Senha alterada com sucesso e sessões anteriores encerradas.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Erro ao alterar senha.");
+    } finally {
+      setPwdLoading(false);
     }
   }
 
@@ -709,84 +743,139 @@ function ContaPage() {
       )}
 
       {tab === "dados" && (
-        <form
-          onSubmit={handleSaveProfile}
-          className="mt-6 max-w-2xl rounded-2xl border border-border bg-card p-6"
-        >
-          <h2 className="font-display text-xl font-bold">
-            Atualizar dados, CPF e endereço
-          </h2>
-          <div className="mt-4 grid gap-4">
-            <input
-              required
-              placeholder="Nome completo"
-              value={profileForm.name}
-              onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-              className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
-            />
-            <div className="grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <form
+            onSubmit={handleSaveProfile}
+            className="rounded-2xl border border-border bg-card p-6"
+          >
+            <h2 className="font-display text-xl font-bold">
+              Atualizar dados, CPF e endereço
+            </h2>
+            <div className="mt-4 grid gap-4">
               <input
-                placeholder="WhatsApp"
-                value={profileForm.phone}
+                required
+                placeholder="Nome completo"
+                value={profileForm.name}
+                onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  placeholder="WhatsApp"
+                  value={profileForm.phone}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, phone: e.target.value })
+                  }
+                  className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+                <input
+                  placeholder="CPF"
+                  value={profileForm.cpf}
+                  onChange={(e) => setProfileForm({ ...profileForm, cpf: e.target.value })}
+                  className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+              </div>
+              <div className="flex gap-2">
+                <input
+                  placeholder="CEP padrão"
+                  value={profileForm.defaultCep}
+                  onChange={(e) =>
+                    setProfileForm({ ...profileForm, defaultCep: e.target.value })
+                  }
+                  className="w-44 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => lookupCepAddress(profileForm.defaultCep, "profile")}
+                  className="rounded-lg border border-border px-4 text-xs font-bold uppercase hover:border-primary"
+                >
+                  Preencher por CEP
+                </button>
+              </div>
+              <input
+                placeholder="Endereço padrão"
+                value={profileForm.defaultAddress}
                 onChange={(e) =>
-                  setProfileForm({ ...profileForm, phone: e.target.value })
+                  setProfileForm({ ...profileForm, defaultAddress: e.target.value })
                 }
                 className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
               />
-              <input
-                placeholder="CPF"
-                value={profileForm.cpf}
-                onChange={(e) => setProfileForm({ ...profileForm, cpf: e.target.value })}
-                className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
-              />
-            </div>
-            <div className="flex gap-2">
-              <input
-                placeholder="CEP padrão"
-                value={profileForm.defaultCep}
-                onChange={(e) =>
-                  setProfileForm({ ...profileForm, defaultCep: e.target.value })
-                }
-                className="w-44 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
-              />
+              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={profileForm.marketingOptIn}
+                  onChange={(e) =>
+                    setProfileForm({
+                      ...profileForm,
+                      marketingOptIn: e.target.checked,
+                    })
+                  }
+                />
+                Receber e-mails automáticos de promoções e novidades
+              </label>
               <button
-                type="button"
-                onClick={() => lookupCepAddress(profileForm.defaultCep, "profile")}
-                className="rounded-lg border border-border px-4 text-xs font-bold uppercase hover:border-primary"
+                type="submit"
+                disabled={loading}
+                className="w-fit rounded-full bg-gradient-ignition px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground"
               >
-                Preencher por CEP
+                {loading ? "Salvando..." : "Salvar alterações"}
               </button>
             </div>
-            <input
-              placeholder="Endereço padrão"
-              value={profileForm.defaultAddress}
-              onChange={(e) =>
-                setProfileForm({ ...profileForm, defaultAddress: e.target.value })
-              }
-              className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
-            />
-            <label className="flex items-center gap-2 text-xs text-muted-foreground">
+          </form>
+
+          <form
+            onSubmit={handleChangePassword}
+            className="h-fit rounded-2xl border border-border bg-card p-6"
+          >
+            <h2 className="font-display text-xl font-bold">
+              Segurança & Alterar Senha
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Ao alterar a senha, sessões antigas em outros aparelhos são encerradas automaticamente.
+            </p>
+            <div className="mt-4 grid gap-4">
               <input
-                type="checkbox"
-                checked={profileForm.marketingOptIn}
+                required
+                type="password"
+                placeholder="Senha atual *"
+                value={pwdForm.currentPassword}
                 onChange={(e) =>
-                  setProfileForm({
-                    ...profileForm,
-                    marketingOptIn: e.target.checked,
-                  })
+                  setPwdForm({ ...pwdForm, currentPassword: e.target.value })
                 }
+                className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
               />
-              Receber e-mails automáticos de promoções e novidades
-            </label>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-fit rounded-full bg-gradient-ignition px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground"
-            >
-              {loading ? "Salvando..." : "Salvar alterações"}
-            </button>
-          </div>
-        </form>
+              <input
+                required
+                type="password"
+                minLength={6}
+                placeholder="Nova senha (mín. 6 caracteres) *"
+                value={pwdForm.newPassword}
+                onChange={(e) =>
+                  setPwdForm({ ...pwdForm, newPassword: e.target.value })
+                }
+                className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+              />
+              <input
+                required
+                type="password"
+                minLength={6}
+                placeholder="Confirmar nova senha *"
+                value={pwdForm.confirmPassword}
+                onChange={(e) =>
+                  setPwdForm({ ...pwdForm, confirmPassword: e.target.value })
+                }
+                className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={pwdLoading}
+                className="w-fit rounded-full border border-primary px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
+              >
+                {pwdLoading ? "Alterando..." : "Alterar senha"}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       {selectedEmail && (
@@ -813,6 +902,7 @@ function ContaPage() {
             </div>
             <iframe
               title="Conteúdo do E-mail"
+              sandbox=""
               srcDoc={selectedEmail.htmlBody}
               className="h-[70vh] w-full bg-white"
             />

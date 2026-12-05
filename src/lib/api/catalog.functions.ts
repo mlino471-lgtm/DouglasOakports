@@ -201,11 +201,11 @@ export const lookupModelCodeFn = createServerFn({ method: "GET" })
 export const createReviewFn = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      productId: z.string().min(1),
-      authorName: z.string().trim().min(2, "Informe seu nome"),
+      productId: z.string().min(1).max(80),
+      authorName: z.string().trim().min(2, "Informe seu nome").max(120),
       city: z.string().trim().min(2).max(80).default("Ribeirão Preto – SP"),
       rating: z.number().int().min(1).max(5),
-      comment: z.string().trim().min(5, "Escreva um comentário curto sobre o produto"),
+      comment: z.string().trim().min(5, "Escreva um comentário curto sobre o produto").max(1500),
     }),
   )
   .handler(async ({ data }) => {

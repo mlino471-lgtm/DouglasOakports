@@ -10,6 +10,38 @@ const ALLOWED_MIME: Record<string, string> = {
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
+function hasValidMagicBytes(mime: string, buffer: Buffer): boolean {
+  if (mime === "image/jpeg" || mime === "image/jpg") {
+    return (
+      buffer.length >= 3 &&
+      buffer[0] === 0xff &&
+      buffer[1] === 0xd8 &&
+      buffer[2] === 0xff
+    );
+  }
+  if (mime === "image/png") {
+    return (
+      buffer.length >= 8 &&
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47 &&
+      buffer[4] === 0x0d &&
+      buffer[5] === 0x0a &&
+      buffer[6] === 0x1a &&
+      buffer[7] === 0x0a
+    );
+  }
+  if (mime === "image/webp") {
+    return (
+      buffer.length >= 12 &&
+      buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buffer.subarray(8, 12).toString("ascii") === "WEBP"
+    );
+  }
+  return false;
+}
+
 export function saveUploadedImage(params: {
   filename: string;
   dataUrl: string;
@@ -30,6 +62,10 @@ export function saveUploadedImage(params: {
     throw new Error("A imagem deve ter no máximo 5 MB.");
   }
 
+  if (!hasValidMagicBytes(mime, buffer)) {
+    throw new Error("O arquivo enviado não é uma imagem válida.");
+  }
+
   const baseName = path
     .basename(params.filename, path.extname(params.filename))
     .normalize("NFD")
@@ -45,7 +81,12 @@ export function saveUploadedImage(params: {
     fs.mkdirSync(uploadsDir, { recursive: true });
   }
 
-  fs.writeFileSync(path.join(uploadsDir, finalName), buffer);
+  const targetPath = path.resolve(uploadsDir, finalName);
+  if (!targetPath.startsWith(uploadsDir + path.sep)) {
+    throw new Error("Caminho de upload inválido.");
+  }
+
+  fs.writeFileSync(targetPath, buffer);
   return { url: `/uploads/${finalName}` };
 }
 

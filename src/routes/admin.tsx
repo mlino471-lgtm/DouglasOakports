@@ -1281,6 +1281,7 @@ function AdminPage() {
             </div>
             <iframe
               title="HTML Preview"
+              sandbox=""
               srcDoc={previewEmail.htmlBody}
               className="h-[70vh] w-full bg-white"
             />
