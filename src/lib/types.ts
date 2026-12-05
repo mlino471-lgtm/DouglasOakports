@@ -48,9 +48,11 @@ export type SessionUser = {
   name: string;
   email: string;
   phone: string | null;
+  cpf: string | null;
   role: UserRole;
   defaultCep: string | null;
   defaultAddress: string | null;
+  marketingOptIn: boolean;
 };
 
 export type DeliveryType =
@@ -61,25 +63,38 @@ export type DeliveryType =
 
 export type ShippingOption = {
   id: DeliveryType;
+  serviceCode?: string;
   label: string;
   subtitle: string;
   days: string;
+  businessDays: number;
+  estimatedDate: string;
+  estimatedDateFormatted: string;
   price: number;
   region: string;
   localRp: boolean;
+  provider: string;
+  weightGrams: number;
+  dimensions: string;
 };
 
 export type ShippingLookupResult = {
   cep: string;
+  originCep: string;
   city: string;
   state: string;
   neighborhood?: string;
   street?: string;
   isRibeiraoPreto: boolean;
+  weightGrams: number;
+  cubicWeightGrams: number;
+  billedWeightGrams: number;
+  dimensions: string;
   options: ShippingOption[];
 };
 
 export type PaymentMethod = "pix" | "cartao_credito" | "boleto" | "whatsapp";
+export type PaymentStatus = "aguardando" | "aprovado" | "recusado";
 
 export type OrderStatus =
   | "pendente"
@@ -89,11 +104,19 @@ export type OrderStatus =
   | "entregue"
   | "cancelado";
 
+export type TrackingEvent = {
+  date: string;
+  location: string;
+  status: string;
+  detail: string;
+};
+
 export type OrderItem = {
   productId: string;
   slug: string;
   name: string;
   brand: string;
+  category?: string;
   color: string;
   qty: number;
   unitPrice: number;
@@ -114,6 +137,8 @@ export type Order = {
   city: string | null;
   state: string | null;
   paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  installments: number;
   couponCode: string | null;
   subtotal: number;
   discount: number;
@@ -121,6 +146,12 @@ export type Order = {
   total: number;
   status: OrderStatus;
   trackingCode: string | null;
+  estimatedDeliveryDate: string | null;
+  estimatedDeliveryDays: number | null;
+  packageWeightGrams: number;
+  packageDimensions: string | null;
+  shippingProvider: string | null;
+  trackingEvents: TrackingEvent[];
   notes: string | null;
   items: OrderItem[];
   createdAt: string;
@@ -190,18 +221,101 @@ export type ContactMessage = {
   createdAt: string;
 };
 
+export type EmailType =
+  | "welcome"
+  | "order_confirmed"
+  | "order_shipped"
+  | "abandoned_cart"
+  | "promo_campaign"
+  | "repair_created";
+
+export type EmailStatus = "enviado_smtp" | "caixa_saida_local" | "erro";
+
+export type EmailLog = {
+  id: string;
+  toEmail: string;
+  toName: string | null;
+  type: EmailType;
+  subject: string;
+  htmlBody: string;
+  status: EmailStatus;
+  providerInfo: string | null;
+  relatedCode: string | null;
+  createdAt: string;
+};
+
+export type AbandonedCartItem = {
+  productId: string;
+  name: string;
+  brand: string;
+  color: string;
+  qty: number;
+  price: number;
+  imageUrl?: string;
+};
+
+export type AbandonedCart = {
+  id: string;
+  sessionKey: string;
+  userId: string | null;
+  email: string | null;
+  customerName: string | null;
+  items: AbandonedCartItem[];
+  subtotal: number;
+  recovered: boolean;
+  reminderSentAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type MarketingCampaign = {
+  id: string;
+  title: string;
+  subject: string;
+  headline: string;
+  bodyText: string;
+  couponCode: string | null;
+  recipientsCount: number;
+  triggerType: "manual" | "auto_coupon" | "auto_promo";
+  status: string;
+  createdAt: string;
+};
+
+export type StoreSettings = {
+  origin_cep: string;
+  abandoned_cart_minutes: string;
+  auto_email_enabled: string;
+  auto_promo_on_coupon: string;
+  correios_api_token: string;
+  melhor_envio_token: string;
+  smtp_host: string;
+  smtp_port: string;
+  smtp_user: string;
+  smtp_pass: string;
+  smtp_from: string;
+};
+
 export type TrackingResult =
   | {
       kind: "order";
       code: string;
       status: OrderStatus;
+      paymentMethod: PaymentMethod;
+      paymentStatus: PaymentStatus;
+      installments: number;
       customerFirstName: string;
       city: string | null;
       state: string | null;
       deliveryType: DeliveryType;
-      paymentMethod: PaymentMethod;
       total: number;
+      shippingCost: number;
       trackingCode: string | null;
+      estimatedDeliveryDate: string | null;
+      estimatedDeliveryDays: number | null;
+      packageWeightGrams: number;
+      packageDimensions: string | null;
+      shippingProvider: string | null;
+      trackingEvents: TrackingEvent[];
       items: Array<{ name: string; color: string; qty: number; unitPrice: number }>;
       createdAt: string;
       updatedAt: string;

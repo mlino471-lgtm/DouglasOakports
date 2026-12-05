@@ -1,14 +1,21 @@
 import crypto from "node:crypto";
 import type {
+  AbandonedCart,
+  AbandonedCartItem,
   Brand,
   ContactMessage,
   Coupon,
   DeliveryType,
+  EmailLog,
+  EmailStatus,
+  EmailType,
   Lead,
+  MarketingCampaign,
   Order,
   OrderItem,
   OrderStatus,
   PaymentMethod,
+  PaymentStatus,
   Product,
   ProductCategory,
   ProductColor,
@@ -16,9 +23,12 @@ import type {
   RepairStatus,
   Review,
   ShippingLookupResult,
-  ShippingOption,
+  TrackingEvent,
 } from "@/lib/types";
-import { FREE_SHIPPING_THRESHOLD, RP_FREE_MOTOBOY_THRESHOLD } from "@/lib/site";
+import {
+  calculateCorreiosShipping,
+  type PackageSpecInput,
+} from "./correios.server";
 
 export type ProductRow = {
   id: string;
@@ -93,6 +103,8 @@ export type OrderRow = {
   city: string | null;
   state: string | null;
   payment_method: string;
+  payment_status?: string;
+  installments?: number;
   coupon_code: string | null;
   subtotal: number;
   discount: number;
@@ -100,6 +112,12 @@ export type OrderRow = {
   total: number;
   status: string;
   tracking_code: string | null;
+  estimated_delivery_date?: string | null;
+  estimated_delivery_days?: number | null;
+  package_weight_g?: number;
+  package_dimensions?: string | null;
+  shipping_provider?: string | null;
+  tracking_events_json?: string;
   notes: string | null;
   items_json: string;
   created_at: string;
@@ -121,6 +139,8 @@ export function mapOrderRow(row: OrderRow): Order {
     city: row.city,
     state: row.state,
     paymentMethod: row.payment_method as PaymentMethod,
+    paymentStatus: (row.payment_status ?? "aguardando") as PaymentStatus,
+    installments: Number(row.installments ?? 1),
     couponCode: row.coupon_code,
     subtotal: Number(row.subtotal),
     discount: Number(row.discount),
@@ -128,6 +148,18 @@ export function mapOrderRow(row: OrderRow): Order {
     total: Number(row.total),
     status: row.status as OrderStatus,
     trackingCode: row.tracking_code,
+    estimatedDeliveryDate: row.estimated_delivery_date ?? null,
+    estimatedDeliveryDays:
+      row.estimated_delivery_days != null
+        ? Number(row.estimated_delivery_days)
+        : null,
+    packageWeightGrams: Number(row.package_weight_g ?? 360),
+    packageDimensions: row.package_dimensions ?? null,
+    shippingProvider: row.shipping_provider ?? null,
+    trackingEvents: safeJsonParse<TrackingEvent[]>(
+      row.tracking_events_json,
+      [],
+    ),
     notes: row.notes,
     items: safeJsonParse<OrderItem[]>(row.items_json, []),
     createdAt: row.created_at,
@@ -273,6 +305,97 @@ export function mapContactRow(row: ContactRow): ContactMessage {
   };
 }
 
+export type EmailLogRow = {
+  id: string;
+  to_email: string;
+  to_name: string | null;
+  type: string;
+  subject: string;
+  html_body: string;
+  status: string;
+  provider_info: string | null;
+  related_code: string | null;
+  created_at: string;
+};
+
+export function mapEmailLogRow(row: EmailLogRow): EmailLog {
+  return {
+    id: row.id,
+    toEmail: row.to_email,
+    toName: row.to_name,
+    type: row.type as EmailType,
+    subject: row.subject,
+    htmlBody: row.html_body,
+    status: row.status as EmailStatus,
+    providerInfo: row.provider_info,
+    relatedCode: row.related_code,
+    createdAt: row.created_at,
+  };
+}
+
+export type AbandonedCartRow = {
+  id: string;
+  session_key: string;
+  user_id: string | null;
+  email: string | null;
+  customer_name: string | null;
+  items_json: string;
+  subtotal: number;
+  recovered: number;
+  reminder_sent_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export function mapAbandonedCartRow(row: AbandonedCartRow): AbandonedCart {
+  return {
+    id: row.id,
+    sessionKey: row.session_key,
+    userId: row.user_id,
+    email: row.email,
+    customerName: row.customer_name,
+    items: safeJsonParse<AbandonedCartItem[]>(row.items_json, []),
+    subtotal: Number(row.subtotal),
+    recovered: Boolean(row.recovered),
+    reminderSentAt: row.reminder_sent_at,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export type MarketingCampaignRow = {
+  id: string;
+  title: string;
+  subject: string;
+  headline: string;
+  body_text: string;
+  coupon_code: string | null;
+  recipients_count: number;
+  trigger_type: string;
+  status: string;
+  created_at: string;
+};
+
+export function mapMarketingCampaignRow(
+  row: MarketingCampaignRow,
+): MarketingCampaign {
+  return {
+    id: row.id,
+    title: row.title,
+    subject: row.subject,
+    headline: row.headline,
+    bodyText: row.body_text,
+    couponCode: row.coupon_code,
+    recipientsCount: Number(row.recipients_count),
+    triggerType: (row.trigger_type || "manual") as
+      | "manual"
+      | "auto_coupon"
+      | "auto_promo",
+    status: row.status,
+    createdAt: row.created_at,
+  };
+}
+
 export function newId(prefix: string): string {
   return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
 }
@@ -295,145 +418,13 @@ export function slugify(text: string): string {
 export async function lookupShippingByCep(
   rawCep: string,
   subtotal = 0,
+  items?: PackageSpecInput,
+  weightGramsOverride?: number,
 ): Promise<ShippingLookupResult> {
-  const clean = rawCep.replace(/\D/g, "");
-  if (clean.length !== 8) {
-    throw new Error("CEP inválido. Informe exatamente 8 dígitos.");
-  }
-
-  let city = "";
-  let state = "";
-  let neighborhood = "";
-  let street = "";
-
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`, {
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = (await res.json()) as {
-        erro?: boolean;
-        localidade?: string;
-        uf?: string;
-        bairro?: string;
-        logradouro?: string;
-      };
-      if (!json.erro && json.localidade) {
-        city = json.localidade;
-        state = json.uf ?? "";
-        neighborhood = json.bairro ?? "";
-        street = json.logradouro ?? "";
-      }
-    }
-  } catch {
-    // Graceful fallback based on CEP prefix
-  }
-
-  const cepNum = parseInt(clean.slice(0, 5), 10);
-  const prefix2 = parseInt(clean.slice(0, 2), 10);
-  const isRibeiraoPreto =
-    city.toLowerCase().includes("ribeirão preto") ||
-    (cepNum >= 14000 && cepNum <= 14119);
-
-  if (!city) {
-    if (isRibeiraoPreto) {
-      city = "Ribeirão Preto";
-      state = "SP";
-    } else if (prefix2 === 14) {
-      city = "Região de Ribeirão Preto";
-      state = "SP";
-    } else if (prefix2 >= 1 && prefix2 <= 19) {
-      city = "Estado de São Paulo";
-      state = "SP";
-    } else if (prefix2 >= 20 && prefix2 <= 39) {
-      city = "Sudeste";
-      state = prefix2 <= 28 ? "RJ" : prefix2 <= 29 ? "ES" : "MG";
-    } else if (prefix2 >= 80 && prefix2 <= 99) {
-      city = "Região Sul";
-      state = prefix2 <= 87 ? "PR" : prefix2 <= 89 ? "SC" : "RS";
-    } else {
-      city = "Brasil";
-      state = "BR";
-    }
-  }
-
-  const freeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const options: ShippingOption[] = [];
-
-  if (isRibeiraoPreto || prefix2 === 14) {
-    options.push({
-      id: "retirada_rp",
-      label: "Retirada na Oficina — Centro (Ribeirão Preto)",
-      subtitle: "Rua Álvares Cabral, 642 · Ajuste fino na hora",
-      days: "Pronto em até 2 horas",
-      price: 0,
-      region: "Ribeirão Preto – SP",
-      localRp: true,
-    });
-  }
-
-  if (isRibeiraoPreto) {
-    const freeMotoboy = subtotal >= RP_FREE_MOTOBOY_THRESHOLD;
-    options.push({
-      id: "motoboy_rp",
-      label: "Motoboy Expresso Ribeirão Preto",
-      subtitle: freeMotoboy
-        ? "Frete grátis para pedidos acima de R$ 400"
-        : "Entrega rápida no mesmo dia útil",
-      days: "Hoje / até 24h úteis",
-      price: freeMotoboy ? 0 : 15,
-      region: "Ribeirão Preto – SP",
-      localRp: true,
-    });
-  }
-
-  const isSpOrSudesteSul =
-    (prefix2 >= 1 && prefix2 <= 39) || (prefix2 >= 80 && prefix2 <= 99);
-  const pacBase = prefix2 === 14 ? 18 : isSpOrSudesteSul ? 24 : 36;
-  const sedexBase = prefix2 === 14 ? 26 : isSpOrSudesteSul ? 39 : 59;
-
-  options.push({
-    id: "correios_pac",
-    label: "Correios PAC",
-    subtitle: freeShipping
-      ? "Frete grátis em compras acima de R$ 600"
-      : "Envio segurado com código de rastreio",
-    days:
-      prefix2 === 14
-        ? "1 a 3 dias úteis"
-        : isSpOrSudesteSul
-          ? "3 a 5 dias úteis"
-          : "5 a 9 dias úteis",
-    price: freeShipping ? 0 : pacBase,
-    region: `${city}${state ? ` – ${state}` : ""}`,
-    localRp: false,
+  return calculateCorreiosShipping({
+    cep: rawCep,
+    subtotal,
+    items,
+    weightGramsOverride,
   });
-
-  options.push({
-    id: "correios_sedex",
-    label: "Correios SEDEX Expresso",
-    subtitle: "Prioridade de postagem em Ribeirão Preto",
-    days:
-      prefix2 === 14
-        ? "1 dia útil"
-        : isSpOrSudesteSul
-          ? "1 a 3 dias úteis"
-          : "2 a 4 dias úteis",
-    price: freeShipping && isSpOrSudesteSul ? 0 : sedexBase,
-    region: `${city}${state ? ` – ${state}` : ""}`,
-    localRp: false,
-  });
-
-  return {
-    cep: `${clean.slice(0, 5)}-${clean.slice(5)}`,
-    city,
-    state,
-    neighborhood: neighborhood || undefined,
-    street: street || undefined,
-    isRibeiraoPreto,
-    options,
-  };
 }

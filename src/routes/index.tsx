@@ -53,19 +53,19 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border metal-plate metal-scratched">
+      <section className="hero-surface relative overflow-hidden border-b border-border metal-plate metal-scratched">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="hero-bg-photo absolute inset-0 bg-cover bg-center opacity-20"
           style={{ backgroundImage: "url('/images/hero-glasses.jpg')" }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 carbon-grid opacity-50" aria-hidden="true" />
         <div
-          className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary/30 blur-3xl"
+          className="hero-glow-blob absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary/30 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
+          className="hero-glow-blob absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
           aria-hidden="true"
         />
 
@@ -104,7 +104,7 @@ function Home() {
               </Link>
               <Link
                 to="/rastrear"
-                className="inline-flex items-center justify-center rounded-full border border-border/70 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:border-primary hover:text-foreground"
+                className="inline-flex items-center justify-center rounded-full border border-border bg-card/90 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
               >
                 Rastrear Pedido / OS
               </Link>

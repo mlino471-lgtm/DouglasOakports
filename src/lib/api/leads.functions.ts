@@ -10,6 +10,7 @@ export const subscribeLeadFn = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { getDb } = await import("@/server/db.server");
+    const { sendWelcomeEmail } = await import("@/server/email.server");
     const { newId } = await import("@/server/mappers.server");
 
     const db = getDb();
@@ -30,6 +31,16 @@ export const subscribeLeadFn = createServerFn({ method: "POST" })
     db.prepare(
       "INSERT INTO leads (id, email, source, coupon_code) VALUES (?, ?, ?, ?)",
     ).run(id, emailLower, data.source, couponCode);
+
+    try {
+      await sendWelcomeEmail({
+        toEmail: emailLower,
+        toName: null,
+        couponCode,
+      });
+    } catch {
+      // ignore email errors
+    }
 
     return {
       alreadySubscribed: false,

@@ -34,13 +34,13 @@ export function ShippingCalc({ subtotal = 0 }: { subtotal?: number }) {
         <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="text-xs uppercase tracking-widest text-primary">
-              Frete &amp; Retirada em Ribeirão Preto
+              Correios PAC / SEDEX &amp; Entrega em Ribeirão Preto
             </p>
             <h3 className="mt-1 font-display text-2xl font-bold md:text-3xl">
-              Calcule prazo e entrega para seu CEP
+              Calcule frete exato e data de chegada
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Retirada grátis no Centro de Ribeirão Preto, motoboy expresso local e Correios segurado para todo o Brasil.
+              Cálculo exato por CEP de origem (Ribeirão Preto – SP), peso cúbico e tabela Correios com previsão exata de entrega.
             </p>
           </div>
           <form onSubmit={handleCalc} className="flex flex-col gap-2">
@@ -67,14 +67,19 @@ export function ShippingCalc({ subtotal = 0 }: { subtotal?: number }) {
 
         {result && (
           <div className="mt-6 border-t border-border pt-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Destino identificado:{" "}
-              <span className="text-foreground">
-                {result.street ? `${result.street}, ` : ""}
-                {result.neighborhood ? `${result.neighborhood} · ` : ""}
-                {result.city} – {result.state} ({result.cep})
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>
+                Destino:{" "}
+                <strong className="text-foreground">
+                  {result.street ? `${result.street}, ` : ""}
+                  {result.neighborhood ? `${result.neighborhood} · ` : ""}
+                  {result.city} – {result.state} ({result.cep})
+                </strong>
               </span>
-            </p>
+              <span className="font-mono">
+                Origem {result.originCep} · {(result.billedWeightGrams / 1000).toFixed(2)} kg ({result.dimensions})
+              </span>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {result.options.map((opt) => (
                 <div
@@ -92,9 +97,11 @@ export function ShippingCalc({ subtotal = 0 }: { subtotal?: number }) {
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] font-semibold text-emerald-400">
-                    {opt.days}
+                    Chega em: {opt.estimatedDateFormatted}
                   </p>
-                  <p className="mt-1 text-[11px] text-muted-foreground">{opt.subtitle}</p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    Prazo: {opt.days} · {opt.provider}
+                  </p>
                 </div>
               ))}
             </div>

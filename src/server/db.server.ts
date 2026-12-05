@@ -42,6 +42,50 @@ export function getDb(): DatabaseSync {
   return db;
 }
 
+export function getSetting(key: string, fallback = ""): string {
+  const db = getDb();
+  const row = db
+    .prepare("SELECT value FROM store_settings WHERE key = ? LIMIT 1")
+    .get(key) as { value: string } | undefined;
+  return row ? row.value : fallback;
+}
+
+export function getAllSettings(): Record<string, string> {
+  const db = getDb();
+  const rows = db
+    .prepare("SELECT key, value FROM store_settings")
+    .all() as Array<{ key: string; value: string }>;
+  const out: Record<string, string> = {};
+  for (const r of rows) out[r.key] = r.value;
+  return out;
+}
+
+export function setSettings(entries: Record<string, string>) {
+  const db = getDb();
+  const stmt = db.prepare(`
+    INSERT INTO store_settings (key, value, updated_at)
+    VALUES (?, ?, datetime('now'))
+    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')
+  `);
+  for (const [k, v] of Object.entries(entries)) {
+    stmt.run(k, v ?? "");
+  }
+}
+
+function ensureColumn(
+  db: DatabaseSync,
+  table: string,
+  column: string,
+  definition: string,
+) {
+  const cols = db
+    .prepare(`PRAGMA table_info(${table})`)
+    .all() as Array<{ name: string }>;
+  if (!cols.some((c) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
 function initSchema(db: DatabaseSync) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS products (
@@ -178,7 +222,65 @@ function initSchema(db: DatabaseSync) {
       status TEXT NOT NULL DEFAULT 'novo',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS abandoned_carts (
+      id TEXT PRIMARY KEY,
+      session_key TEXT NOT NULL UNIQUE,
+      user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+      email TEXT,
+      customer_name TEXT,
+      items_json TEXT NOT NULL DEFAULT '[]',
+      subtotal REAL NOT NULL DEFAULT 0,
+      recovered INTEGER NOT NULL DEFAULT 0,
+      reminder_sent_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS email_logs (
+      id TEXT PRIMARY KEY,
+      to_email TEXT NOT NULL,
+      to_name TEXT,
+      type TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      html_body TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'caixa_saida_local',
+      provider_info TEXT,
+      related_code TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS marketing_campaigns (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      headline TEXT NOT NULL,
+      body_text TEXT NOT NULL,
+      coupon_code TEXT,
+      recipients_count INTEGER NOT NULL DEFAULT 0,
+      trigger_type TEXT NOT NULL DEFAULT 'manual',
+      status TEXT NOT NULL DEFAULT 'enviada',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS store_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
+
+  ensureColumn(db, "users", "cpf", "TEXT");
+  ensureColumn(db, "users", "marketing_opt_in", "INTEGER NOT NULL DEFAULT 1");
+
+  ensureColumn(db, "orders", "payment_status", "TEXT NOT NULL DEFAULT 'aguardando'");
+  ensureColumn(db, "orders", "installments", "INTEGER NOT NULL DEFAULT 1");
+  ensureColumn(db, "orders", "estimated_delivery_date", "TEXT");
+  ensureColumn(db, "orders", "estimated_delivery_days", "INTEGER");
+  ensureColumn(db, "orders", "package_weight_g", "INTEGER NOT NULL DEFAULT 360");
+  ensureColumn(db, "orders", "package_dimensions", "TEXT");
+  ensureColumn(db, "orders", "shipping_provider", "TEXT");
+  ensureColumn(db, "orders", "tracking_events_json", "TEXT NOT NULL DEFAULT '[]'");
 }
 
 function seedIfEmpty(db: DatabaseSync) {
@@ -1054,6 +1156,150 @@ function seedIfEmpty(db: DatabaseSync) {
       "Orçamento de reforma",
       "Tenho um Oakley Penny que precisa trocar as borrachas e lentes. Posso levar na loja amanhã?",
       "novo",
+    );
+  }
+
+  const defaultSettings: Record<string, string> = {
+    origin_cep: "14010080",
+    abandoned_cart_minutes: "15",
+    auto_email_enabled: "1",
+    auto_promo_on_coupon: "1",
+    correios_api_token: "",
+    melhor_envio_token: "",
+    smtp_host: "",
+    smtp_port: "587",
+    smtp_user: "",
+    smtp_pass: "",
+    smtp_from: "Douglas Oakports <contato@douglasoakports.com.br>",
+  };
+  const insSetting = db.prepare(`
+    INSERT OR IGNORE INTO store_settings (key, value) VALUES (?, ?)
+  `);
+  for (const [k, v] of Object.entries(defaultSettings)) {
+    insSetting.run(k, v);
+  }
+
+  // Backfill exact delivery dates & Correios tracking timeline on seeded orders if missing
+  db.prepare(`
+    UPDATE orders
+    SET payment_status = 'aprovado',
+        estimated_delivery_date = '2026-11-19',
+        estimated_delivery_days = 1,
+        package_weight_g = 360,
+        package_dimensions = '18x12x8 cm',
+        shipping_provider = 'Motoboy Expresso RP',
+        tracking_events_json = ?
+    WHERE code = 'PED-2026-1001' AND (tracking_events_json = '[]' OR tracking_events_json IS NULL)
+  `).run(
+    JSON.stringify([
+      {
+        date: "2026-11-18 14:22",
+        location: "Ribeirão Preto – SP",
+        status: "Pedido recebido",
+        detail: "Pagamento PIX confirmado automaticamente.",
+      },
+      {
+        date: "2026-11-18 16:05",
+        location: "Centro, Ribeirão Preto – SP",
+        status: "Saiu para entrega (Motoboy)",
+        detail: "Entregador local a caminho do Jardim Sumaré.",
+      },
+      {
+        date: "2026-11-18 17:18",
+        location: "Ribeirão Preto – SP",
+        status: "Objeto entregue ao destinatário",
+        detail: "Entregue em mãos com sucesso.",
+      },
+    ]),
+  );
+
+  db.prepare(`
+    UPDATE orders
+    SET payment_status = 'aprovado',
+        installments = 6,
+        estimated_delivery_date = '2026-12-08',
+        estimated_delivery_days = 2,
+        package_weight_g = 360,
+        package_dimensions = '18x12x8 cm',
+        shipping_provider = 'Correios SEDEX (03220)',
+        tracking_events_json = ?
+    WHERE code = 'PED-2026-1002' AND (tracking_events_json = '[]' OR tracking_events_json IS NULL)
+  `).run(
+    JSON.stringify([
+      {
+        date: "2026-12-01 10:15",
+        location: "Ribeirão Preto – SP",
+        status: "Pedido confirmado",
+        detail: "Pagamento aprovado em 6x sem juros.",
+      },
+      {
+        date: "2026-12-01 15:40",
+        location: "AGF Centro — Ribeirão Preto/SP",
+        status: "Objeto postado nos Correios",
+        detail: "Código de rastreio BR948271645SP · SEDEX segurado.",
+      },
+      {
+        date: "2026-12-02 07:10",
+        location: "CTE Ribeirão Preto -> CTE Vila Maria/SP",
+        status: "Objeto em trânsito",
+        detail: "Encaminhado para unidade de tratamento em São Paulo – SP.",
+      },
+    ]),
+  );
+
+  db.prepare(`
+    UPDATE orders
+    SET payment_status = 'aprovado',
+        estimated_delivery_date = '2026-12-05',
+        estimated_delivery_days = 0,
+        package_weight_g = 280,
+        package_dimensions = '18x12x8 cm',
+        shipping_provider = 'Retirada na Oficina — Centro RP',
+        tracking_events_json = ?
+    WHERE code = 'PED-2026-1003' AND (tracking_events_json = '[]' OR tracking_events_json IS NULL)
+  `).run(
+    JSON.stringify([
+      {
+        date: "2026-12-04 16:40",
+        location: "Ribeirão Preto – SP",
+        status: "Pedido confirmado",
+        detail: "Pagamento PIX confirmado.",
+      },
+      {
+        date: "2026-12-04 17:15",
+        location: "Oficina Douglas Oakports — Centro RP",
+        status: "Em separação na bancada",
+        detail: "Lentes separadas para instalação na retirada.",
+      },
+    ]),
+  );
+
+  const cartsCount = db
+    .prepare("SELECT COUNT(*) as cnt FROM abandoned_carts")
+    .get() as { cnt: number };
+  if (cartsCount.cnt === 0) {
+    db.prepare(`
+      INSERT INTO abandoned_carts (
+        id, session_key, user_id, email, customer_name, items_json, subtotal, recovered, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, datetime('now', '-2 hours'), datetime('now', '-2 hours'))
+    `).run(
+      "cart-seed-1",
+      "seed-session-carlos",
+      null,
+      "carlos.rp@email.com",
+      "Carlos Henrique",
+      JSON.stringify([
+        {
+          productId: "oak-radar-ev",
+          name: "Radar EV Path",
+          brand: "Oakley",
+          color: "Matte Black / Prizm",
+          qty: 1,
+          price: 1690,
+          imageUrl: "/images/product-radar.jpg",
+        },
+      ]),
+      1690,
     );
   }
 }

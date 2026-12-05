@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { PIX_DISCOUNT_RATE } from "@/lib/site";
+import { DELIVERY_TYPE_LABELS, PIX_DISCOUNT_RATE } from "@/lib/site";
 import type { OrderItem, TrackingResult } from "@/lib/types";
 
 export const calculateShippingFn = createServerFn({ method: "GET" })
@@ -8,11 +8,27 @@ export const calculateShippingFn = createServerFn({ method: "GET" })
     z.object({
       cep: z.string().min(8),
       subtotal: z.number().min(0).optional(),
+      weightGramsOverride: z.number().min(100).optional(),
+      items: z
+        .array(
+          z.object({
+            category: z.string().optional(),
+            qty: z.number().int().min(1),
+          }),
+        )
+        .optional(),
     }),
   )
   .handler(async ({ data }) => {
-    const { lookupShippingByCep } = await import("@/server/mappers.server");
-    return lookupShippingByCep(data.cep, data.subtotal ?? 0);
+    const { calculateCorreiosShipping } = await import(
+      "@/server/correios.server"
+    );
+    return calculateCorreiosShipping({
+      cep: data.cep,
+      subtotal: data.subtotal ?? 0,
+      items: data.items,
+      weightGramsOverride: data.weightGramsOverride,
+    });
   });
 
 export const validateCouponFn = createServerFn({ method: "POST" })
@@ -79,8 +95,14 @@ export const createOrderFn = createServerFn({ method: "POST" })
       city: z.string().trim().optional(),
       state: z.string().trim().optional(),
       paymentMethod: z.enum(["pix", "cartao_credito", "boleto", "whatsapp"]),
+      installments: z.number().int().min(1).max(12).default(1),
+      cardLast4: z.string().trim().optional(),
+      cardBrand: z.string().trim().optional(),
       couponCode: z.string().trim().optional(),
       notes: z.string().trim().optional(),
+      createAccount: z.boolean().optional(),
+      accountPassword: z.string().optional(),
+      sessionKey: z.string().optional(),
       items: z
         .array(
           z.object({
@@ -93,26 +115,79 @@ export const createOrderFn = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const { getDb } = await import("@/server/db.server");
-    const { getSessionUser } = await import("@/server/auth.server");
+    const { getDb, hashPassword } = await import("@/server/db.server");
+    const { createSession, getSessionUser } = await import("@/server/auth.server");
+    const {
+      addBrazilianBusinessDays,
+      appendCorreiosTrackingEvent,
+      buildInitialTrackingEvents,
+      calculateCorreiosShipping,
+      calculatePackageSpecs,
+    } = await import("@/server/correios.server");
+    const { ensureAutomationScheduler } = await import(
+      "@/server/automation.server"
+    );
+    const { sendOrderConfirmedEmail, sendWelcomeEmail } = await import(
+      "@/server/email.server"
+    );
     const {
       generateProtocolCode,
-      lookupShippingByCep,
       mapCouponRow,
       mapOrderRow,
       mapProductRow,
       newId,
     } = await import("@/server/mappers.server");
 
+    ensureAutomationScheduler();
     const db = getDb();
-    const sessionUser = getSessionUser();
+    let sessionUser = getSessionUser();
 
     if (data.deliveryType !== "retirada_rp") {
       if (!data.cep || data.cep.replace(/\D/g, "").length !== 8) {
-        throw new Error("Informe um CEP válido para calcular a entrega.");
+        throw new Error("Informe um CEP válido para calcular o frete Correios.");
       }
       if (!data.address || data.address.trim().length < 5) {
         throw new Error("Informe o endereço completo para entrega.");
+      }
+    }
+
+    if (data.createAccount && !sessionUser) {
+      const emailLower = data.customerEmail.trim().toLowerCase();
+      const exists = db
+        .prepare("SELECT id FROM users WHERE LOWER(email) = ? LIMIT 1")
+        .get(emailLower);
+      if (!exists) {
+        if (!data.accountPassword || data.accountPassword.length < 6) {
+          throw new Error(
+            "Para criar conta automática, informe uma senha de pelo menos 6 caracteres.",
+          );
+        }
+        const uid = newId("usr");
+        db.prepare(
+          `INSERT INTO users (
+            id, name, email, phone, cpf, password_hash, role, default_cep, default_address, marketing_opt_in
+          ) VALUES (?, ?, ?, ?, ?, ?, 'customer', ?, ?, 1)`,
+        ).run(
+          uid,
+          data.customerName.trim(),
+          emailLower,
+          data.customerPhone.trim(),
+          data.customerCpf?.trim() || null,
+          hashPassword(data.accountPassword),
+          data.cep?.trim() || null,
+          data.address?.trim() || null,
+        );
+        createSession(uid);
+        sessionUser = getSessionUser();
+        try {
+          await sendWelcomeEmail({
+            toEmail: emailLower,
+            toName: data.customerName.trim(),
+            couponCode: "DOUGLAS10",
+          });
+        } catch {
+          // non-blocking
+        }
       }
     }
 
@@ -138,6 +213,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
         slug: prod.slug,
         name: prod.name,
         brand: prod.brand,
+        category: prod.category,
         color: reqItem.color,
         qty: reqItem.qty,
         unitPrice: prod.price,
@@ -180,12 +256,23 @@ export const createOrderFn = createServerFn({ method: "POST" })
       discount = Math.round((discount + pixDiscount) * 100) / 100;
     }
 
+    const specs = calculatePackageSpecs(
+      resolvedItems.map((i) => ({ category: i.category, qty: i.qty })),
+    );
+
     let shippingCost = 0;
     let resolvedCity = data.city || "Ribeirão Preto";
     let resolvedState = data.state || "SP";
+    let estimatedDate = addBrazilianBusinessDays(0).isoDate;
+    let estimatedDays = 0;
+    let shippingProvider = "Balcão Douglas Oakports RP";
 
     if (data.deliveryType !== "retirada_rp" && data.cep) {
-      const shipInfo = await lookupShippingByCep(data.cep, subtotal);
+      const shipInfo = await calculateCorreiosShipping({
+        cep: data.cep,
+        subtotal,
+        items: resolvedItems.map((i) => ({ category: i.category, qty: i.qty })),
+      });
       const chosen = shipInfo.options.find((o) => o.id === data.deliveryType);
       if (!chosen) {
         throw new Error("Modalidade de entrega indisponível para o CEP informado.");
@@ -193,9 +280,44 @@ export const createOrderFn = createServerFn({ method: "POST" })
       shippingCost = chosen.price;
       resolvedCity = data.city?.trim() || shipInfo.city;
       resolvedState = data.state?.trim() || shipInfo.state;
+      estimatedDate = chosen.estimatedDate;
+      estimatedDays = chosen.businessDays;
+      shippingProvider = chosen.provider;
     }
 
-    const total = Math.max(0, Math.round((subtotal - discount + shippingCost) * 100) / 100);
+    const total = Math.max(
+      0,
+      Math.round((subtotal - discount + shippingCost) * 100) / 100,
+    );
+
+    const paymentStatus =
+      data.paymentMethod === "cartao_credito" ? "aprovado" : "aguardando";
+    const orderStatus =
+      paymentStatus === "aprovado" ? "confirmado" : "pendente";
+
+    let trackingEvents = buildInitialTrackingEvents({
+      paymentStatus,
+      deliveryLabel:
+        DELIVERY_TYPE_LABELS[data.deliveryType] || data.deliveryType,
+    });
+    if (orderStatus === "confirmado") {
+      trackingEvents = appendCorreiosTrackingEvent(
+        trackingEvents,
+        "preparando",
+        null,
+        resolvedCity,
+        resolvedState,
+      );
+    }
+
+    const extraNotes = [
+      data.notes?.trim() || "",
+      data.paymentMethod === "cartao_credito" && data.cardLast4
+        ? `Cartão ${data.cardBrand || ""} **** ${data.cardLast4} (${data.installments}x)`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" | ");
 
     const orderId = newId("ord");
     let orderCode = generateProtocolCode("PED");
@@ -225,15 +347,17 @@ export const createOrderFn = createServerFn({ method: "POST" })
       db.prepare(
         `INSERT INTO orders (
           id, code, user_id, customer_name, customer_email, customer_phone, customer_cpf,
-          delivery_type, cep, address, city, state, payment_method, coupon_code,
-          subtotal, discount, shipping_cost, total, status, notes, items_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendente', ?, ?)`,
+          delivery_type, cep, address, city, state, payment_method, payment_status, installments,
+          coupon_code, subtotal, discount, shipping_cost, total, status,
+          estimated_delivery_date, estimated_delivery_days, package_weight_g, package_dimensions,
+          shipping_provider, tracking_events_json, notes, items_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         orderId,
         orderCode,
         sessionUser?.id ?? null,
         data.customerName,
-        data.customerEmail,
+        data.customerEmail.trim().toLowerCase(),
         data.customerPhone,
         data.customerCpf || null,
         data.deliveryType,
@@ -245,14 +369,33 @@ export const createOrderFn = createServerFn({ method: "POST" })
         resolvedCity,
         resolvedState,
         data.paymentMethod,
+        paymentStatus,
+        data.installments,
         appliedCouponCode,
         subtotal,
         discount,
         shippingCost,
         total,
-        data.notes || null,
+        orderStatus,
+        estimatedDate,
+        estimatedDays,
+        specs.billedWeightGrams,
+        specs.dimensions,
+        shippingProvider,
+        JSON.stringify(trackingEvents),
+        extraNotes || null,
         JSON.stringify(resolvedItems),
       );
+
+      if (data.sessionKey) {
+        db.prepare(
+          "UPDATE abandoned_carts SET recovered = 1, updated_at = datetime('now') WHERE session_key = ?",
+        ).run(data.sessionKey);
+      }
+      db.prepare(
+        "UPDATE abandoned_carts SET recovered = 1, updated_at = datetime('now') WHERE LOWER(COALESCE(email, '')) = LOWER(?)",
+      ).run(data.customerEmail.trim());
+
       db.exec("COMMIT");
     } catch (err) {
       db.exec("ROLLBACK");
@@ -269,7 +412,137 @@ export const createOrderFn = createServerFn({ method: "POST" })
         ? `00020126580014BR.GOV.BCB.PIX0130contato@douglasoakports.com.br5204000053039865406${total.toFixed(2)}5802BR5916DOUGLAS OAKPORTS6014RIBEIRAO PRETO62180514${order.code}6304A1B2`
         : null;
 
-    return { order, pixCopyPaste };
+    let emailSent: { id: string; subject: string; toEmail: string } | null = null;
+    try {
+      const sent = await sendOrderConfirmedEmail({ order, pixCopyPaste });
+      emailSent = {
+        id: sent.id,
+        subject: sent.subject,
+        toEmail: sent.toEmail,
+      };
+    } catch {
+      // non-blocking
+    }
+
+    return { order, pixCopyPaste, emailSent };
+  });
+
+export const confirmOrderPaymentFn = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ code: z.string().trim().min(3) }))
+  .handler(async ({ data }) => {
+    const { getDb } = await import("@/server/db.server");
+    const { appendCorreiosTrackingEvent } = await import(
+      "@/server/correios.server"
+    );
+    const { sendOrderConfirmedEmail } = await import("@/server/email.server");
+    const { mapOrderRow } = await import("@/server/mappers.server");
+
+    const db = getDb();
+    const row = db
+      .prepare("SELECT * FROM orders WHERE UPPER(code) = UPPER(?) LIMIT 1")
+      .get(data.code.trim()) as never;
+    if (!row) throw new Error("Pedido não encontrado.");
+
+    const existing = mapOrderRow(row);
+    const nextEvents = appendCorreiosTrackingEvent(
+      existing.trackingEvents,
+      "confirmado",
+      existing.trackingCode,
+      existing.city,
+      existing.state,
+    );
+
+    db.prepare(
+      `UPDATE orders
+       SET payment_status = 'aprovado',
+           status = CASE WHEN status = 'pendente' THEN 'confirmado' ELSE status END,
+           tracking_events_json = ?,
+           updated_at = datetime('now')
+       WHERE id = ?`,
+    ).run(JSON.stringify(nextEvents), existing.id);
+
+    const updatedRow = db
+      .prepare("SELECT * FROM orders WHERE id = ?")
+      .get(existing.id) as never;
+    const order = mapOrderRow(updatedRow);
+
+    let emailSent: { id: string; subject: string; toEmail: string } | null = null;
+    try {
+      const sent = await sendOrderConfirmedEmail({ order, pixCopyPaste: null });
+      emailSent = {
+        id: sent.id,
+        subject: sent.subject,
+        toEmail: sent.toEmail,
+      };
+    } catch {
+      // ignore
+    }
+
+    return { order, emailSent };
+  });
+
+export const syncAbandonedCartFn = createServerFn({ method: "POST" })
+  .inputValidator(
+    z.object({
+      sessionKey: z.string().min(4),
+      email: z.string().trim().email().optional().or(z.literal("")),
+      customerName: z.string().trim().optional(),
+      items: z.array(
+        z.object({
+          productId: z.string(),
+          name: z.string(),
+          brand: z.string(),
+          color: z.string(),
+          qty: z.number().int().min(1),
+          price: z.number().min(0),
+          imageUrl: z.string().optional(),
+        }),
+      ),
+      subtotal: z.number().min(0),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const { getDb } = await import("@/server/db.server");
+    const { getSessionUser } = await import("@/server/auth.server");
+    const { newId } = await import("@/server/mappers.server");
+
+    const db = getDb();
+    const user = getSessionUser();
+    const email = (data.email?.trim() || user?.email || "").toLowerCase() || null;
+    const customerName = data.customerName?.trim() || user?.name || null;
+
+    if (data.items.length === 0) {
+      db.prepare(
+        "UPDATE abandoned_carts SET recovered = 1, updated_at = datetime('now') WHERE session_key = ?",
+      ).run(data.sessionKey);
+      return { ok: true };
+    }
+
+    const id = newId("cart");
+    db.prepare(
+      `INSERT INTO abandoned_carts (
+        id, session_key, user_id, email, customer_name, items_json, subtotal, recovered, reminder_sent_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, NULL, datetime('now'))
+      ON CONFLICT(session_key) DO UPDATE SET
+        user_id = COALESCE(excluded.user_id, abandoned_carts.user_id),
+        email = COALESCE(excluded.email, abandoned_carts.email),
+        customer_name = COALESCE(excluded.customer_name, abandoned_carts.customer_name),
+        items_json = excluded.items_json,
+        subtotal = excluded.subtotal,
+        recovered = 0,
+        reminder_sent_at = NULL,
+        updated_at = datetime('now')`,
+    ).run(
+      id,
+      data.sessionKey,
+      user?.id ?? null,
+      email,
+      customerName,
+      JSON.stringify(data.items),
+      data.subtotal,
+    );
+
+    return { ok: true };
   });
 
 export const trackCodeFn = createServerFn({ method: "GET" })
@@ -306,21 +579,32 @@ export const trackCodeFn = createServerFn({ method: "GET" })
     }
 
     const orderRow = db
-      .prepare("SELECT * FROM orders WHERE UPPER(code) = ? LIMIT 1")
-      .get(normalized) as never;
+      .prepare(
+        "SELECT * FROM orders WHERE UPPER(code) = ? OR UPPER(COALESCE(tracking_code, '')) = ? LIMIT 1",
+      )
+      .get(normalized, normalized) as never;
     if (orderRow) {
       const o = mapOrderRow(orderRow);
       return {
         kind: "order",
         code: o.code,
         status: o.status,
+        paymentMethod: o.paymentMethod,
+        paymentStatus: o.paymentStatus,
+        installments: o.installments,
         customerFirstName: o.customerName.split(" ")[0] || o.customerName,
         city: o.city,
         state: o.state,
         deliveryType: o.deliveryType,
-        paymentMethod: o.paymentMethod,
         total: o.total,
+        shippingCost: o.shippingCost,
         trackingCode: o.trackingCode,
+        estimatedDeliveryDate: o.estimatedDeliveryDate,
+        estimatedDeliveryDays: o.estimatedDeliveryDays,
+        packageWeightGrams: o.packageWeightGrams,
+        packageDimensions: o.packageDimensions,
+        shippingProvider: o.shippingProvider,
+        trackingEvents: o.trackingEvents,
         items: o.items.map((i) => ({
           name: i.name,
           color: i.color,
@@ -358,7 +642,9 @@ export const trackCodeFn = createServerFn({ method: "GET" })
 export const listMyOrdersFn = createServerFn({ method: "GET" }).handler(async () => {
   const { getDb } = await import("@/server/db.server");
   const { requireAuthUser } = await import("@/server/auth.server");
-  const { mapOrderRow, mapRepairRow } = await import("@/server/mappers.server");
+  const { mapEmailLogRow, mapOrderRow, mapRepairRow } = await import(
+    "@/server/mappers.server"
+  );
 
   const user = requireAuthUser();
   const db = getDb();
@@ -375,8 +661,30 @@ export const listMyOrdersFn = createServerFn({ method: "GET" }).handler(async ()
     )
     .all(user.id, user.email) as never[];
 
+  const emailRows = db
+    .prepare(
+      "SELECT * FROM email_logs WHERE LOWER(to_email) = LOWER(?) ORDER BY created_at DESC LIMIT 30",
+    )
+    .all(user.email) as never[];
+
   return {
     orders: orderRows.map(mapOrderRow),
     repairs: repairRows.map(mapRepairRow),
+    emails: emailRows.map(mapEmailLogRow),
   };
 });
+
+export const getEmailPreviewByOrderFn = createServerFn({ method: "GET" })
+  .inputValidator(z.object({ code: z.string().min(3) }))
+  .handler(async ({ data }) => {
+    const { getDb } = await import("@/server/db.server");
+    const { mapEmailLogRow } = await import("@/server/mappers.server");
+
+    const db = getDb();
+    const row = db
+      .prepare(
+        "SELECT * FROM email_logs WHERE UPPER(COALESCE(related_code, '')) = UPPER(?) ORDER BY created_at DESC LIMIT 1",
+      )
+      .get(data.code.trim()) as never;
+    return row ? mapEmailLogRow(row) : null;
+  });

@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Logo } from "./Logo";
 import { useCart } from "@/lib/cart";
 import { formatBRL } from "@/lib/products";
+import { useTheme } from "@/lib/theme";
 import type { SessionUser } from "@/lib/types";
 import { getCurrentUserFn } from "@/lib/api/auth.functions";
 
@@ -37,7 +38,7 @@ const NAV: NavItem[] = [
     ],
   },
   { label: "Manutenção", to: "/manutencao" },
-  { label: "Identificar modelo", to: "/identificar-modelo" },
+  { label: "Identificar", to: "/identificar-modelo" },
   { label: "Rastrear", to: "/rastrear" },
   { label: "Contato", to: "/contato" },
 ];
@@ -51,6 +52,7 @@ export function SiteHeader() {
 
   const navigate = useNavigate();
   const { items, count, subtotal, setQty, remove, drawerOpen, setDrawerOpen } = useCart();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     getCurrentUserFn()
@@ -71,9 +73,9 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8">
-          <Link to="/" aria-label="Página inicial">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl transition-colors">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-2.5 md:px-6">
+          <Link to="/" aria-label="Página inicial" className="shrink-0">
             <Logo />
           </Link>
 
@@ -91,14 +93,14 @@ export function SiteHeader() {
                     <button
                       type="button"
                       onClick={() => setOpenMenu(isOpen ? null : item.label)}
-                      className="flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary xl:text-sm"
+                      className="flex items-center gap-1 whitespace-nowrap px-2 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                     >
                       {item.label}
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-3 w-3"
+                        className="h-3 w-3 shrink-0"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2.5"
@@ -128,8 +130,11 @@ export function SiteHeader() {
                 <Link
                   key={item.label}
                   to={item.to!}
-                  className="whitespace-nowrap px-2.5 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary xl:text-sm"
-                  activeProps={{ className: "whitespace-nowrap px-2.5 py-2 text-xs font-medium uppercase tracking-wider text-primary xl:text-sm" }}
+                  className="whitespace-nowrap px-2 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
+                  activeProps={{
+                    className:
+                      "whitespace-nowrap px-2 py-2 text-xs font-medium uppercase tracking-wider text-primary",
+                  }}
                 >
                   {item.label}
                 </Link>
@@ -137,12 +142,46 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            {/* Theme Switcher Pill (Claro / Escuro) */}
+            <div
+              role="group"
+              aria-label="Selecionar tema de fundo"
+              className="hidden shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-card p-0.5 sm:inline-flex"
+            >
+              <button
+                type="button"
+                onClick={() => setTheme("light")}
+                aria-pressed={theme === "light"}
+                title="Fundo Branco (Claro)"
+                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                  theme === "light"
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                ☀ Branco
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme("dark")}
+                aria-pressed={theme === "dark"}
+                title="Fundo Escuro"
+                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                  theme === "dark"
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                🌙 Escuro
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-label="Buscar produtos ou código"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <circle cx="11" cy="11" r="7" />
@@ -153,7 +192,7 @@ export function SiteHeader() {
             {user?.role === "admin" && (
               <Link
                 to="/admin"
-                className="hidden items-center gap-1 rounded-full border border-primary/50 bg-primary/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground md:inline-flex"
+                className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-primary/50 bg-primary/15 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-primary-foreground xl:inline-flex"
               >
                 Admin
               </Link>
@@ -162,9 +201,9 @@ export function SiteHeader() {
             <Link
               to="/conta"
               aria-label="Minha Conta"
-              className="hidden h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+              className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
               </svg>
@@ -175,14 +214,14 @@ export function SiteHeader() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir carrinho"
-              className="relative flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary"
+              className="relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 text-xs font-semibold transition-colors hover:border-primary"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M3 3h2l2.5 13h11l2.5-9H6" />
                 <circle cx="9" cy="20" r="1.5" />
                 <circle cx="18" cy="20" r="1.5" />
               </svg>
-              <span className="hidden sm:inline">Carrinho</span>
+              <span className="hidden xl:inline">Carrinho</span>
               {count > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
                   {count}
@@ -194,7 +233,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label="Abrir menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border lg:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border lg:hidden"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
                 {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
@@ -230,6 +269,36 @@ export function SiteHeader() {
         {open && (
           <nav className="border-t border-border bg-background lg:hidden">
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-3">
+              <div className="mb-2 flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Tema de fundo
+                </span>
+                <div className="flex gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setTheme("light")}
+                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                      theme === "light"
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    ☀ Branco
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTheme("dark")}
+                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                      theme === "dark"
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    🌙 Escuro
+                  </button>
+                </div>
+              </div>
+
               {NAV.map((item) =>
                 item.children ? (
                   <div key={item.label} className="py-1">
@@ -254,7 +323,10 @@ export function SiteHeader() {
                     to={item.to!}
                     onClick={() => setOpen(false)}
                     className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-primary"
-                    activeProps={{ className: "rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-primary" }}
+                    activeProps={{
+                      className:
+                        "rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-primary",
+                    }}
                   >
                     {item.label}
                   </Link>

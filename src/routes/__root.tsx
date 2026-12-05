@@ -19,6 +19,7 @@ import { PromoBar } from "../components/PromoBar";
 import { Newsletter } from "../components/Newsletter";
 import { ExitIntentModal } from "../components/ExitIntentModal";
 import { CartProvider } from "../lib/cart";
+import { ThemeProvider, useTheme } from "../lib/theme";
 import { BUSINESS, SITE_URL } from "../lib/site";
 
 function NotFoundComponent() {
@@ -123,6 +124,8 @@ const localBusinessJsonLd = {
   ],
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('do_theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){}})();`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -166,6 +169,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        children: themeInitScript,
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify(localBusinessJsonLd),
       },
@@ -179,7 +185,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -191,25 +197,34 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function ThemedShell() {
+  const { theme } = useTheme();
+  return (
+    <CartProvider>
+      <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-200">
+        <PromoBar />
+        <SiteHeader />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Newsletter />
+        <SiteFooter />
+      </div>
+      <WhatsAppFloat />
+      <ExitIntentModal />
+      <Toaster position="bottom-left" richColors theme={theme} />
+    </CartProvider>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
-          <PromoBar />
-          <SiteHeader />
-          <main className="flex-1">
-            <Outlet />
-          </main>
-          <Newsletter />
-          <SiteFooter />
-        </div>
-        <WhatsAppFloat />
-        <ExitIntentModal />
-        <Toaster position="bottom-left" richColors theme="dark" />
-      </CartProvider>
+      <ThemeProvider>
+        <ThemedShell />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

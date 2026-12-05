@@ -4,45 +4,70 @@ import { toast } from "sonner";
 import { getCurrentUserFn } from "@/lib/api/auth.functions";
 import {
   calculateShippingFn,
+  confirmOrderPaymentFn,
   createOrderFn,
+  getEmailPreviewByOrderFn,
   validateCouponFn,
 } from "@/lib/api/orders.functions";
 import { useCart } from "@/lib/cart";
 import { formatBRL, whatsappUrl } from "@/lib/products";
 import {
   BUSINESS,
+  DELIVERY_TYPE_LABELS,
   PAYMENT_METHOD_LABELS,
   PIX_DISCOUNT_RATE,
 } from "@/lib/site";
 import type {
   Coupon,
   DeliveryType,
+  EmailLog,
   Order,
   PaymentMethod,
+  SessionUser,
   ShippingLookupResult,
 } from "@/lib/types";
 
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
     meta: [
-      { title: "Carrinho & Checkout | Douglas Oakports" },
-      { name: "description", content: "Revise seus itens, aplique cupom e finalize seu pedido." },
+      { title: "Carrinho & Checkout Completo | Douglas Oakports" },
+      { name: "description", content: "Calcule frete exato dos Correios, pague por PIX ou cartão em 12x e acompanhe seu pedido." },
       { name: "robots", content: "noindex" },
     ],
   }),
   component: CartPage,
 });
 
-function CartPage() {
-  const { items, hydrated, setQty, remove, subtotal, clear } = useCart();
+function detectCardBrand(num: string): string {
+  const digits = num.replace(/\D/g, "");
+  if (digits.startsWith("4")) return "Visa";
+  if (/^(5[1-5]|2[2-7])/.test(digits)) return "Mastercard";
+  if (/^(34|37)/.test(digits)) return "Amex";
+  if (/^(636|4011|4312|4389|4514|4576|5041|5066|5090|6277|650|651|655)/.test(digits))
+    return "Elo";
+  return "Cartão";
+}
 
+function formatCardNumber(val: string): string {
+  const digits = val.replace(/\D/g, "").slice(0, 16);
+  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+
+function CartPage() {
+  const { items, hydrated, sessionKey, setQty, remove, subtotal, clear, syncLeadInfo } =
+    useCart();
+
+  const [user, setUser] = useState<SessionUser | null>(null);
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerCpf, setCustomerCpf] = useState("");
 
   const [cep, setCep] = useState("");
-  const [address, setAddress] = useState("");
+  const [street, setStreet] = useState("");
+  const [number, setNumber] = useState("");
+  const [complement, setComplement] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
   const [city, setCity] = useState("Ribeirão Preto");
   const [state, setState] = useState("SP");
 
@@ -58,46 +83,74 @@ function CartPage() {
   const [couponLoading, setCouponLoading] = useState(false);
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix");
+  const [installments, setInstallments] = useState(1);
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardHolder, setCardHolder] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
+
+  const [createAccount, setCreateAccount] = useState(false);
+  const [accountPassword, setAccountPassword] = useState("");
   const [notes, setNotes] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
+  const [confirmingPix, setConfirmingPix] = useState(false);
   const [completed, setCompleted] = useState<{
     order: Order;
     pixCopyPaste: string | null;
+    emailSent: { id: string; subject: string; toEmail: string } | null;
   } | null>(null);
+  const [emailPreview, setEmailPreview] = useState<EmailLog | null>(null);
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   useEffect(() => {
     getCurrentUserFn()
       .then((u) => {
+        setUser(u);
         if (u) {
           setCustomerName((v) => v || u.name);
           setCustomerEmail((v) => v || u.email);
           setCustomerPhone((v) => v || u.phone || "");
+          setCustomerCpf((v) => v || u.cpf || "");
           if (u.defaultCep) setCep((v) => v || u.defaultCep || "");
-          if (u.defaultAddress) setAddress((v) => v || u.defaultAddress || "");
+          if (u.defaultAddress) setStreet((v) => v || u.defaultAddress || "");
         }
       })
       .catch(() => {});
   }, []);
 
-  async function handleCalcShipping() {
-    const clean = cep.replace(/\D/g, "");
+  useEffect(() => {
+    if (customerEmail.includes("@")) {
+      syncLeadInfo(customerEmail, customerName);
+    }
+  }, [customerEmail, customerName, syncLeadInfo]);
+
+  async function handleCalcShipping(customCep?: string) {
+    const clean = (customCep ?? cep).replace(/\D/g, "");
     if (clean.length !== 8) {
       toast.error("Informe um CEP válido com 8 dígitos.");
       return;
     }
     setShipLoading(true);
     try {
-      const res = await calculateShippingFn({ data: { cep: clean, subtotal } });
+      const res = await calculateShippingFn({
+        data: {
+          cep: clean,
+          subtotal,
+          items: items.map((i) => ({ category: i.category, qty: i.qty })),
+        },
+      });
       setShipResult(res);
       setCity(res.city);
       setState(res.state);
-      if (res.street && !address) {
-        setAddress(`${res.street}${res.neighborhood ? ` — ${res.neighborhood}` : ""}`);
-      }
+      if (res.street) setStreet(res.street);
+      if (res.neighborhood) setNeighborhood(res.neighborhood);
       if (res.options.length > 0) {
-        setDeliveryType(res.options[0].id);
+        const preferred =
+          res.options.find((o) => o.id === "correios_sedex") ?? res.options[0];
+        setDeliveryType(preferred.id);
       }
+      toast.success(`Frete calculado para ${res.city} – ${res.state}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao calcular frete.");
     } finally {
@@ -138,8 +191,25 @@ function CartPage() {
       toast.error("Calcule o frete pelo CEP antes de finalizar.");
       return;
     }
+    if (paymentMethod === "cartao_credito") {
+      const cleanCard = cardNumber.replace(/\D/g, "");
+      if (cleanCard.length < 13 || !cardHolder.trim() || !cardExpiry.trim() || cardCvv.length < 3) {
+        toast.error("Preencha todos os dados do cartão de crédito.");
+        return;
+      }
+    }
+    const fullAddress = [
+      street,
+      number ? `nº ${number}` : "",
+      complement,
+      neighborhood ? `— ${neighborhood}` : "",
+    ]
+      .filter(Boolean)
+      .join(", ");
+
     setSubmitting(true);
     try {
+      const cardDigits = cardNumber.replace(/\D/g, "");
       const res = await createOrderFn({
         data: {
           customerName,
@@ -148,12 +218,18 @@ function CartPage() {
           customerCpf,
           deliveryType,
           cep: cep || undefined,
-          address: address || undefined,
+          address: fullAddress || undefined,
           city,
           state,
           paymentMethod,
+          installments: paymentMethod === "cartao_credito" ? installments : 1,
+          cardLast4: cardDigits.slice(-4) || undefined,
+          cardBrand: cardDigits ? detectCardBrand(cardDigits) : undefined,
           couponCode: appliedCoupon?.coupon.code,
           notes,
+          createAccount: !user && createAccount,
+          accountPassword: accountPassword || undefined,
+          sessionKey,
           items: items.map((i) => ({
             productId: i.productId,
             color: i.color,
@@ -163,7 +239,7 @@ function CartPage() {
       });
       setCompleted(res);
       clear();
-      toast.success(`Pedido ${res.order.code} confirmado!`);
+      toast.success(`Pedido ${res.order.code} finalizado com sucesso!`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao finalizar pedido.");
     } finally {
@@ -171,53 +247,164 @@ function CartPage() {
     }
   }
 
+  async function handleConfirmPixNow() {
+    if (!completed) return;
+    setConfirmingPix(true);
+    try {
+      const res = await confirmOrderPaymentFn({
+        data: { code: completed.order.code },
+      });
+      setCompleted({
+        order: res.order,
+        pixCopyPaste: null,
+        emailSent: res.emailSent,
+      });
+      toast.success("Pagamento PIX confirmado e e-mail atualizado enviado!");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Erro ao confirmar PIX.");
+    } finally {
+      setConfirmingPix(false);
+    }
+  }
+
+  async function openEmailPreviewModal() {
+    if (!completed) return;
+    try {
+      const log = await getEmailPreviewByOrderFn({
+        data: { code: completed.order.code },
+      });
+      if (log) {
+        setEmailPreview(log);
+        setPreviewModalOpen(true);
+      } else {
+        toast.info("Prévia de e-mail indisponível.");
+      }
+    } catch {
+      toast.error("Erro ao abrir prévia do e-mail.");
+    }
+  }
+
   if (completed) {
-    const { order, pixCopyPaste } = completed;
-    const waText = `Olá! Acabei de fechar o pedido ${order.code} no site.\nTotal: ${formatBRL(order.total)} (${PAYMENT_METHOD_LABELS[order.paymentMethod]}).\nItens:\n${order.items
+    const { order, pixCopyPaste, emailSent } = completed;
+    const waText = `Olá! Acabei de fechar o pedido ${order.code} no site.\nTotal: ${formatBRL(order.total)} (${PAYMENT_METHOD_LABELS[order.paymentMethod]}).\nPrevisão de entrega: ${order.estimatedDeliveryDate || "a confirmar"}.\nItens:\n${order.items
       .map((i) => `• ${i.qty}x ${i.name} (${i.color})`)
       .join("\n")}`;
 
     return (
-      <div className="mx-auto max-w-2xl px-4 py-14 md:py-20">
-        <div className="rounded-3xl border border-emerald-500/40 metal-plate p-8 text-center shadow-glow">
+      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+        <div className="rounded-3xl border border-emerald-500/40 metal-plate p-7 text-center shadow-glow md:p-10">
           <span className="inline-block rounded-full bg-emerald-500/15 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400">
-            Pedido Registrado
+            {order.paymentStatus === "aprovado"
+              ? "Compra Confirmada com Sucesso!"
+              : "Pedido Registrado — Aguardando Pagamento"}
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold">{order.code}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Obrigado, <strong className="text-foreground">{order.customerName}</strong>! Seu pedido foi salvo no sistema com estoque reservado.
+            Obrigado por comprar na Douglas Oakports,{" "}
+            <strong className="text-foreground">{order.customerName}</strong>!
           </p>
 
-          <div className="mt-6 rounded-2xl border border-border bg-background/80 p-5 text-left text-sm">
+          {order.estimatedDeliveryDate && (
+            <div className="mt-6 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+                Previsão Exata de Chegada
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-foreground">
+                {new Date(`${order.estimatedDeliveryDate}T12:00:00`).toLocaleDateString("pt-BR", {
+                  weekday: "long",
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {DELIVERY_TYPE_LABELS[order.deliveryType]}
+                {order.shippingProvider ? ` · ${order.shippingProvider}` : ""} ·{" "}
+                {(order.packageWeightGrams / 1000).toFixed(2)} kg
+              </p>
+            </div>
+          )}
+
+          <div className="mt-5 rounded-2xl border border-border bg-background/80 p-5 text-left text-sm">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Pagamento</span>
-              <span className="font-semibold">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</span>
+              <span className="font-semibold">
+                {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+                {order.installments > 1 ? ` (${order.installments}x sem juros)` : ""}
+              </span>
             </div>
             <div className="mt-2 flex justify-between">
+              <span className="text-muted-foreground">Status do pagamento</span>
+              <span
+                className={`font-bold uppercase ${
+                  order.paymentStatus === "aprovado" ? "text-emerald-400" : "text-amber-300"
+                }`}
+              >
+                {order.paymentStatus === "aprovado" ? "✓ Aprovado" : "Aguardando"}
+              </span>
+            </div>
+            <div className="mt-2 flex justify-between border-t border-border pt-2">
               <span className="text-muted-foreground">Total final</span>
-              <span className="font-display text-xl font-bold text-primary">
+              <span className="font-display text-2xl font-bold text-primary">
                 {formatBRL(order.total)}
               </span>
             </div>
           </div>
 
-          {pixCopyPaste && (
-            <div className="mt-5 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-left">
+          {pixCopyPaste && order.paymentStatus !== "aprovado" && (
+            <div className="mt-5 rounded-2xl border border-primary/40 bg-primary/10 p-5 text-left">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">
                 PIX Copia e Cola (Chave: {BUSINESS.pixKey})
               </p>
               <p className="mt-2 break-all rounded-lg bg-background p-2.5 font-mono text-[11px] text-muted-foreground">
                 {pixCopyPaste}
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(pixCopyPaste);
+                    toast.success("Código PIX copiado!");
+                  }}
+                  className="rounded-full border border-primary bg-background px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary"
+                >
+                  Copiar código PIX
+                </button>
+                <button
+                  type="button"
+                  disabled={confirmingPix}
+                  onClick={handleConfirmPixNow}
+                  className="rounded-full bg-emerald-600 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-500"
+                >
+                  {confirmingPix ? "Confirmando..." : "✓ Já paguei — Confirmar PIX agora"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {order.paymentMethod === "boleto" && order.paymentStatus !== "aprovado" && (
+            <div className="mt-5 rounded-2xl border border-border bg-background/80 p-4 text-left text-xs">
+              <p className="font-bold uppercase text-primary">Linha Digitável do Boleto</p>
+              <p className="mt-1 font-mono text-muted-foreground">
+                34191.79001 01043.510047 91020.150008 4 992100000{Math.round(order.total * 100)}
+              </p>
+            </div>
+          )}
+
+          {emailSent && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-4 py-3 text-left text-xs">
+              <div>
+                <p className="font-semibold text-emerald-400">
+                  ✉ E-mail automático enviado para {emailSent.toEmail}
+                </p>
+                <p className="text-muted-foreground">{emailSent.subject}</p>
+              </div>
               <button
                 type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(pixCopyPaste);
-                  toast.success("Código PIX copiado!");
-                }}
-                className="mt-3 rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground"
+                onClick={openEmailPreviewModal}
+                className="rounded-full border border-primary/50 px-3.5 py-1.5 text-[11px] font-bold uppercase text-primary hover:bg-primary hover:text-primary-foreground"
               >
-                Copiar código PIX
+                Visualizar e-mail enviado
               </button>
             </div>
           )}
@@ -228,18 +415,55 @@ function CartPage() {
               search={{ codigo: order.code } as never}
               className="rounded-full bg-gradient-ignition px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow"
             >
-              Acompanhar pedido
+              Acompanhar entrega Correios
+            </Link>
+            <Link
+              to="/conta"
+              className="rounded-full border border-border bg-background px-6 py-3 text-xs font-bold uppercase tracking-wider hover:border-primary"
+            >
+              Minha Conta
             </Link>
             <a
               href={whatsappUrl(waText)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-emerald-500/50 bg-emerald-500/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-emerald-300"
+              className="rounded-full border border-emerald-500/50 bg-emerald-500/15 px-5 py-3 text-xs font-bold uppercase tracking-wider text-emerald-300"
             >
-              Confirmar no WhatsApp
+              WhatsApp
             </a>
           </div>
         </div>
+
+        {previewModalOpen && emailPreview && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+            onClick={() => setPreviewModalOpen(false)}
+          >
+            <div
+              className="max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-border px-5 py-3">
+                <div>
+                  <p className="text-xs font-bold text-primary">E-mail Automático Enviado</p>
+                  <p className="text-sm font-semibold">{emailPreview.subject}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewModalOpen(false)}
+                  className="h-8 w-8 rounded-full border border-border text-sm"
+                >
+                  ✕
+                </button>
+              </div>
+              <iframe
+                title="Prévia do E-mail"
+                srcDoc={emailPreview.htmlBody}
+                className="h-[70vh] w-full bg-white"
+              />
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -272,16 +496,20 @@ function CartPage() {
     );
   }
 
+  const cardDigitsOnly = cardNumber.replace(/\D/g, "");
+  const cardBrand = detectCardBrand(cardDigitsOnly);
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-8 md:py-14">
-      <h1 className="font-display text-4xl font-bold md:text-5xl">Carrinho &amp; Checkout</h1>
+      <h1 className="font-display text-4xl font-bold md:text-5xl">Checkout Completo</h1>
       <p className="mt-2 text-muted-foreground">
-        Finalize direto no sistema ou retire hoje na nossa loja no Centro de Ribeirão Preto.
+        Cálculo exato pelos Correios, confirmação automática por e-mail e entrega rápida a partir de Ribeirão Preto – SP.
       </p>
 
-      <form onSubmit={handleCheckout} className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-        {/* Coluna Esquerda: Itens + Dados + Entrega */}
+      <form onSubmit={handleCheckout} className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        {/* Coluna Esquerda */}
         <div className="space-y-6">
+          {/* Itens */}
           <div className="space-y-3">
             {items.map((i) => (
               <div
@@ -339,9 +567,9 @@ function CartPage() {
             ))}
           </div>
 
-          {/* Dados do Cliente */}
+          {/* 1. Dados do Cliente */}
           <div className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="font-display text-xl font-bold">1. Seus dados</h2>
+            <h2 className="font-display text-xl font-bold">1. Dados do comprador</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <input
                 required
@@ -355,7 +583,7 @@ function CartPage() {
                 type="email"
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
-                placeholder="E-mail *"
+                placeholder="E-mail (para envio da confirmação) *"
                 className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
               />
               <input
@@ -368,32 +596,66 @@ function CartPage() {
               <input
                 value={customerCpf}
                 onChange={(e) => setCustomerCpf(e.target.value)}
-                placeholder="CPF (para Nota Fiscal - opcional)"
+                placeholder="CPF (Nota Fiscal / Correios)"
                 className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
               />
             </div>
+
+            {!user && (
+              <div className="mt-4 rounded-xl border border-border bg-background/70 p-4">
+                <label className="flex items-center gap-2 text-xs font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={createAccount}
+                    onChange={(e) => setCreateAccount(e.target.checked)}
+                  />
+                  Criar minha conta automaticamente para acompanhar pedidos e receber ofertas
+                </label>
+                {createAccount && (
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={accountPassword}
+                    onChange={(e) => setAccountPassword(e.target.value)}
+                    placeholder="Defina uma senha (mínimo 6 dígitos) *"
+                    className="mt-3 w-full rounded-lg border border-border bg-card px-4 py-2.5 text-sm focus:border-primary focus:outline-none"
+                  />
+                )}
+              </div>
+            )}
           </div>
 
-          {/* Entrega */}
+          {/* 2. Entrega & Frete Exato Correios */}
           <div className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="font-display text-xl font-bold">2. Entrega ou Retirada em Ribeirão Preto</h2>
+            <h2 className="font-display text-xl font-bold">
+              2. Entrega Correios / Ribeirão Preto
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Digite seu CEP para preencher o endereço automaticamente e calcular o valor exato de PAC e SEDEX.
+            </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <input
                 inputMode="numeric"
                 maxLength={9}
                 value={cep}
                 onChange={(e) => setCep(e.target.value)}
-                placeholder="CEP (ex: 14010-080)"
+                placeholder="CEP (ex: 01310-100)"
                 className="h-11 w-48 rounded-full border border-border bg-background px-4 text-sm focus:border-primary focus:outline-none"
               />
               <button
                 type="button"
-                onClick={handleCalcShipping}
+                onClick={() => handleCalcShipping()}
                 disabled={shipLoading}
-                className="h-11 rounded-full border border-primary bg-primary/15 px-5 text-xs font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
+                className="h-11 rounded-full bg-primary px-5 text-xs font-bold uppercase tracking-wider text-primary-foreground hover:opacity-90"
               >
-                {shipLoading ? "Calculando..." : "Calcular opções"}
+                {shipLoading ? "Calculando..." : "Calcular Correios"}
               </button>
+              {shipResult && (
+                <span className="self-center font-mono text-xs text-muted-foreground">
+                  Peso: {(shipResult.billedWeightGrams / 1000).toFixed(2)} kg · {shipResult.dimensions}
+                </span>
+              )}
             </div>
 
             <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -404,9 +666,15 @@ function CartPage() {
                     label: "Retirada na Oficina — Centro (Ribeirão Preto)",
                     subtitle: BUSINESS.address.street,
                     days: "Pronto em até 2 horas",
+                    businessDays: 0,
+                    estimatedDate: new Date().toISOString().slice(0, 10),
+                    estimatedDateFormatted: "hoje",
                     price: 0,
                     region: "Ribeirão Preto – SP",
                     localRp: true,
+                    provider: "Balcão RP",
+                    weightGrams: 360,
+                    dimensions: "18x12x8 cm",
                   },
                 ]
               ).map((opt) => (
@@ -426,18 +694,42 @@ function CartPage() {
                       {opt.price === 0 ? "GRÁTIS" : formatBRL(opt.price)}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-emerald-400">{opt.days}</p>
+                  <p className="mt-1 text-[11px] font-semibold text-emerald-400">
+                    Chega em: {opt.estimatedDateFormatted}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {opt.days} · {opt.provider}
+                  </p>
                 </button>
               ))}
             </div>
 
             {deliveryType !== "retirada_rp" && (
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-6">
                 <input
                   required
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Rua, número, complemento e bairro *"
+                  value={street}
+                  onChange={(e) => setStreet(e.target.value)}
+                  placeholder="Rua / Avenida *"
+                  className="sm:col-span-4 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+                <input
+                  required
+                  value={number}
+                  onChange={(e) => setNumber(e.target.value)}
+                  placeholder="Número *"
+                  className="sm:col-span-2 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+                <input
+                  value={complement}
+                  onChange={(e) => setComplement(e.target.value)}
+                  placeholder="Complemento (Apto, Bloco...)"
+                  className="sm:col-span-2 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                />
+                <input
+                  value={neighborhood}
+                  onChange={(e) => setNeighborhood(e.target.value)}
+                  placeholder="Bairro"
                   className="sm:col-span-2 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
                 />
                 <input
@@ -449,21 +741,21 @@ function CartPage() {
                     setState(s || "");
                   }}
                   placeholder="Cidade / UF"
-                  className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
+                  className="sm:col-span-2 rounded-lg border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
             )}
           </div>
         </div>
 
-        {/* Coluna Direita: Cupom + Pagamento + Resumo */}
+        {/* Coluna Direita */}
         <aside className="h-fit space-y-4 rounded-2xl border border-border metal-plate p-6">
-          <h2 className="font-display text-2xl font-bold">Resumo do pedido</h2>
+          <h2 className="font-display text-2xl font-bold">Resumo &amp; Pagamento</h2>
 
           {/* Cupom */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Cupom de desconto (ex: DOUGLAS10)
+              Cupom (ex: DOUGLAS10)
             </p>
             <div className="mt-2 flex gap-2">
               <input
@@ -488,10 +780,10 @@ function CartPage() {
             )}
           </div>
 
-          {/* Forma de pagamento */}
+          {/* Pagamento */}
           <div className="border-t border-border pt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              3. Forma de pagamento
+              3. Pagamento
             </p>
             <div className="mt-2 space-y-2">
               {(["pix", "cartao_credito", "boleto", "whatsapp"] as PaymentMethod[]).map(
@@ -516,6 +808,62 @@ function CartPage() {
                 ),
               )}
             </div>
+
+            {paymentMethod === "cartao_credito" && (
+              <div className="mt-3 space-y-2.5 rounded-xl border border-border bg-background/80 p-3.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-muted-foreground">Dados do Cartão</span>
+                  <span className="rounded bg-primary/15 px-2 py-0.5 font-mono text-[10px] font-bold text-primary">
+                    {cardBrand}
+                  </span>
+                </div>
+                <input
+                  required
+                  inputMode="numeric"
+                  value={cardNumber}
+                  onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+                  placeholder="0000 0000 0000 0000"
+                  className="w-full rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
+                />
+                <input
+                  required
+                  value={cardHolder}
+                  onChange={(e) => setCardHolder(e.target.value.toUpperCase())}
+                  placeholder="Nome impresso no cartão"
+                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs uppercase focus:border-primary focus:outline-none"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    required
+                    maxLength={5}
+                    value={cardExpiry}
+                    onChange={(e) => setCardExpiry(e.target.value)}
+                    placeholder="MM/AA"
+                    className="rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
+                  />
+                  <input
+                    required
+                    maxLength={4}
+                    inputMode="numeric"
+                    value={cardCvv}
+                    onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, ""))}
+                    placeholder="CVV"
+                    className="rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs focus:border-primary focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={installments}
+                  onChange={(e) => setInstallments(Number(e.target.value))}
+                  className="w-full rounded-lg border border-border bg-card px-3 py-2 text-xs font-semibold"
+                >
+                  {Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}x de {formatBRL(total / n)} sem juros
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           <textarea
@@ -547,6 +895,12 @@ function CartPage() {
               <span className="text-muted-foreground">Frete / Entrega</span>
               <span>{shippingCost === 0 ? "Grátis" : formatBRL(shippingCost)}</span>
             </div>
+            {selectedShipOption && (
+              <div className="flex justify-between text-xs text-emerald-400">
+                <span>Previsão exata</span>
+                <span>{selectedShipOption.estimatedDateFormatted}</span>
+              </div>
+            )}
             <div className="flex items-baseline justify-between border-t border-border pt-3">
               <span className="text-sm uppercase tracking-wider text-muted-foreground">Total</span>
               <span className="font-display text-3xl font-bold text-primary">
@@ -560,7 +914,7 @@ function CartPage() {
             disabled={submitting}
             className="flex w-full items-center justify-center rounded-full bg-gradient-ignition px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:opacity-95 disabled:opacity-50"
           >
-            {submitting ? "Processando pedido..." : "Confirmar Pedido"}
+            {submitting ? "Processando compra..." : "Finalizar Compra"}
           </button>
 
           <Link

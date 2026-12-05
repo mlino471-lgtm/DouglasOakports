@@ -6,25 +6,29 @@ import { getDb } from "./db.server";
 export const SESSION_COOKIE = "do_session";
 const SESSION_TTL_DAYS = 14;
 
-type UserRow = {
+export type UserRow = {
   id: string;
   name: string;
   email: string;
   phone: string | null;
+  cpf: string | null;
   role: string;
   default_cep: string | null;
   default_address: string | null;
+  marketing_opt_in: number | null;
 };
 
-function mapUserRow(row: UserRow): SessionUser {
+export function mapUserRow(row: UserRow): SessionUser {
   return {
     id: row.id,
     name: row.name,
     email: row.email,
     phone: row.phone,
+    cpf: row.cpf ?? null,
     role: (row.role === "admin" ? "admin" : "customer") as UserRole,
     defaultCep: row.default_cep,
     defaultAddress: row.default_address,
+    marketingOptIn: row.marketing_opt_in == null ? true : Boolean(row.marketing_opt_in),
   };
 }
 
@@ -80,7 +84,7 @@ export function getSessionUser(): SessionUser | null {
   const row = db
     .prepare(
       `
-      SELECT u.id, u.name, u.email, u.phone, u.role, u.default_cep, u.default_address, s.expires_at
+      SELECT u.id, u.name, u.email, u.phone, u.cpf, u.role, u.default_cep, u.default_address, u.marketing_opt_in, s.expires_at
       FROM sessions s
       JOIN users u ON u.id = s.user_id
       WHERE s.token = ?
