@@ -1,0 +1,116 @@
+import crypto from "node:crypto";
+import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
+import type { SessionUser, UserRole } from "@/lib/types";
+import { getDb } from "./db.server";
+
+export const SESSION_COOKIE = "do_session";
+const SESSION_TTL_DAYS = 14;
+
+type UserRow = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: string;
+  default_cep: string | null;
+  default_address: string | null;
+};
+
+function mapUserRow(row: UserRow): SessionUser {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    role: (row.role === "admin" ? "admin" : "customer") as UserRole,
+    defaultCep: row.default_cep,
+    defaultAddress: row.default_address,
+  };
+}
+
+export function createSession(userId: string): string {
+  const db = getDb();
+  const token = crypto.randomBytes(32).toString("hex");
+  const expires = new Date(
+    Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+
+  db.prepare(
+    "INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)",
+  ).run(token, userId, expires);
+
+  setCookie(SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_TTL_DAYS * 24 * 60 * 60,
+    secure: process.env.NODE_ENV === "production",
+  });
+
+  return token;
+}
+
+export function destroySession() {
+  try {
+    const token = getCookie(SESSION_COOKIE);
+    if (token) {
+      const db = getDb();
+      db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
+    }
+  } catch {
+    // ignore if no active request context
+  }
+  try {
+    deleteCookie(SESSION_COOKIE, { path: "/" });
+  } catch {
+    // ignore
+  }
+}
+
+export function getSessionUser(): SessionUser | null {
+  let token: string | undefined;
+  try {
+    token = getCookie(SESSION_COOKIE);
+  } catch {
+    return null;
+  }
+  if (!token) return null;
+
+  const db = getDb();
+  const row = db
+    .prepare(
+      `
+      SELECT u.id, u.name, u.email, u.phone, u.role, u.default_cep, u.default_address, s.expires_at
+      FROM sessions s
+      JOIN users u ON u.id = s.user_id
+      WHERE s.token = ?
+      LIMIT 1
+    `,
+    )
+    .get(token) as (UserRow & { expires_at: string }) | undefined;
+
+  if (!row) return null;
+
+  if (new Date(row.expires_at).getTime() < Date.now()) {
+    db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
+    return null;
+  }
+
+  return mapUserRow(row);
+}
+
+export function requireAuthUser(): SessionUser {
+  const user = getSessionUser();
+  if (!user) {
+    throw new Error("Autenticação necessária. Faça login para continuar.");
+  }
+  return user;
+}
+
+export function requireAdminUser(): SessionUser {
+  const user = requireAuthUser();
+  if (user.role !== "admin") {
+    throw new Error("Acesso restrito ao administrador da loja.");
+  }
+  return user;
+}
