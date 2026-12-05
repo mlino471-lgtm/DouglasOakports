@@ -402,7 +402,7 @@ export async function calculateCorreiosShipping(params: {
 
   const originCep = (
     process.env.CORREIOS_ORIGIN_CEP ||
-    getSetting("origin_cep", "14010080")
+    getSetting("origin_cep", "14010170")
   ).replace(/\D/g, "");
 
   const subtotal = params.subtotal ?? 0;
@@ -468,7 +468,7 @@ export async function calculateCorreiosShipping(params: {
     options.push({
       id: "retirada_rp",
       label: "Retirada na Oficina — Centro (Ribeirão Preto)",
-      subtitle: "Rua Álvares Cabral, 642 · Ajuste fino gratuito na retirada",
+      subtitle: "Rua Garibaldi, 190, Sala 2 — Centro · Ajuste fino gratuito na retirada",
       days: "Pronto em até 2 horas",
       businessDays: 0,
       estimatedDate: today.isoDate,

@@ -99,7 +99,7 @@ function AdminPage() {
   const [campaigns, setCampaigns] = useState<MarketingCampaign[]>([]);
   const [audienceCount, setAudienceCount] = useState(0);
   const [settings, setSettings] = useState<StoreSettings>({
-    origin_cep: "14010080",
+    origin_cep: "14010170",
     abandoned_cart_minutes: "15",
     auto_email_enabled: "1",
     auto_promo_on_coupon: "1",

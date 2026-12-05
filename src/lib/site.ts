@@ -25,11 +25,11 @@ export const BUSINESS = {
   instagram: "https://www.instagram.com/douglasoakports",
   facebook: "https://www.facebook.com/douglasxports/",
   address: {
-    street: "Rua Álvares Cabral, 642 — Centro",
+    street: "Rua Garibaldi, 190, Sala 2 — Centro",
     neighborhood: "Centro",
     city: "Ribeirão Preto",
     state: "SP",
-    postalCode: "14010-080",
+    postalCode: "14010-170",
     country: "BR",
   },
   hours: [

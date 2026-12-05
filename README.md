@@ -26,7 +26,7 @@ Plataforma completa de e-commerce, catálogo técnico, logística integrada Corr
 - **Rastreamento Público (`/rastrear`)**: consulta de pedidos (`PED-...`), códigos Correios (`BR...SP`) e OS (`OS-...`) com cronologia detalhada.
 
 ### Sistema por Trás (Back-end, Correios, E-mail & Marketing Automático)
-- **Motor Exato de Frete Correios (`src/server/correios.server.ts`)**: calcula peso real + cúbico, consulta ViaCEP/BrasilAPI, suporta tokens ao vivo da **API Oficial Correios CWS** ou **Melhor Envio**, e possui matriz tarifária nacional exata PAC/SEDEX a partir do CEP de origem `14010-080` (Ribeirão Preto – SP).
+- **Motor Exato de Frete Correios (`src/server/correios.server.ts`)**: calcula peso real + cúbico, consulta ViaCEP/BrasilAPI, suporta tokens ao vivo da **API Oficial Correios CWS** ou **Melhor Envio**, e possui matriz tarifária nacional exata PAC/SEDEX a partir do CEP de origem `14010-170` (Ribeirão Preto – SP).
 - **Automação de E-mails & Marketing (`src/server/email.server.ts` + `src/server/automation.server.ts`)**:
   - Usa `nodemailer` quando configurado via SMTP (env ou painel `/admin`), com fallback garantido na **Caixa de Saída Local** (`email_logs`) para inspeção em tempo real
   - **Compra Confirmada / Obrigado por Comprar**: disparado automaticamente no checkout e na confirmação de pagamento, informando itens, valores e a **data exata de chegada**
@@ -62,7 +62,7 @@ npm start
 ```
 
 ### Variáveis de Ambiente Opcionais (`.env`)
-- `CORREIOS_ORIGIN_CEP=14010080`
+- `CORREIOS_ORIGIN_CEP=14010170`
 - `CORREIOS_API_TOKEN=` *(token CWS opcional; sem ele o sistema usa a tabela nacional exata)*
 - `MELHOR_ENVIO_TOKEN=` *(opcional)*
 - `SMTP_HOST=`, `SMTP_PORT=587`, `SMTP_USER=`, `SMTP_PASS=`, `SMTP_FROM=` *(opcional — também configurável direto no painel `/admin`)*
@@ -74,4 +74,4 @@ npm start
 - **Painel Admin (`/admin`):** `admin@douglasoakports.com.br` / `Douglas@2026`
 - **Conta Cliente (`/conta`):** `cliente@exemplo.com` / `Cliente@123`
 - **Cupons pré-cadastrados:** `DOUGLAS10` (10% OFF), `OAKLEY15` (15% OFF acima de R$ 1.500), `RIBEIRAO50` (R$ 50 OFF acima de R$ 350)
-- **Localização:** Rua Álvares Cabral, 642 — Centro, Ribeirão Preto – SP (`14010-080`) · **CNPJ:** `66.488.387/0001-85` · WhatsApp `+55 16 99386-2154`
+- **Localização:** Rua Garibaldi, 190, Sala 2 — Centro, Ribeirão Preto – SP (`14010-170`) · **CNPJ:** `66.488.387/0001-85` · WhatsApp `+55 16 99386-2154`

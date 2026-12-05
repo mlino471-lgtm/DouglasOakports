@@ -564,7 +564,7 @@ export const adminGetMarketingDataFn = createServerFn({ method: "GET" }).handler
 
     const rawSettings = getAllSettings();
     const settings: StoreSettings = {
-      origin_cep: rawSettings.origin_cep || "14010080",
+      origin_cep: rawSettings.origin_cep || "14010170",
       abandoned_cart_minutes: rawSettings.abandoned_cart_minutes || "15",
       auto_email_enabled: rawSettings.auto_email_enabled || "1",
       auto_promo_on_coupon: rawSettings.auto_promo_on_coupon || "1",

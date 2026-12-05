@@ -13,7 +13,7 @@ export function ShippingCalc({ subtotal = 0 }: { subtotal?: number }) {
     e.preventDefault();
     const clean = cep.replace(/\D/g, "");
     if (clean.length !== 8) {
-      setError("Informe um CEP válido com 8 dígitos (ex: 14010-080).");
+      setError("Informe um CEP válido com 8 dígitos (ex: 14010-170).");
       return;
     }
     setLoading(true);
@@ -47,7 +47,7 @@ export function ShippingCalc({ subtotal = 0 }: { subtotal?: number }) {
             <div className="flex gap-2">
               <input
                 inputMode="numeric"
-                placeholder="Ex: 14010-080"
+                placeholder="Ex: 14010-170"
                 value={cep}
                 maxLength={9}
                 onChange={(e) => setCep(e.target.value)}

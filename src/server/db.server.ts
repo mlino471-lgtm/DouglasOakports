@@ -821,8 +821,8 @@ function seedIfEmpty(db: DatabaseSync) {
       "(16) 99386-2154",
       hashPassword("Douglas@2026"),
       "admin",
-      "14010-080",
-      "Rua Álvares Cabral, 642 — Centro, Ribeirão Preto - SP",
+      "14010-170",
+      "Rua Garibaldi, 190, Sala 2 — Centro, Ribeirão Preto - SP",
     );
     insUser.run(
       "usr-cliente-demo",
@@ -1160,7 +1160,7 @@ function seedIfEmpty(db: DatabaseSync) {
   }
 
   const defaultSettings: Record<string, string> = {
-    origin_cep: "14010080",
+    origin_cep: "14010170",
     abandoned_cart_minutes: "15",
     auto_email_enabled: "1",
     auto_promo_on_coupon: "1",

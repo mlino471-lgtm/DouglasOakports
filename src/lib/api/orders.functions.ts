@@ -374,7 +374,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
         data.cep || null,
         data.address ||
           (data.deliveryType === "retirada_rp"
-            ? "Retirada na Oficina — Rua Álvares Cabral, 642, Centro"
+            ? "Retirada na Oficina — Rua Garibaldi, 190, Sala 2, Centro"
             : null),
         resolvedCity,
         resolvedState,

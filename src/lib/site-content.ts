@@ -438,6 +438,18 @@ export function mergeSiteContent(partial?: Partial<SiteContent> | null): SiteCon
     business: {
       ...DEFAULT_SITE_CONTENT.business,
       ...(partial.business || {}),
+      street:
+        partial.business?.street &&
+        partial.business.street.trim() !== "" &&
+        partial.business.street !== "Rua Álvares Cabral, 642 — Centro"
+          ? partial.business.street
+          : DEFAULT_SITE_CONTENT.business.street,
+      postalCode:
+        partial.business?.postalCode &&
+        partial.business.postalCode.trim() !== "" &&
+        partial.business.postalCode !== "14010-080"
+          ? partial.business.postalCode
+          : DEFAULT_SITE_CONTENT.business.postalCode,
       cnpj:
         partial.business?.cnpj &&
         partial.business.cnpj.trim() !== "" &&

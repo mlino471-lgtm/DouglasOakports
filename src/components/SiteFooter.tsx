@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { useSiteContent } from "@/lib/site-content";
 
@@ -12,8 +12,17 @@ function PaymentBadge({ label }: { label: string }) {
 
 export function SiteFooter() {
   const { content } = useSiteContent();
+  const { pathname } = useLocation();
   const biz = content.business;
   const waHref = `https://wa.me/${biz.phoneRaw}`;
+  const isAdmin = pathname.startsWith("/admin");
+
+  const mapQuery = encodeURIComponent(
+    `${biz.street}, ${biz.city} - ${biz.state}, ${biz.postalCode}, Brasil`,
+  );
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+  const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
 
   return (
     <footer className="mt-20 border-t border-border bg-card">
@@ -145,6 +154,52 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+
+      {!isAdmin && (
+        <div className="border-t border-border bg-background/40">
+          <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-8">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+                  Localização Exata — Visite Nossa Loja e Oficina
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold text-foreground md:text-2xl">
+                  {biz.street} · {biz.city} – {biz.state} · CEP {biz.postalCode}
+                </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={mapOpenUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-border bg-card px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  📍 Abrir no Google Maps
+                </a>
+                <a
+                  href={mapDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-gradient-ignition px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:opacity-95"
+                >
+                  🧭 Traçar Rota
+                </a>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+              <iframe
+                title={`Localização ${biz.name} — ${biz.street}, ${biz.city} - ${biz.state}`}
+                src={mapEmbedUrl}
+                className="h-[340px] w-full border-0 md:h-[380px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted-foreground md:flex-row md:px-8">

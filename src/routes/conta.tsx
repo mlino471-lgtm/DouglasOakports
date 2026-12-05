@@ -277,7 +277,7 @@ function ContaPage() {
                 </div>
                 <div className="flex gap-2">
                   <input
-                    placeholder="CEP (ex: 14010-080)"
+                    placeholder="CEP (ex: 14010-170)"
                     value={authForm.defaultCep}
                     onChange={(e) =>
                       setAuthForm({ ...authForm, defaultCep: e.target.value })

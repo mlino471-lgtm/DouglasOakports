@@ -349,7 +349,7 @@ function ProductPage() {
                 maxLength={9}
                 value={cep}
                 onChange={(e) => setCep(e.target.value)}
-                placeholder="Digite seu CEP (ex: 14010-080)"
+                placeholder="Digite seu CEP (ex: 14010-170)"
                 className="h-10 flex-1 rounded-full border border-border bg-background px-4 text-xs text-foreground focus:border-primary focus:outline-none"
               />
               <button
