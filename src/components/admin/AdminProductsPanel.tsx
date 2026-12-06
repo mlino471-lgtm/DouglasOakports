@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import {
   adminDeleteProductFn,
@@ -88,12 +88,17 @@ export function AdminProductsPanel({
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState<string>("Todos");
   const [brandFilter, setBrandFilter] = useState<string>("Todas");
+  const [page, setPage] = useState(1);
   const [draft, setDraft] = useState<DraftProduct | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [newFeature, setNewFeature] = useState("");
   const [newColorName, setNewColorName] = useState("");
   const [newColorHex, setNewColorHex] = useState("#dc2626");
+
+  useEffect(() => {
+    setPage(1);
+  }, [search, catFilter, brandFilter]);
 
   const filtered = products.filter((p) => {
     if (catFilter !== "Todos" && p.category !== catFilter) return false;
@@ -107,6 +112,14 @@ export function AdminProductsPanel({
       (p.model ?? "").toLowerCase().includes(t)
     );
   });
+
+  const ADMIN_PAGE_SIZE = 20;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ADMIN_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = filtered.slice(
+    (safePage - 1) * ADMIN_PAGE_SIZE,
+    safePage * ADMIN_PAGE_SIZE,
+  );
 
   async function saveDraft(e: FormEvent) {
     e.preventDefault();
@@ -256,7 +269,7 @@ export function AdminProductsPanel({
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {filtered.map((p) => (
+            {paginated.map((p) => (
               <tr key={p.id} className="hover:bg-background/40">
                 <td className="p-4">
                   <div className="flex items-center gap-3">
@@ -369,6 +382,33 @@ export function AdminProductsPanel({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Paginação Admin */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
+        <span>
+          Página <strong className="text-foreground">{safePage}</strong> de{" "}
+          <strong className="text-foreground">{totalPages}</strong> ·{" "}
+          <strong className="text-foreground">{filtered.length}</strong> produtos
+        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={safePage <= 1}
+            onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+            className="rounded-full border border-border px-4 py-1.5 font-semibold text-foreground disabled:opacity-40 hover:border-primary"
+          >
+            Anterior
+          </button>
+          <button
+            type="button"
+            disabled={safePage >= totalPages}
+            onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+            className="rounded-full border border-border px-4 py-1.5 font-semibold text-foreground disabled:opacity-40 hover:border-primary"
+          >
+            Próxima
+          </button>
+        </div>
       </div>
 
       {/* Modal Completo de Produto */}

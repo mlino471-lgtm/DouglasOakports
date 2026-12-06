@@ -37,6 +37,7 @@ export function getDb(): DatabaseSync {
 
   initSchema(db);
   seedIfEmpty(db);
+  syncImportedCatalog(db);
 
   _db = db;
   return db;
@@ -285,6 +286,154 @@ function initSchema(db: DatabaseSync) {
   ensureColumn(db, "orders", "infinitepay_slug", "TEXT");
   ensureColumn(db, "orders", "infinitepay_nsu", "TEXT");
   ensureColumn(db, "orders", "infinitepay_receipt_url", "TEXT");
+}
+
+function syncImportedCatalog(db: DatabaseSync) {
+  const seedPath = path.resolve(process.cwd(), "src", "server", "catalog-import.json");
+  if (!fs.existsSync(seedPath)) return;
+
+  type ImportedColor = { name: string; hex: string };
+  type ImportedUpdated = {
+    id: string;
+    description: string;
+    features: string[];
+    colors: ImportedColor[];
+    imageUrl: string;
+    price: number;
+    comparePrice: number | null;
+  };
+  type ImportedProduct = {
+    id: string;
+    slug: string;
+    name: string;
+    brand: string;
+    category: string;
+    model: string | null;
+    sku: string;
+    price: number;
+    comparePrice: number | null;
+    stock: number;
+    active: number;
+    featured: number;
+    description: string;
+    features: string[];
+    colors: ImportedColor[];
+    imageUrl: string;
+    badge: string | null;
+    rating: number;
+    reviewsCount: number;
+  };
+  type CatalogImportFile = {
+    version: string;
+    updatedExisting?: ImportedUpdated[];
+    importedProducts?: ImportedProduct[];
+  };
+
+  let data: CatalogImportFile;
+  try {
+    data = JSON.parse(fs.readFileSync(seedPath, "utf-8")) as CatalogImportFile;
+  } catch {
+    return;
+  }
+
+  if (!data.version) return;
+  const currentRow = db
+    .prepare("SELECT value FROM store_settings WHERE key = 'catalog_import_version' LIMIT 1")
+    .get() as { value: string } | undefined;
+  if (currentRow?.value === data.version) return;
+
+  const updStmt = db.prepare(`
+    UPDATE products
+    SET description = ?,
+        features_json = ?,
+        colors_json = ?,
+        image_url = ?,
+        price = ?,
+        compare_price = ?,
+        updated_at = datetime('now')
+    WHERE id = ?
+  `);
+
+  const slugOwnerStmt = db.prepare(
+    "SELECT id FROM products WHERE slug = ? AND id != ? LIMIT 1",
+  );
+
+  const insStmt = db.prepare(`
+    INSERT INTO products (
+      id, slug, name, brand, category, model, sku, price, compare_price,
+      stock, active, featured, description, features_json, colors_json,
+      image_url, badge, rating, reviews_count
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      name = excluded.name,
+      brand = excluded.brand,
+      category = excluded.category,
+      model = excluded.model,
+      sku = excluded.sku,
+      price = excluded.price,
+      compare_price = excluded.compare_price,
+      stock = excluded.stock,
+      active = excluded.active,
+      featured = excluded.featured,
+      description = excluded.description,
+      features_json = excluded.features_json,
+      colors_json = excluded.colors_json,
+      image_url = excluded.image_url,
+      badge = excluded.badge,
+      updated_at = datetime('now')
+  `);
+
+  db.exec("BEGIN");
+  try {
+    for (const u of data.updatedExisting ?? []) {
+      updStmt.run(
+        u.description,
+        JSON.stringify(u.features ?? []),
+        JSON.stringify(u.colors ?? []),
+        u.imageUrl,
+        u.price,
+        u.comparePrice ?? null,
+        u.id,
+      );
+    }
+
+    for (const p of data.importedProducts ?? []) {
+      const conflict = slugOwnerStmt.get(p.slug, p.id) as { id: string } | undefined;
+      if (conflict) continue;
+      insStmt.run(
+        p.id,
+        p.slug,
+        p.name,
+        p.brand,
+        p.category,
+        p.model ?? null,
+        p.sku,
+        p.price,
+        p.comparePrice ?? null,
+        p.stock,
+        p.active ?? 1,
+        p.featured ?? 0,
+        p.description,
+        JSON.stringify(p.features ?? []),
+        JSON.stringify(p.colors ?? []),
+        p.imageUrl,
+        p.badge ?? null,
+        p.rating ?? 4.8,
+        p.reviewsCount ?? 2,
+      );
+    }
+
+    db.prepare(`
+      INSERT INTO store_settings (key, value, updated_at)
+      VALUES ('catalog_import_version', ?, datetime('now'))
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')
+    `).run(data.version);
+
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
 }
 
 function seedIfEmpty(db: DatabaseSync) {

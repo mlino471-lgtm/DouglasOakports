@@ -58,6 +58,7 @@ function Home() {
 
   const featured = products.filter((p) => p.category === "Óculos").slice(0, 4);
   const lentes = products.filter((p) => p.category === "Lentes").slice(0, 4);
+  const acessorios = products.filter((p) => p.category === "Acessórios").slice(0, 4);
   const heroProduct =
     products.find((p) => p.slug === hero.featuredProductSlug) ?? featured[0] ?? products[0];
 
@@ -312,6 +313,34 @@ function Home() {
           ))}
         </div>
       </section>
+
+      {/* BORRACHAS & ACESSÓRIOS */}
+      {acessorios.length > 0 && (
+        <section className="mx-auto w-full max-w-7xl px-4 pb-12 md:px-8">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-primary">
+                Oficina &amp; Manutenção
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">
+                Borrachas &amp; Acessórios
+              </h2>
+            </div>
+            <Link
+              to="/loja"
+              search={{ categoria: "Acessórios" } as never}
+              className="hidden text-sm font-semibold text-primary hover:underline sm:inline"
+            >
+              Todos os acessórios →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {acessorios.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* MANUTENÇÃO */}
       {workshopSection.enabled && (

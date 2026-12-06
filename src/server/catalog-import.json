@@ -1,0 +1,4847 @@
+{
+  "version": "v1-eba-kol",
+  "generatedAt": "2026-12-06T13:00:15.350401+00:00",
+  "updatedExisting": [
+    {
+      "id": "lens-oak-holbrook-prizm-ruby",
+      "slug": "lente-oakley-holbrook-prizm-ruby",
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Holbrook OO9102 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9102 (tamanho 55mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Holbrook OO9102 - 55mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "24k - Oakley Holbrook OO9102 - 55mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Orange - Oakley Holbrook OO9102 - 55mm",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "G15 - Oakley Holbrook OO9102 - 55mm",
+          "hex": "#2a4d3a"
+        },
+        {
+          "name": "Dark Ruby - Oakley Holbrook OO9102 - 55m",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Dark Blue - Oakley Holbrook OO9102 - 55m",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/lente-oakley-holbrook-prizm-ruby.jpg",
+      "price": 139.0,
+      "comparePrice": 209.0
+    },
+    {
+      "id": "lens-oak-juliet-fire",
+      "slug": "lente-oakley-juliet-fire-iridium",
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Juliet com lentes de ajuste de alta performance, projetadas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da peça 1 par de lentes de equilíbrio 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de ajuste (armação não incluída) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Juliet",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Juliet",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Juliet",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Juliet",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Juliet",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Juliet",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/lente-oakley-juliet-fire-iridium.jpg",
+      "price": 139.0,
+      "comparePrice": 209.0
+    },
+    {
+      "id": "lens-rb-aviator-g15",
+      "slug": "lente-rayban-aviator-g15",
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Aviator Large Metal RB3025L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB3025L (tamanho 58mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Aviator Large Metal RB30",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Aviator Large Metal R",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Aviator Large Metal RB3025",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Aviator Large Metal ",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Aviator Large Metal RB3",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Aviator Large Metal R",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/lente-rayban-aviator-g15.jpg",
+      "price": 139.0,
+      "comparePrice": 209.0
+    },
+    {
+      "id": "lens-rb-wayfarer-polarized",
+      "slug": "lente-rayban-wayfarer-polarizada",
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Wayfarer RB2140 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB2140 (tamanho 50mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Wayfarer RB2140 - 50mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Wayfarer RB2140 - 50m",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Wayfarer RB2140 - 50mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Wayfarer RB2140 - 50",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Wayfarer RB2140 - 50mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Wayfarer RB2140 - 50m",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/lente-rayban-wayfarer-polarizada.jpg",
+      "price": 139.0,
+      "comparePrice": 209.0
+    },
+    {
+      "id": "lens-oak-radar-prizm-road",
+      "slug": "lente-oakley-radar-prizm-road",
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Radar Ev Path OO9208 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9208 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 lente de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Radar Ev Path OO9208",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Radar Ev Path OO9208",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Radar Ev Path OO9208",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Radar Ev Path OO9208",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Radar Ev Path OO9208",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Radar Ev Path OO9208",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/lente-oakley-radar-prizm-road.jpg",
+      "price": 159.0,
+      "comparePrice": 198.0
+    },
+    {
+      "id": "acc-borrachas-oakley",
+      "slug": "kit-borrachas-oakley",
+      "description": "Kit De Borrachas Para Juliet Kit De Borrachas Para Juliet compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto - Kit De Borrachas Para Juliet",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho - Kit De Borrachas Para Juliet",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul Royal - Kit De Borrachas Para Julie",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Branco - Kit De Borrachas Para Juliet",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Marrom Escuro - Kit De Borrachas Para Ju",
+          "hex": "#78350f"
+        }
+      ],
+      "imageUrl": "/images/catalogo/kit-borrachas-oakley.jpg",
+      "price": 50.0,
+      "comparePrice": null
+    },
+    {
+      "id": "acc-parafusos",
+      "slug": "kit-parafusos-oculos",
+      "description": "Par de Parafusos para Lentes compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Sem Cor - Par de Parafusos para Lentes",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "X-squared",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Juliet",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Romeo 1",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Double-x",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Penny",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/kit-parafusos-oculos.jpg",
+      "price": 25.0,
+      "comparePrice": null
+    }
+  ],
+  "importedProducts": [
+    {
+      "id": "kol-oakley-oakley-frogskins-oo9013-55mm",
+      "slug": "oakley-oakley-frogskins-oo9013-55mm",
+      "name": "Lente Oakley Frogskins OO9013 55mm",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9013",
+      "sku": "VE6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Frogskins OO9013 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9013 (tamanho 55mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Frogskins OO9013 55mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Frogskins OO9013 55mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "Platinum - Oakley Frogskins OO9013 55mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Yellow - Oakley Frogskins OO9013 55mm",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Storm - Oakley Frogskins OO9013 55mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Dark Ruby - Oakley Frogskins OO9013 55mm",
+          "hex": "#b91c1c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-frogskins-oo9013-55mm.jpg",
+      "badge": "Reposição",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-jawbreaker-oo9290",
+      "slug": "oakley-oakley-jawbreaker-oo9290",
+      "name": "Lente Oakley Jawbreaker OO9290",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9290",
+      "sku": "M.JB6.13.H",
+      "price": 159.0,
+      "comparePrice": 198.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Jawbreaker OO9290 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9290 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 lente de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Jawbreaker OO9290",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Jawbreaker OO9290",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Jawbreaker OO9290",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Jawbreaker OO9290",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Jawbreaker OO9290",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Jawbreaker OO9290",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-jawbreaker-oo9290.jpg",
+      "badge": "Reposição",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-flak-2-0-xl-oo9188",
+      "slug": "oakley-oakley-flak-2-0-xl-oo9188",
+      "name": "Lente Oakley Flak 2.0 XL OO9188",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9188",
+      "sku": "FLK8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Flak 2.0 XL OO9188 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9188 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Flak 2.0 XL OO9188",
+          "hex": "#111827"
+        },
+        {
+          "name": "Yellow - Oakley Flak 2.0 XL OO9188",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Storm - Oakley Flak 2.0 XL OO9188",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Ice Thug - Oakley Flak 2.0 XL OO9188",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "Platinum - Oakley Flak 2.0 XL OO9188",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Slate - Oakley Flak 2.0 XL OO9188",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-flak-2-0-xl-oo9188.jpg",
+      "badge": "Reposição",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-flak-jacket-xlj-oo9009",
+      "slug": "oakley-oakley-flak-jacket-xlj-oo9009",
+      "name": "Lente Oakley Flak Jacket XLJ OO9009",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9009",
+      "sku": "FJX8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Flak Jacket XLJ OO9009 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9009 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Flak Jacket XLJ OO9009",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Flak Jacket XLJ OO9009",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Flak Jacket XLJ OO9009",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Flak Jacket XLJ OO900",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Flak Jacket XLJ OO9009",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Flak Jacket XLJ OO9009",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-flak-jacket-xlj-oo9009.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-fuel-cell-oo9096",
+      "slug": "oakley-oakley-fuel-cell-oo9096",
+      "name": "Lente Oakley Fuel Cell OO9096",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9096",
+      "sku": "J6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Fuel Cell OO9096 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9096 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Fuel Cell OO9096",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Fuel Cell OO9096",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Fuel Cell OO9096",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Fuel Cell OO9096",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Fuel Cell OO9096",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Fuel Cell OO9096",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-fuel-cell-oo9096.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-gascan-oo9014",
+      "slug": "oakley-oakley-gascan-oo9014",
+      "name": "Lente Oakley Gascan OO9014",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9014",
+      "sku": "F6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Gascan OO9014 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9014 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Gascan OO9014",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Gascan OO9014",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Gascan OO9014",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Gascan OO9014",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Gascan OO9014",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Gascan OO9014",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-gascan-oo9014.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-sutro-oo9406",
+      "slug": "oakley-oakley-sutro-oo9406",
+      "name": "Lente Oakley Sutro OO9406",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9406",
+      "sku": "M.STO5.13.H",
+      "price": 179.0,
+      "comparePrice": 219.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Sutro OO9406 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9406 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 lente de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Sutro OO9406",
+          "hex": "#111827"
+        },
+        {
+          "name": "24k - Oakley Sutro OO9406",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Sutro OO9406",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Sutro OO9406",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Slate - Oakley Sutro OO9406",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Everest - Oakley Sutro OO9406",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-sutro-oo9406.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-hstn-m-oo9242-52mm",
+      "slug": "oakley-oakley-hstn-m-oo9242-52mm",
+      "name": "Lente Oakley HSTN M OO9242 - 52mm",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9242",
+      "sku": "HSTN6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley HSTN M OO9242 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9242 (tamanho 52mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Platinum - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Storm - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Brown - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#78350f"
+        },
+        {
+          "name": "Mais Red - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Green Jade - Oakley HSTN M OO9242 - 52mm",
+          "hex": "#15803d"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-hstn-m-oo9242-52mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-half-jacket-2-0-xl-oo9154",
+      "slug": "oakley-oakley-half-jacket-2-0-xl-oo9154",
+      "name": "Lente Oakley Half Jacket 2.0 XL OO9154",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9154",
+      "sku": "HJXII8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Half Jacket 2.0 XL OO9154 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9154 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Half Jacket 2.0 XL OO9154",
+          "hex": "#111827"
+        },
+        {
+          "name": "Green Jade - Oakley Half Jacket 2.0 XL O",
+          "hex": "#15803d"
+        },
+        {
+          "name": "Neon Blue - Oakley Half Jacket 2.0 XL OO",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Slate - Oakley Half Jacket 2.0 XL OO9154",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Ice Thug - Oakley Half Jacket 2.0 XL OO9",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "Gold - Oakley Half Jacket 2.0 XL OO9154",
+          "hex": "#ca8a04"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-half-jacket-2-0-xl-oo9154.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-batwolf-oo9101",
+      "slug": "oakley-oakley-batwolf-oo9101",
+      "name": "Lente Oakley Batwolf OO9101",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9101",
+      "sku": "M.BW6.13.H",
+      "price": 159.0,
+      "comparePrice": 198.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Batwolf OO9101 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9101 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 lente de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Batwolf OO9101",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Batwolf OO9101",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Batwolf OO9101",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Batwolf OO9101",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Batwolf OO9101",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Batwolf OO9101",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-batwolf-oo9101.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-turbine-oo9263",
+      "slug": "oakley-oakley-turbine-oo9263",
+      "name": "Lente Oakley Turbine OO9263",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9263",
+      "sku": "TU6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Turbine OO9263 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9263 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Turbine OO9263",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Turbine OO9263",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Turbine OO9263",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Turbine OO9263",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Turbine OO9263",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Turbine OO9263",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-turbine-oo9263.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-mainlink-oo9264",
+      "slug": "oakley-oakley-mainlink-oo9264",
+      "name": "Lente Oakley Mainlink OO9264",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9264",
+      "sku": "ML6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Mainlink OO9264 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9264 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Mainlink OO9264",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Mainlink OO9264",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Mainlink OO9264",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Mainlink OO9264",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Mainlink OO9264",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Mainlink OO9264",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-mainlink-oo9264.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-sliver-oo9262",
+      "slug": "oakley-oakley-sliver-oo9262",
+      "name": "Lente Oakley Sliver OO9262",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9262",
+      "sku": "SL6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Sliver OO9262 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9262 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Sliver OO9262",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Sliver OO9262",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Sliver OO9262",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Sliver OO9262",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Sliver OO9262",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Sliver OO9262",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-sliver-oo9262.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-split-shot-oo9416",
+      "slug": "oakley-oakley-split-shot-oo9416",
+      "name": "Lente Oakley Split Shot OO9416",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9416",
+      "sku": "SST6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Split Shot OO9416 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9416 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Split Shot OO9416",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Split Shot OO9416",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Split Shot OO9416",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Split Shot OO9416",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Split Shot OO9416",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Split Shot OO9416",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-split-shot-oo9416.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-latch-oo9265",
+      "slug": "oakley-oakley-latch-oo9265",
+      "name": "Lente Oakley Latch OO9265",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9265",
+      "sku": "LT6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Latch OO9265 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9265 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Latch OO9265",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Latch OO9265",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Latch OO9265",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Latch OO9265",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Latch OO9265",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Latch OO9265",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-latch-oo9265.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-crankshaft-oo9239",
+      "slug": "oakley-oakley-crankshaft-oo9239",
+      "name": "Lente Oakley Crankshaft OO9239",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9239",
+      "sku": "CS6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Crankshaft OO9239 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9239 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Crankshaft OO9239",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Crankshaft OO9239",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Crankshaft OO9239",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Crankshaft OO9239",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Crankshaft OO9239",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Crankshaft OO9239",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-crankshaft-oo9239.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-gibston-oo9449",
+      "slug": "oakley-oakley-gibston-oo9449",
+      "name": "Lente Oakley Gibston OO9449",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9449",
+      "sku": "GB8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Gibston OO9449 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9449 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Gibston OO9449",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Gibston OO9449",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Gibston OO9449",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Gibston OO9449",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Gibston OO9449",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Gibston OO9449",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-gibston-oo9449.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-double-edge-oo9380",
+      "slug": "oakley-oakley-double-edge-oo9380",
+      "name": "Lente Oakley Double Edge OO9380",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9380",
+      "sku": "DE6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Double Edge OO9380 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9380 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Double Edge OO9380",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Double Edge OO9380",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Double Edge OO9380",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Double Edge OO9380",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Double Edge OO9380",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Double Edge OO9380",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-double-edge-oo9380.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-monster-dog",
+      "slug": "oakley-oakley-monster-dog",
+      "name": "Lente Oakley Monster Dog",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "R8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Monster Dog com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Monster Dog",
+          "hex": "#111827"
+        },
+        {
+          "name": "G15 - Oakley Monster Dog",
+          "hex": "#2a4d3a"
+        },
+        {
+          "name": "Yellow - Oakley Monster Dog",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Storm - Oakley Monster Dog",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Violet - Oakley Monster Dog",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Slate - Oakley Monster Dog",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-monster-dog.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-straight-jacket-ii-oo9038",
+      "slug": "oakley-oakley-straight-jacket-ii-oo9038",
+      "name": "Lente Oakley Straight Jacket II",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "ST8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Straight Jacket II com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Straight Jacket II",
+          "hex": "#111827"
+        },
+        {
+          "name": "Slate - Oakley Straight Jacket II",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "G15 - Oakley Straight Jacket II",
+          "hex": "#2a4d3a"
+        },
+        {
+          "name": "Gold - Oakley Straight Jacket II",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Ice Thug - Oakley Straight Jacket II",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "Yellow - Oakley Straight Jacket II",
+          "hex": "#eab308"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-straight-jacket-ii-oo9038.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-new-valve-oo9236",
+      "slug": "oakley-oakley-new-valve-oo9236",
+      "name": "Lente Oakley New Valve OO9236",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9236",
+      "sku": "VL8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley New Valve OO9236 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9236 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley New Valve OO9236",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley New Valve OO9236",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley New Valve OO9236",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley New Valve OO9236",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley New Valve OO9236",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley New Valve OO9236",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-new-valve-oo9236.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-radarlock-path-vented-oo9181",
+      "slug": "oakley-oakley-radarlock-path-vented-oo9181",
+      "name": "Lente Oakley RadarLock Path Vented OO9181",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9181",
+      "sku": "M.RLPV6.13.H",
+      "price": 159.0,
+      "comparePrice": 198.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu RadarLock Path Vented com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9181 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 lente de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley RadarLock Path Vented OO9",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley RadarLock Path Vented ",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley RadarLock Path Vented OO918",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley RadarLock Path Vented",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley RadarLock Path Vented OO",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley RadarLock Path Vented ",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-radarlock-path-vented-oo9181.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-dispatch-2-oo9150",
+      "slug": "oakley-oakley-dispatch-2-oo9150",
+      "name": "Lente Oakley Dispatch 2 OO9150",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9150",
+      "sku": "S6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Dispatch 2 OO9150 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO9150 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Dispatch 2 OO9150",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Oakley Dispatch 2 OO9150",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Oakley Dispatch 2 OO9150",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Oakley Dispatch 2 OO9150",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Dispatch 2 OO9150",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Oakley Dispatch 2 OO9150",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-dispatch-2-oo9150.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-4-1-fives-squared-oo9079-54mm",
+      "slug": "oakley-oakley-4-1-fives-squared-oo9079-54mm",
+      "name": "Lente Oakley Fives Squared OO9079 - 54mm",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9079",
+      "sku": "FVS8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Fives Squared com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Fives Squared OO9079 - 54mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Slate - Fives Squared OO9079 - 54mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Everest - Fives Squared OO9079 - 54mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "G15 - Fives Squared OO9079 - 54mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Dark Ruby - Fives Squared OO9079 - 54mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Brown - Fives Squared OO9079 - 54mm",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-4-1-fives-squared-oo9079-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-oakley-plaintiff-squared-oo4063",
+      "slug": "oakley-oakley-plaintiff-squared-oo4063",
+      "name": "Lente Oakley Plaintiff Squared OO4063",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO4063",
+      "sku": "PS8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Oakley Plaintiff Squared OO4063 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código OO4063 e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black - Oakley Plaintiff Squared OO4063",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Ice Thug - Oakley Plaintiff Squared OO40",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "24k - Oakley Plaintiff Squared OO4063",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Dark Ruby - Oakley Plaintiff Squared OO4",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Oakley Plaintiff Squared OO4063",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Platinum - Oakley Plaintiff Squared OO40",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-oakley-plaintiff-squared-oo4063.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-new-wayfarer-rb2132-55mm",
+      "slug": "ray-ban-ray-ban-new-wayfarer-rb2132-55mm",
+      "name": "Lente Ray-Ban New Wayfarer RB2132 - 55mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB2132",
+      "sku": "RB55NW6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban New Wayfarer RB2132 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB2132 (tamanho 55mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban New Wayfarer RB2132 - 55",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban New Wayfarer RB2132 -",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban New Wayfarer RB2132 - 55mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban New Wayfarer RB2132 ",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban New Wayfarer RB2132 - 5",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban New Wayfarer RB2132 -",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-new-wayfarer-rb2132-55mm.jpg",
+      "badge": "Clássica",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-clubmaster-rb3016l-51mm",
+      "slug": "ray-ban-ray-ban-clubmaster-rb3016l-51mm",
+      "name": "Lente Ray-Ban Clubmaster RB3016L - 51mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB3016L",
+      "sku": "RBCM6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Clubmaster RB3016 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB3016 (tamanho 51mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Clubmaster RB3016L - 51m",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Clubmaster RB3016L - ",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Clubmaster RB3016L - 51mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Clubmaster RB3016L -",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Clubmaster RB3016L - 51",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Clubmaster RB3016L - ",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-clubmaster-rb3016l-51mm.jpg",
+      "badge": "Clássica",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-justin-rb4165l-55mm",
+      "slug": "ray-ban-ray-ban-justin-rb4165l-55mm",
+      "name": "Lente Ray-Ban Justin RB4165L - 55mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4165L",
+      "sku": "55RBJT6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Justin RB4165L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4165L (tamanho 55mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Justin RB4165L - 55mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Justin RB4165L - 55mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Justin RB4165L - 55mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Justin RB4165L - 55m",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Justin RB4165L - 55mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Justin RB4165L - 55mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-justin-rb4165l-55mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-erika-rb4171-54mm",
+      "slug": "ray-ban-ray-ban-erika-rb4171-54mm",
+      "name": "Lente Ray-Ban Erika RB4171 - 54mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4171",
+      "sku": "RBEK6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Erika RB4171 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4171 (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Erika RB4171 - 54mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-erika-rb4171-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-round-metal-rb3447-50mm",
+      "slug": "ray-ban-ray-ban-round-metal-rb3447-50mm",
+      "name": "Lente Ray-Ban Round Metal RB3447 - 50mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB3447",
+      "sku": "RBRM6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Round Metal RB3447 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB3447 (tamanho 50mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Round Metal RB3447 - 50m",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Round Metal RB3447 - ",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Round Metal RB3447 - 50mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Round Metal RB3447 -",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Round Metal RB3447 - 50",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Round Metal RB3447 - ",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-round-metal-rb3447-50mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-hexagonal-legend-rb3548-xz-54mm",
+      "slug": "ray-ban-ray-ban-hexagonal-legend-rb3548-xz-54mm",
+      "name": "Lente Ray-Ban Hexagonal Legend RB3548 XZ - 54mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB3548",
+      "sku": "RBHLGXZ6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Hexagonal Legend XZ RB3548 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB3548 (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Hexagonal Legend RB3548 ",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Hexagonal Legend RB35",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Hexagonal Legend RB3548 XZ",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Hexagonal Legend RB3",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Hexagonal Legend RB3548",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Hexagonal Legend RB35",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-hexagonal-legend-rb3548-xz-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-chris-rb4187-54mm",
+      "slug": "ray-ban-ray-ban-chris-rb4187-54mm",
+      "name": "Lente Ray-Ban Chris RB4187 - 54mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4187",
+      "sku": "RBC6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Chris RB4187 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4187 (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Chris RB4187 - 54mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-chris-rb4187-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-justin-rb4165l-57mm",
+      "slug": "ray-ban-ray-ban-justin-rb4165l-57mm",
+      "name": "Lente Ray-Ban Justin RB4165L - 57mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4165L",
+      "sku": "57RBJT6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Justin RB4165L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4165L (tamanho 57mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Justin RB4165L - 57mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Justin RB4165L - 57mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Justin RB4165L - 57mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Justin RB4165L - 57m",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Justin RB4165L - 57mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Justin RB4165L - 57mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-justin-rb4165l-57mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-chromance-rb4264-58mm",
+      "slug": "ray-ban-ray-ban-chromance-rb4264-58mm",
+      "name": "Lente Ray-Ban Chromance RB4264 - 58mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4264",
+      "sku": "RBCHRO6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Chromance RB4264 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4264 (tamanho 58mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Chromance RB4264 - 58mm",
+          "hex": "#94a3b8"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Chromance RB4264 - 58",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Chromance RB4264 - 58mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Chromance RB4264 - 5",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Chromance RB4264 - 58mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Chromance RB4264 - 58",
+          "hex": "#94a3b8"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-chromance-rb4264-58mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-justin-rb4165l-54mm",
+      "slug": "ray-ban-ray-ban-justin-rb4165l-54mm",
+      "name": "Lente Ray-Ban Justin RB4165L - 54mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4165L",
+      "sku": "54RBJT6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban Justin RB4165L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4165L (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban Justin RB4165L - 54mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban Justin RB4165L - 54mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban Justin RB4165L - 54mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban Justin RB4165L - 54m",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban Justin RB4165L - 54mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban Justin RB4165L - 54mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-justin-rb4165l-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-rb4288-57mm",
+      "slug": "ray-ban-ray-ban-rb4288-57mm",
+      "name": "Lente Ray-Ban RB4288 - 57mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4288",
+      "sku": "4288RB6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban RB4288 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4288 (tamanho 57mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban RB4288 - 57mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban RB4288 - 57mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban RB4288 - 57mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban RB4288 - 57mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban RB4288 - 57mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban RB4288 - 57mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-rb4288-57mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-rb4316l-56mm",
+      "slug": "ray-ban-ray-ban-rb4316l-56mm",
+      "name": "Lente Ray-Ban RB4316L - 56mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4316L",
+      "sku": "RB4316.56C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban RB4316L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4316L (tamanho 56mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban RB4316L - 56mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban RB4316L - 56mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban RB4316L - 56mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban RB4316L - 56mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban RB4316L - 56mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban RB4316L - 56mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-rb4316l-56mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-rb4373l-58mm",
+      "slug": "ray-ban-ray-ban-rb4373l-58mm",
+      "name": "Lente Ray-Ban RB4373L - 58mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4373L",
+      "sku": "RB4373.58C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban RB4373L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4373L (tamanho 58mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban RB4373L - 58mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban RB4373L - 58mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban RB4373L - 58mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban RB4373L - 58mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban RB4373L - 58mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban RB4373L - 58mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-rb4373l-58mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-ray-ban-ray-ban-rb4306l-54mm",
+      "slug": "ray-ban-ray-ban-rb4306l-54mm",
+      "name": "Lente Ray-Ban RB4306L - 54mm",
+      "brand": "Ray-Ban",
+      "category": "Lentes",
+      "model": "RB4306L",
+      "sku": "4306RB6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Ray-Ban RB4306L com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código RB4306L (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Ray-Ban"
+      ],
+      "colors": [
+        {
+          "name": "Black - Ray-Ban RB4306L - 54mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Ray-Ban RB4306L - 54mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Ray-Ban RB4306L - 54mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Ray-Ban RB4306L - 54mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Ray-Ban RB4306L - 54mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Ray-Ban RB4306L - 54mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/ray-ban-ray-ban-rb4306l-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-01t-56mm",
+      "slug": "prada-prada-sps-01t-56mm",
+      "name": "Lente Prada SPS 01T - 56mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "PR01T.56C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 01T com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS 01T (tamanho 56mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 01T - 56mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Prada SPS 01T - 56mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Prada SPS 01T - 56mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Prada SPS 01T - 56mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Prada SPS 01T - 56mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Prada SPS 01T - 56mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-01t-56mm.jpg",
+      "badge": "Premium",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-01u-59mm",
+      "slug": "prada-prada-sps-01u-59mm",
+      "name": "Lente Prada SPS 01U - 59mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "SPS01U.PA6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 01U com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS 01U (tamanho 59mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 01U - 59mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Prada SPS 01U - 59mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Prada SPS 01U - 59mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Prada SPS 01U - 59mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Prada SPS 01U - 59mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Prada SPS 01U - 59mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-01u-59mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-53n-65mm",
+      "slug": "prada-prada-sps-53n-65mm",
+      "name": "Lente Prada SPS 53N - 65mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "SPS53N.65C8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 53N com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS53N (tamanho 65mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 53N - 65mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "G15 - Prada SPS 53N - 65mm",
+          "hex": "#2a4d3a"
+        },
+        {
+          "name": "Violet - Prada SPS 53N - 65mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Gold - Prada SPS 53N - 65mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Neon Blue - Prada SPS 53N - 65mm",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Green Jade - Prada SPS 53N - 65mm",
+          "hex": "#15803d"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-53n-65mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-02w-57mm",
+      "slug": "prada-prada-sps-02w-57mm",
+      "name": "Lente Prada SPS 02W - 57mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "PR02W.57C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 02W com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS 02W (tamanho 57mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 02W - 57mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Prada SPS 02W - 57mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Prada SPS 02W - 57mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Prada SPS 02W - 57mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Prada SPS 02W - 57mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Prada SPS 02W - 57mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-02w-57mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-541-65mm",
+      "slug": "prada-prada-sps-541-65mm",
+      "name": "Lente Prada SPS 54I - 65mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "PR541.65C8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 54I com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS 54I (tamanho 65mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 54I - 65mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Prada SPS 54I - 65mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Prada SPS 54I - 65mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Prada SPS 54I - 65mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Prada SPS 54I - 65mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Prada SPS 54I - 65mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-541-65mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-01x-59mm",
+      "slug": "prada-prada-sps-01x-59mm",
+      "name": "Lente Prada SPS 01X - 59mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "SPS01X.59C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 01X com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS01X (tamanho 59mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 01X - 59mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Orange - Prada SPS 01X - 59mm",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Mais Red - Prada SPS 01X - 59mm",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "24k - Prada SPS 01X - 59mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Brown - Prada SPS 01X - 59mm",
+          "hex": "#78350f"
+        },
+        {
+          "name": "Gold - Prada SPS 01X - 59mm",
+          "hex": "#ca8a04"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-01x-59mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-07w-59mm",
+      "slug": "prada-prada-sps-07w-59mm",
+      "name": "Lente Prada SPS 07W - 59mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "SPS07W.59C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 07W com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS07W (tamanho 59mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 07W - 59mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "24k - Prada SPS 07W - 59mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Brown - Prada SPS 07W - 59mm",
+          "hex": "#78350f"
+        },
+        {
+          "name": "Orange - Prada SPS 07W - 59mm",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Storm - Prada SPS 07W - 59mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Neon Blue - Prada SPS 07W - 59mm",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-07w-59mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-prada-prada-sps-12u-58mm",
+      "slug": "prada-prada-sps-12u-58mm",
+      "name": "Lente Prada SPS 12U - 58mm",
+      "brand": "Prada",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "PR12U.58C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Prada SPS 12U com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código SPS 12U (tamanho 58mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Prada"
+      ],
+      "colors": [
+        {
+          "name": "Black - Prada SPS 12U - 58mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Prada SPS 12U - 58mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Prada SPS 12U - 58mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Prada SPS 12U - 58mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Prada SPS 12U - 58mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Prada SPS 12U - 58mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/prada-prada-sps-12u-58mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-5041s-80sz9-56mm",
+      "slug": "carrera-carrera-5041s-80sz9-56mm",
+      "name": "Lente Carrera 5041S 80SZ9 - 56mm.",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CA5041.56C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera 5041S 80SZ9 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código 5041S 80SZ9 (tamanho 56mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice thug - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark ruby - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Carrera 5041S 80SZ9 - 56mm.",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-5041s-80sz9-56mm.jpg",
+      "badge": "Esporte",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-5002-55mm",
+      "slug": "carrera-carrera-5002-55mm",
+      "name": "Lente Carrera 5002 - 55mm",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CA5002.55C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera 5002 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código 5002 (tamanho 55mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de reposição (armação não inclusa) .",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera 5002 - 55mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Ice Thug - Carrera 5002 - 55mm",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "24k - Carrera 5002 - 55mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Dark Ruby - Carrera 5002 - 55mm",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Violet - Carrera 5002 - 55mm",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Platinum - Carrera 5002 - 55mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-5002-55mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-grand-prix-2-t5c08-64mm",
+      "slug": "carrera-carrera-grand-prix-2-t5c08-64mm",
+      "name": "Lente Carrera Grand Prix 2 T5C08 - 64mm",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CAT5C08.64C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Lentes de Reposição Douglas Xports – Compatível com Grand Prix 2 T5C08 (64mm) Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera Grand Prix 2 T5C08 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código Grand Prix 2 T5C08 (tamanho 64mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera Grand Prix 2 T5C08 - 64m",
+          "hex": "#111827"
+        },
+        {
+          "name": "Neon Blue - Carrera Grand Prix 2 T5C08 -",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Violet - Carrera Grand Prix 2 T5C08 - 64",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Slate - Carrera Grand Prix 2 T5C08 - 64m",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Dark Blue - Carrera Grand Prix 2 T5C08 -",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Storm - Carrera Grand Prix 2 T5C08 - 64m",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-grand-prix-2-t5c08-64mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-carduc-ca003m9-64mm",
+      "slug": "carrera-carrera-carduc-ca003m9-64mm",
+      "name": "Lente Carrera Carduc CA003M9 - 64MM",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CA003M9.64C8.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Lentes de Reposição Douglas Xports – Compatível com Carduc CA003M9 (64mm) Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera Carduc CA003M9 com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código Carduc CA003M9 (tamanho 64mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#111827"
+        },
+        {
+          "name": "Mais Red - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Brown - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#78350f"
+        },
+        {
+          "name": "Orange - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Ice Thug - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#0284c7"
+        },
+        {
+          "name": "Violet - Carrera Carduc CA003M9 - 64MM",
+          "hex": "#7c3aed"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-carduc-ca003m9-64mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-carduc-003uc-51mm",
+      "slug": "carrera-carrera-carduc-003uc-51mm",
+      "name": "Lente Carrera Carduc 003UC - 51mm",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CA003UC.51C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Lentes de Reposição Douglas Xports – Compatível com Carduc 003UC (51mm) Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera Carduc 003UC com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código Carduc 003UC (tamanho 51mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera Carduc 003UC - 51mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Orange - Carrera Carduc 003UC - 51mm",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Storm - Carrera Carduc 003UC - 51mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Platinum - Carrera Carduc 003UC - 51mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Gold - Carrera Carduc 003UC - 51mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Everest - Carrera Carduc 003UC - 51mm",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-carduc-003uc-51mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-carrera-carrera-ca127s-54mm",
+      "slug": "carrera-carrera-ca127s-54mm",
+      "name": "Lente Carrera CA127S - 54mm",
+      "brand": "Carrera",
+      "category": "Lentes",
+      "model": "PRECISO",
+      "sku": "CA127S.54C6.13.H",
+      "price": 139.0,
+      "comparePrice": 209.0,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "Lentes de Reposição Douglas Xports – Compatível com CA127S (54mm) Mantenha sua armação favorita como nova com a Douglas Xports. Renove seu Carrera CA127S com lentes de reposição de alta performance, desenvolvidas para oferecer encaixe preciso, durabilidade e excelente desempenho óptico. Fabricadas em policarbonato de alta resistência, são compatíveis com a armação código CA127S (tamanho 54mm) e ideais para substituir as lentes originais, mantendo proteção, conforto visual e qualidade no uso diário. Conteúdo da Embalagem 1 par de lentes de reposição 1 bolsa de microfibra Observação: Produto composto exclusivamente por lentes de...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Corte de Precisão a Laser",
+        "Encaixe Sob Medida Carrera"
+      ],
+      "colors": [
+        {
+          "name": "Black - Carrera CA127S - 54mm",
+          "hex": "#111827"
+        },
+        {
+          "name": "Platinum - Carrera CA127S - 54mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Yellow - Carrera CA127S - 54mm",
+          "hex": "#eab308"
+        },
+        {
+          "name": "24k - Carrera CA127S - 54mm",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Slate - Carrera CA127S - 54mm",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Dark Blue - Carrera CA127S - 54mm",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/carrera-carrera-ca127s-54mm.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-gasket-para-juliet",
+      "slug": "oakley-gasket-para-juliet",
+      "name": "Gasket Para Juliet",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "GS.B.013.U",
+      "price": 25.0,
+      "comparePrice": null,
+      "stock": 21,
+      "active": 1,
+      "featured": 0,
+      "description": "Gasket Para Juliet Gasket Para Juliet compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Peça de Reposição",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto - Gasket Para Juliet",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho - Gasket Para Juliet",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul Royal - Gasket Para Juliet",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Branco - Gasket Para Juliet",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Marrom Escuro - Gasket Para Juliet",
+          "hex": "#78350f"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-gasket-para-juliet.jpg",
+      "badge": "Manutenção",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-t-shock",
+      "slug": "oakley-t-shock",
+      "name": "T-Shock",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "GSTS.013.A",
+      "price": 25.0,
+      "comparePrice": null,
+      "stock": 24,
+      "active": 1,
+      "featured": 0,
+      "description": "T-Shock compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Peça de Reposição",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto - T-SHOCK",
+          "hex": "#111827"
+        },
+        {
+          "name": "X-squared",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Juliet",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Romeo 1",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Double-x",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Penny",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-t-shock.jpg",
+      "badge": "Manutenção",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-bag-de-microfibra-azul",
+      "slug": "oakley-bag-de-microfibra-azul",
+      "name": "Bag de Microfibra Azul",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "BAG6.006.U",
+      "price": 15.0,
+      "comparePrice": null,
+      "stock": 9,
+      "active": 1,
+      "featured": 0,
+      "description": "Bag de Microfibra Azul compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Microfibra Antirrisco",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Azul - Bag de Microfibra Azul",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-bag-de-microfibra-azul.jpg",
+      "badge": "Manutenção",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-limpa-lentes-king-of-lenses",
+      "slug": "oakley-limpa-lentes-king-of-lenses",
+      "name": "Limpa Lentes",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "LL.013.U",
+      "price": 25.0,
+      "comparePrice": null,
+      "stock": 6,
+      "active": 1,
+      "featured": 0,
+      "description": "Limpa Lentes Douglas Xports Limpa Lentes compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Fórmula Segura p/ Lentes",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto - Limpa Lentes King Of Lenses",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-limpa-lentes-king-of-lenses.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-chave-t5",
+      "slug": "oakley-chave-t5",
+      "name": "Chave - T5",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "CHT5.013.U",
+      "price": 10.0,
+      "comparePrice": null,
+      "stock": 9,
+      "active": 1,
+      "featured": 0,
+      "description": "Chave - T5 compatível com linha Oakley. Componente de reposição selecionado com encaixe sob medida e alta durabilidade para restauração e manutenção completa do seu óculos. Pronta entrega na Douglas Xports.",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-chave-t5.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "kol-oakley-kit-de-borrachas-para-double-x",
+      "slug": "oakley-kit-de-borrachas-para-double-x",
+      "name": "Kit De Borrachas Para Double-x",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "KB.D.013.U",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 21,
+      "active": 1,
+      "featured": 0,
+      "description": "Kit de borrachas para Double-X em cores sólidas, ideal para reposição ou personalização. Disponível em várias opções de cor para combinar com seu óculos.",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto - Kit De Borrachas Para Double-x",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho - Kit De Borrachas Para Double-",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul Royal - Kit De Borrachas Para Doubl",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Branco - Kit De Borrachas Para Double-x",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Marrom Escuro - Kit De Borrachas Para Do",
+          "hex": "#78350f"
+        }
+      ],
+      "imageUrl": "/images/catalogo/oakley-kit-de-borrachas-para-double-x.jpg",
+      "badge": null,
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-505",
+      "slug": "eba-borracha-regulagem-custom-juliet-double-x-romeo-1-mars",
+      "name": "Borracha Regulagem Custom Juliet / Double X / Romeo 1 / Mars",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-3CAA",
+      "price": 10.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 1,
+      "description": "REGULAGEM CUSTOM ALTA QUALIDADE! A borracha é feita com um material altamente resistente e possui cores idênticas às borrachas da marca. * INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias;",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Branca",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "15",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelha",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Azul claro",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-regulagem-custom-juliet-double-x-romeo-1-mars.jpg",
+      "badge": "Borrachas",
+      "rating": 4.9,
+      "reviewsCount": 3
+    },
+    {
+      "id": "eba-511",
+      "slug": "eba-borracha-haste-custom-romeo-2-0",
+      "name": "Borracha Haste Custom Romeo 2.0",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-A9B8",
+      "price": 30.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 1,
+      "description": "BORRACHA DA HASTE CUSTOM ALTA QUALIDADE! ÓCULOS NÃO ESTÁ INCLUSO As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Branca",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Fosco",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelha",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Azul claro",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-haste-custom-romeo-2-0.jpg",
+      "badge": "Borrachas",
+      "rating": 4.9,
+      "reviewsCount": 3
+    },
+    {
+      "id": "eba-547",
+      "slug": "eba-borracha-kit-custom-penny",
+      "name": "Borracha Kit Custom Penny",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-D0C9",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "KIT CUSTOM ALTA QUALIDADE! O kit borrachas são feitos com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias; - No...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Branca",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelha",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Azul claro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Roxo",
+          "hex": "#7c3aed"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-kit-custom-penny.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-529",
+      "slug": "eba-borracha-regulagem-custom-x-squared",
+      "name": "Borracha Regulagem Custom X Squared",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-124C",
+      "price": 10.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "REGULAGEM CUSTOM ALTA QUALIDADE! A borracha é feita com um material altamente resistente e possui cores idênticas às borrachas da marca. * INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias;",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Branca",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "15",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelha",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Azul claro",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-regulagem-custom-x-squared.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-549",
+      "slug": "eba-borracha-kit-custom-mars",
+      "name": "Borracha Kit Custom Mars",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-8C68",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "KIT CUSTOM ALTA QUALIDADE! O kit borrachas são feitos com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias; - No kit de...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelha",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Azul claro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Roxo",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Marrom",
+          "hex": "#78350f"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-kit-custom-mars.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-649",
+      "slug": "eba-borracha-kit-custom-flak-2-0",
+      "name": "Borracha Kit Custom Flak 2.0",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-D5A2",
+      "price": 140.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "KIT CUSTOM ALTA QUALIDADE! O kit borrachas são feitos com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borracha são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias; - No...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Branco",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Amarelo",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-kit-custom-flak-2-0.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-653",
+      "slug": "eba-borracha-kit-custom-flak-jacket",
+      "name": "Borracha Kit Custom Flak Jacket",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-6274",
+      "price": 140.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "KIT CUSTOM ALTA QUALIDADE! O kit borrachas são feitos com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borracha são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias; - No...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Branco",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Amarelo",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Verde escuro",
+          "hex": "#15803d"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-kit-custom-flak-jacket.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-521",
+      "slug": "eba-borracha-nasal-custom-radar-ev-path-advancer-pitch-radar-edge-path-p",
+      "name": "Borracha Nasal Custom RADAR EV Path / Advancer / Pitch / RADAR Edge / Path / Path Straight Stem / Pitch / XL B",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-6EDC",
+      "price": 40.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "Borracha Nasal custom RADAR EV Path / Advancer / Pitch / RADAR Edge / Path / Path Straight Stem / Pitch / XL Blades / Wind Jacket 2.0 / Sphaera As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-nasal-custom-radar-ev-path-advancer-pitch-radar-edge-path-p.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-645",
+      "slug": "eba-borracha-kit-custom-half-jacket-2-0",
+      "name": "Borracha Kit Custom Half Jacket 2.0",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-6D8D",
+      "price": 140.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "O kit borrachas são feitos com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borracha são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Silicone Marca: Douglas Xports; Garantia: 90 dias; - No kit de Borracha Half Jacket...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Roxo",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Branco",
+          "hex": "#e5e7eb"
+        },
+        {
+          "name": "Azul escuro",
+          "hex": "#2563eb"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-kit-custom-half-jacket-2-0.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-491",
+      "slug": "eba-borracha-nasal-custom-madman-badman-chainlink-triggerman-turbine-new",
+      "name": "Borracha Nasal CUSTOM Madman / Badman / Chainlink / Triggerman / Turbine / New Valve / Mainlink / Pit Boss 2 /",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-A684",
+      "price": 35.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "UNIDADE (ÓCULOS NÃO INCLUSO) Borracha Nasal compatível com os modelos abaixo: - Madman / Badman / Chainlink / Triggerman / Turbine / New Valve / Mainlink / Pit Boss 2 / Twenty New / Hall Pass / Game Changer / Straightlink / Double Edge / Drop Point / Overtime / Holbrook R / Holston / Turbine XS / Splash / Pulse / Cohort / Si Det-Cord / Obsesse d/ Proxy / Pit Bull As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Esquerdo",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Direito",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-nasal-custom-madman-badman-chainlink-triggerman-turbine-new.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-699",
+      "slug": "eba-borracha-de-aperto-central-custom",
+      "name": "Borracha de Aperto Central Custom",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PROCESSO",
+      "sku": "EBA-PROCESSO-6148",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "Borracha de Aperto Central Custom Compatível com os modelos: Juliet, Double X, Penny, Romeo 2.0 e Mars. Renove o aperto central dos seus óculos X Metal com segurança e qualidade! Nossas borrachas de aperto central são produzidas em borracha injetada de alta densidade, oferecendo encaixe firme, absorção de impacto e acabamento profissional. O que você recebe: 2 (duas) unidades de borracha de aperto central na cor preta. Diferenciais: Design exclusivo, proporcionando mais firmeza e segurança no encaixe. Absorção máxima de impacto, mantendo a flexibilidade ideal. Pode ser ajustada com facilidade para o encaixe perfeito na sua...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-de-aperto-central-custom.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-485",
+      "slug": "eba-borracha-haste-custom-wheel-house",
+      "name": "Borracha Haste Custom Wheel House",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-C8FF",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "BORRACHA DA HASTE CUSTOM ALTA QUALIDADE! ÓCULOS NÃO ESTÁ INCLUSO As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-haste-custom-wheel-house.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-489",
+      "slug": "eba-borracha-haste-custom-pit-boss-ii",
+      "name": "Borracha Haste Custom Pit Boss II",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-AE89",
+      "price": 150.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "BORRACHA DA HASTE CUSTOM ALTA QUALIDADE! ÓCULOS NÃO ESTÁ INCLUSO As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-haste-custom-pit-boss-ii.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-493",
+      "slug": "eba-borracha-haste-custom-plazma",
+      "name": "Borracha Haste Custom Plazma",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-C42B",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "BORRACHA DA HASTE CUSTOM ALTA QUALIDADE! ÓCULOS NÃO ESTÁ INCLUSO As borrachas Douglas Xports são feitas com um material altamente resistente e possui cores idênticas às borrachas da marca. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as borrachas são originais da marca Douglas Xports, não vendemos réplicas; Embalamos corretamente as lentes com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material...",
+      "features": [
+        "Material Antideslizante",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-borracha-haste-custom-plazma.jpg",
+      "badge": "Borrachas",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-593",
+      "slug": "eba-parafuso-grande-t6",
+      "name": "Parafuso Grande T6",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-8DEA",
+      "price": 15.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 1,
+      "description": "SOMENTE PARA ÓCULOS ORIGINAIS! Os parafusos Eba pequeno, médio e grande, são produzidos em aço inoxidável, que são materiais resistentes e duráveis com perfeito encaixe nos óculos originais. Romeo 1 serve nas lentes; Romeo 2.0 serve nas hastes. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Aço Inox Marca: Douglas Xports Garantia...",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Prata",
+          "hex": "#94a3b8"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-parafuso-grande-t6.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.9,
+      "reviewsCount": 3
+    },
+    {
+      "id": "eba-577",
+      "slug": "eba-chave-holeshot-small-allen",
+      "name": "Chave Holeshot Small Allen",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-4AB4",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "Chave Minute Machine Allen NÃO ACOMPANHA RELÓGIO, NEM PARAFUSO! Faça agora mesmo a remoção ou troca dos parafusos do relógio minute machine com a chave allen correta. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Metal Marca: Douglas Xports; Garantia: 90 dias;",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-chave-holeshot-small-allen.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-575",
+      "slug": "eba-microbag-custom",
+      "name": "Microbag Custom",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PROTEGER",
+      "sku": "EBA-PROTEGER-F628",
+      "price": 25.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "A Microbag Custom é uma bolsa multifuncional desenvolvida para armazenar e proteger seus óculos com praticidade e estilo. Compatível com a maioria dos modelos de óculos, ela é confeccionada em microfibra ultra macia, ideal para evitar riscos e manter as lentes sempre limpas. Disponível em diversas versões personalizadas, a Microbag Custom conta com estampas exclusivas, sendo perfeita para quem busca unir proteção e personalidade no dia a dia. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Todas as microbag custom são...",
+      "features": [
+        "Microfibra Antirrisco",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preta",
+          "hex": "#111827"
+        },
+        {
+          "name": "Livestrong",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Infinite Hero",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Elite",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Frogskins Verde",
+          "hex": "#15803d"
+        },
+        {
+          "name": "Colorida",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-microbag-custom.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-697",
+      "slug": "eba-limpa-lentes-25-ml",
+      "name": "Limpa Lentes 25 ML",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-2F8C",
+      "price": 7.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "O Limpa Lentes é a solução perfeita para manter suas lentes sempre limpas, sem manchas e com máxima transparência. Sua fórmula exclusiva remove com facilidade poeira, marcas de dedo, gordura e impurezas, sem agredir o tratamento das lentes, sejam elas de óculos de sol, óculos de grau ou viseiras. Compacto e eficiente, é ideal para levar no bolso, mochila ou nécessaire e garantir aquela visão cristalina em qualquer situação. - Características: Limpa sem agredir as lentes Remove poeira, gordura e marcas de dedo Não deixa resíduos ou manchas Ideal para óculos de sol, grau e viseiras Frasco prático de 25ml Mantenha a visão nítida e...",
+      "features": [
+        "Fórmula Segura p/ Lentes",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-limpa-lentes-25-ml.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-665",
+      "slug": "eba-pino-central-custom-juliet-double-x-romeo-2-penny-e-mars",
+      "name": "Pino Central CUSTOM Juliet, Double X, Romeo 2, Penny e Mars",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": null,
+      "sku": "EBA-EBAPINO-1870",
+      "price": 10.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "SOMENTE PARA ÓCULOS ORIGINAIS, ÓCULOS NÃO INCLUSO. Anúncio de 1 unidade Pino Central Custom Juliet, Double X, Romeo 2.0, Penny e Mars O pino central Douglas Xports é fabricado com um material altamente resistente, garantindo durabilidade e qualidade. Compatível com os seguintes modelos originais: Juliet Double X Romeo 2.0 Mars Penny Atenção: Verifique a cor do seu óculos antes de comprar para evitar erros. Cromado Xmetal Carbon",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Cromado",
+          "hex": "#94a3b8"
+        },
+        {
+          "name": "Xmetal",
+          "hex": "#1f2937"
+        },
+        {
+          "name": "Carbon",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-pino-central-custom-juliet-double-x-romeo-2-penny-e-mars.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-659",
+      "slug": "eba-mola-custom-penny",
+      "name": "Mola Custom Penny",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-9BA3",
+      "price": 50.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "Mola Custom para Penny Original Perdeu a mola do seu óculos Penny? Compre agora mesmo. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Metal; Marca: Douglas Xports; Garantia: 90 dias;",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-mola-custom-penny.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-603",
+      "slug": "eba-parafuso-lente-romeo-2-0-custom",
+      "name": "Parafuso Lente Romeo 2.0 Custom",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-2D8C",
+      "price": 30.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "SOMENTE PARA ÓCULOS ORIGINAIS! O parafuso Lente Óculos Romeo 2.0 Douglas Xports é fabricado com um material altamente resistente, garantindo durabilidade e qualidade. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Aço Inox Marca: Douglas Xports Garantia: 90 dias",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Prata",
+          "hex": "#94a3b8"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-parafuso-lente-romeo-2-0-custom.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-601",
+      "slug": "eba-parafuso-medio-haste-penny-haste-e-lente-half-x-t6",
+      "name": "Parafuso Médio Haste Penny / Haste e Lente Half X - T6",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PROXIMA",
+      "sku": "EBA-PROXIMA-14FF",
+      "price": 25.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "SOMENTE PARA ÓCULOS ORIGINAIS! Os parafusos Eba, são produzidos em aço inoxidável, que são materiais resistentes e duráveis com perfeito encaixe nos óculos originais. Half X serve nas hastes e lentes; Penny serve nas hastes; - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Aço Inox Marca: Douglas Xports Garantia: 90 dias",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Prata",
+          "hex": "#94a3b8"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-parafuso-medio-haste-penny-haste-e-lente-half-x-t6.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-661",
+      "slug": "eba-mola-half-x-madman-badman-custom",
+      "name": "Mola Half X / Madman / Badman Custom",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-3303",
+      "price": 100.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "Mola Half X / Madman / Badman Custom 1 UNIDADE / NÃO ACOMPANHA ÓCULOS Mola fixação das hastes para os modelos Half X / Madman / Badman Custom - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Aço Marca: Importada; Garantia: 90 dias;",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Prata",
+          "hex": "#94a3b8"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-mola-half-x-madman-badman-custom.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-667",
+      "slug": "eba-c-ring-mars-custom",
+      "name": "C Ring Mars Custom",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTO",
+      "sku": "EBA-PRODUTO-6899",
+      "price": 30.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "C Ring Mars Custom Argolas de Fixação (C-Rings) compatíveis com óculos Mars, ideais para realizar a troca ou reposição das lentes com segurança. O que você recebe: 1 unidade de argolas de fixação (C-Rings) Importante: Para uso exclusivo na substituição de lentes do modelo Mars. Produto compatível apenas com óculos originais. Tire todas as suas dúvidas no campo de perguntas antes de comprar. O cliente contará com suporte completo antes, durante e após a compra. Os produtos são embalados corretamente com material resistente para evitar danos durante o transporte. Após a confirmação do pagamento, os produtos a pronta entrega serão...",
+      "features": [
+        "Peça de Reposição",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Cromada",
+          "hex": "#94a3b8"
+        },
+        {
+          "name": "Xmetal",
+          "hex": "#1f2937"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-c-ring-mars-custom.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-579",
+      "slug": "eba-chave-t6-profissional",
+      "name": "Chave T6 Profissional",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-D344",
+      "price": 40.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "NÃO ACOMPANHA ÓCULOS, NEM PARAFUSO! Faça agora mesmo a troca dos parafusos da lente do seu óculos original. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Metal com cabo de plástico Marca: Importada; Garantia: 90 dias; Atenção: as cores são sortidas e enviadas de forma aleatória. Não é possível escolher a cor no momento da compra.",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        },
+        {
+          "name": "Vermelho",
+          "hex": "#dc2626"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-chave-t6-profissional.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-581",
+      "slug": "eba-chave-t6-comum",
+      "name": "Chave T6 Comum",
+      "brand": "Oakley",
+      "category": "Acessórios",
+      "model": "PRODUTOS",
+      "sku": "EBA-PRODUTOS-EE03",
+      "price": 5.0,
+      "comparePrice": null,
+      "stock": 14,
+      "active": 1,
+      "featured": 0,
+      "description": "CHAVE T6 COMUM NÃO ACOMPANHA ÓCULOS, NEM PARAFUSO! Faça agora mesmo a troca dos parafusos da lente do seu óculos original. - INFORMAÇÕES IMPORTANTES Tire todas as dúvidas no campo de perguntas antes de comprar; O cliente terá todo o suporte necessário antes, durante e após a compra; Embalamos corretamente com material altamente resistente para não haver danos; Após a confirmação do pagamento, os produtos a pronta entrega serão enviados em até 24 horas úteis; Material: Metal com cabo de plástico Marca: Importada; Garantia: 90 dias;",
+      "features": [
+        "Aço Inox de Precisão",
+        "Compatível Linha Oakley",
+        "Alta Durabilidade",
+        "Suporte Oficina Douglas Xports"
+      ],
+      "colors": [
+        {
+          "name": "Preto",
+          "hex": "#111827"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-chave-t6-comum.jpg",
+      "badge": "Oficina X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-469",
+      "slug": "eba-lentes-para-romeo-1-hidrofobica",
+      "name": "Lentes para Romeo 1 Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO4064",
+      "sku": "EBA-OO4064-021D",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 1,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 04-100 | 04-101 | 04-102 | OO4064-01 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER CORES REAIS! Lentes Douglas Xports – Proteção...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Gold",
+          "hex": "#ca8a04"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-romeo-1-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.9,
+      "reviewsCount": 3
+    },
+    {
+      "id": "eba-467",
+      "slug": "eba-lentes-para-penny-hidrofobica",
+      "name": "Lentes para Penny Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PROCURE",
+      "sku": "EBA-PROCURE-1A70",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 04-130 | 04-131 | 04-132 | 04-133 | 04-134 | 04-135 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER CORES REAIS! Lentes Douglas Xports...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-penny-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-465",
+      "slug": "eba-lentes-para-mars-hidrofobica",
+      "name": "Lentes para Mars Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO6015",
+      "sku": "EBA-OO6015-E020",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 04-103 | 04-104 | 04-105 | 04-106 | 04-107 | 04-108 | 04-109 | OO6015-0144 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER CORES...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-mars-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-471",
+      "slug": "eba-lentes-para-double-x-hidrofobica",
+      "name": "Lentes para Double X Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PROCURE",
+      "sku": "EBA-PROCURE-6542",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 04-325 | 04-326 | 04-327 | 04-328 | 04-329 | 04-330 | 04-331 | 04-332 | 04-333 | 04-334 | 04-335 | 04-336 | 04-337 | 04-338 | 04-339 | 04-340 | 04-341 | 04-342 | 04-343 | 04-344 | 04-345 | 04-346 | 04-347 | 04-348 | 04-349 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-double-x-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-327",
+      "slug": "eba-lentes-para-badman-hidrofobica",
+      "name": "Lentes para Badman Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO6020",
+      "sku": "EBA-OO6020-B36F",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: OO6020-01 | OO6020-07 | OO6020-06 | OO6020-03 | OO6020-02 | OO6020-04 | OO6020-05 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-badman-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-325",
+      "slug": "eba-lentes-para-madman-hidrofobica",
+      "name": "Lentes para Madman Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO6019",
+      "sku": "EBA-OO6019-4549",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: OO6019-06 | OO6019-05 | OO6019-04 | OO6019-02 | OO6019-07 | OO6019-03 | OO6019-01 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Gold",
+          "hex": "#ca8a04"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-madman-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-475",
+      "slug": "eba-lentes-para-juliet-hidrofobica",
+      "name": "Lentes para Juliet Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO4064",
+      "sku": "EBA-OO4064-8459",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 04-110 | 04-111 | 04-112 | 04-113 | 04-114 | 04-115 | 04-116 | 04-117 | 04-118 | 04-119 | 04-123 | 04-124 | 04-126 | 04-128 | 04-129 | 04-146 | 04-147 | 04-148 | 04-149 | 04-150 | 04-151 | 04-152 | 04-153 | 04-158 | 04-159 | 12-614 | 12-623 | 12-624 | 12-628 | 12-633 | 12-636 | 12-643 | 12-673 | 12-676 | 12-684 | 12-726 | 12-835 | 22-350 | 24-088 | 24-125 | 24-126 | 24-293 |...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-juliet-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-193",
+      "slug": "eba-lentes-para-holbrook-r-hidrofobica",
+      "name": "Lentes para Holbrook R Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO9377",
+      "sku": "EBA-OO9377-9328",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: OO9377-0355 | OO9377-1155 | OO9377-0555 | OO9377-0155 | OO9377-0255 | OO9377-0955 | OO9377-1355 | OO9377-0655 | OO9377-1455 | OO9377-0755 | OO9377-0455 | OO9377-0855 | OO9377-1255 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-holbrook-r-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-101",
+      "slug": "eba-lentes-para-thump-2-0-hidrofobica",
+      "name": "Lentes para Thump 2.0 Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PROCURE",
+      "sku": "EBA-PROCURE-AC11",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 05-163 | 05-164 | 05-165 | 05-183 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER CORES REAIS! Lentes Douglas Xports – Proteção...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-thump-2-0-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-103",
+      "slug": "eba-lentes-para-split-thump-hidrofobica",
+      "name": "Lentes para Split Thump Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PROCURE",
+      "sku": "EBA-PROCURE-78B5",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 001-0020 | 001-0021 | 001-0022 | 001-0023 | 001-0024 | 001-0025 | 001-0026 | 001-0028 | 001-0029 | 24-143 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-split-thump-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-105",
+      "slug": "eba-lentes-para-frogskins-new-hidrofobica",
+      "name": "Lentes para Frogskins New Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "PROCURE",
+      "sku": "EBA-PROCURE-7171",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: 03-105 | 03-101 | 03-109 | 03-107 | 03-102 | 03-103 | 03-104 | 03-106 | 03-100 | 03-108 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Purple Infinite",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Black",
+          "hex": "#111827"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-frogskins-new-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    },
+    {
+      "id": "eba-107",
+      "slug": "eba-lentes-para-coinflip-hidrofobica",
+      "name": "Lentes para Coinflip Hidrofóbica",
+      "brand": "Oakley",
+      "category": "Lentes",
+      "model": "OO4144",
+      "sku": "EBA-OO4144-2598",
+      "price": 120.0,
+      "comparePrice": null,
+      "stock": 10,
+      "active": 1,
+      "featured": 0,
+      "description": "Verifique se este é o modelo exato do seu óculos Para identificar o modelo dos seus óculos de sol original, procure o nome ou código (SKU) na parte interna das hastes. O código também pode ser encontrado na caixa que acompanha o produto. SKUs disponíveis: OO4144-0353 | OO4144-0153 | OO4144-0253 | OO4144-0453 | OO4144-0553 | OO4144-0653 QUERO CONSULTAR! Cores reais das lentes Você será redirecionado para uma página exclusiva, onde poderá conferir fotos reais das lentes e comparar as variações de cores com mais precisão. Cada opção conta com descrição detalhada para te ajudar a escolher sua nova lente com total confiança. VER...",
+      "features": [
+        "Proteção 100% UV400",
+        "Alta Nitidez Óptica",
+        "Tratamento Antirrisco",
+        "Encaixe Sob Medida Oakley"
+      ],
+      "colors": [
+        {
+          "name": "24K Premium",
+          "hex": "#ca8a04"
+        },
+        {
+          "name": "Clear",
+          "hex": "#cbd5e1"
+        },
+        {
+          "name": "Dark Ruby",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#10b981"
+        },
+        {
+          "name": "Fire",
+          "hex": "#ea580c"
+        },
+        {
+          "name": "Gold",
+          "hex": "#ca8a04"
+        }
+      ],
+      "imageUrl": "/images/catalogo/eba-lentes-para-coinflip-hidrofobica.jpg",
+      "badge": "X-Metal",
+      "rating": 4.8,
+      "reviewsCount": 2
+    }
+  ]
+}

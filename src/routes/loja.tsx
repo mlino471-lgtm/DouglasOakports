@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ProductCard } from "@/components/ProductCard";
 import { listProductsFn } from "@/lib/api/catalog.functions";
@@ -60,6 +60,15 @@ function LojaPage() {
   const { products } = Route.useLoaderData() as { products: Product[] };
   const navigate = useNavigate({ from: "/loja" });
   const [searchInput, setSearchInput] = useState(q);
+  const PAGE_SIZE = 24;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [categoria, marca, q, ordenar]);
+
+  const visibleProducts = products.slice(0, visibleCount);
+  const hasMore = visibleCount < products.length;
 
   const categorias = ["Todos", "Óculos", "Lentes", "Acessórios"] as const;
   const marcas = ["Todas", "Oakley", "Ray-Ban", "Prada", "Carrera"] as const;
@@ -202,8 +211,9 @@ function LojaPage() {
 
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span>
+              Exibindo <strong className="text-foreground">{visibleProducts.length}</strong> de{" "}
               <strong className="text-foreground">{products.length}</strong>{" "}
-              {products.length === 1 ? "produto encontrado" : "produtos encontrados"}
+              {products.length === 1 ? "produto" : "produtos"}
             </span>
             {hasFilters && (
               <button
@@ -233,11 +243,32 @@ function LojaPage() {
           </button>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleProducts.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+
+          {hasMore && (
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="rounded-full bg-gradient-ignition px-7 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:opacity-95"
+              >
+                Mostrar mais produtos (+{Math.min(PAGE_SIZE, products.length - visibleCount)})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(products.length)}
+                className="rounded-full border border-border bg-card px-6 py-3 text-xs font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
+              >
+                Ver todos ({products.length})
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
