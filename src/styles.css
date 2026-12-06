@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — Douglas Oakports
+ * Design system — Douglas Xports
  * Dark performance aesthetic inspired by Oakley. Black/charcoal base with
  * vivid orange ignition accent. All color values in oklch.
  */
@@ -50,7 +50,7 @@
   --card-foreground: oklch(0.98 0.005 80);
   --popover: oklch(0.21 0.008 20);
   --popover-foreground: oklch(0.98 0.005 80);
-  /* Douglas X-Ports red */
+  /* Douglas Xports red */
   --primary: oklch(0.58 0.22 25);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.28 0.01 20);

@@ -33,7 +33,7 @@ function NotFoundComponent() {
           Página não encontrada
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          O endereço que você acessou não existe ou foi movido. Volte para o catálogo da Douglas Oakports.
+          O endereço que você acessou não existe ou foi movido. Volte para o catálogo da Douglas Xports.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link
@@ -138,15 +138,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Douglas Oakports | Óculos Oakley, Ray-Ban e Manutenção em Ribeirão Preto" },
+      { title: "Douglas Xports | Óculos Oakley, Ray-Ban e Manutenção em Ribeirão Preto" },
       {
         name: "description",
         content:
           "Loja e oficina especializada em óculos Oakley, Ray-Ban e lentes originais em Ribeirão Preto – SP. Manutenção completa: lentes, borrachas, parafusos, pintura e solda.",
       },
-      { name: "author", content: "Douglas Oakports" },
-      { property: "og:site_name", content: "Douglas Oakports" },
-      { property: "og:title", content: "Douglas Oakports | Óculos, Lentes e Manutenção" },
+      { name: "author", content: "Douglas Xports" },
+      { property: "og:site_name", content: "Douglas Xports" },
+      { property: "og:title", content: "Douglas Xports | Óculos, Lentes e Manutenção" },
       {
         property: "og:description",
         content:
@@ -155,7 +155,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Douglas Oakports | Óculos Oakley e Ray-Ban" },
+      { name: "twitter:title", content: "Douglas Xports | Óculos Oakley e Ray-Ban" },
       {
         name: "twitter:description",
         content:

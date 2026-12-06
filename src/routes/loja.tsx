@@ -32,13 +32,13 @@ export const Route = createFileRoute("/loja")({
   },
   head: () => ({
     meta: [
-      { title: "Loja | Óculos Oakley, Ray-Ban e Lentes — Douglas Oakports" },
+      { title: "Loja | Óculos Oakley, Ray-Ban e Lentes — Douglas Xports" },
       {
         name: "description",
         content:
           "Catálogo completo de óculos Oakley, Ray-Ban, Prada, Carrera, lentes de reposição originais e acessórios em Ribeirão Preto – SP.",
       },
-      { property: "og:title", content: "Loja Douglas Oakports — Óculos e Lentes" },
+      { property: "og:title", content: "Loja Douglas Xports — Óculos e Lentes" },
       {
         property: "og:description",
         content: "Óculos, lentes e acessórios originais em Ribeirão Preto – SP.",

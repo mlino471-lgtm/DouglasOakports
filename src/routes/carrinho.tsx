@@ -32,7 +32,7 @@ import type {
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
     meta: [
-      { title: "Carrinho & Checkout Completo | Douglas Oakports" },
+      { title: "Carrinho & Checkout Completo | Douglas Xports" },
       { name: "description", content: "Calcule frete exato dos Correios, pague por PIX ou cartão em 12x e acompanhe seu pedido." },
       { name: "robots", content: "noindex" },
     ],
@@ -370,7 +370,7 @@ function CartPage() {
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold">{order.code}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Obrigado por comprar na Douglas Oakports,{" "}
+            Obrigado por comprar na Douglas Xports,{" "}
             <strong className="text-foreground">{order.customerName}</strong>!
           </p>
 

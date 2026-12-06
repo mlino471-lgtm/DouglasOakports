@@ -16,13 +16,13 @@ export const Route = createFileRoute("/manutencao")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Manutenção de Óculos Oakley e Outras Marcas | Douglas Oakports — Ribeirão Preto" },
+      { title: "Manutenção de Óculos Oakley e Outras Marcas | Douglas Xports — Ribeirão Preto" },
       {
         name: "description",
         content:
           "Oficina especializada em Ribeirão Preto – SP: troca de lentes, borrachas Unobtainium, parafusos, reforma de pintura, soldas X-Metal e limpeza ultrassônica.",
       },
-      { property: "og:title", content: "Manutenção de Óculos — Douglas Oakports" },
+      { property: "og:title", content: "Manutenção de Óculos — Douglas Xports" },
       { property: "og:url", content: `${SITE_URL}/manutencao` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/manutencao` }],
@@ -145,7 +145,7 @@ function ManutencaoPage() {
           <div className="overflow-hidden rounded-3xl border border-border metal-plate p-3 shadow-glow">
             <img
               src="/images/workshop-repair.jpg"
-              alt="Bancada de precisão da oficina Douglas Oakports em Ribeirão Preto"
+              alt="Bancada de precisão da oficina Douglas Xports em Ribeirão Preto"
               className="aspect-[4/3] w-full rounded-2xl object-cover"
             />
             <div className="flex items-center justify-between px-3 pt-3 text-xs text-muted-foreground">

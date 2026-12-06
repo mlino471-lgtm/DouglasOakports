@@ -9,13 +9,13 @@ import type { Product } from "@/lib/types";
 export const Route = createFileRoute("/identificar-modelo")({
   head: () => ({
     meta: [
-      { title: "Como Identificar o Modelo do seu Oakley ou Ray-Ban | Douglas Oakports" },
+      { title: "Como Identificar o Modelo do seu Oakley ou Ray-Ban | Douglas Xports" },
       {
         name: "description",
         content:
           "Buscador de código OOxxxx e RBxxxx + guia visual passo a passo para identificar seu óculos e encontrar as lentes compatíveis em Ribeirão Preto.",
       },
-      { property: "og:title", content: "Identificar modelo Oakley e Ray-Ban — Douglas Oakports" },
+      { property: "og:title", content: "Identificar modelo Oakley e Ray-Ban — Douglas Xports" },
       { property: "og:url", content: `${SITE_URL}/identificar-modelo` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/identificar-modelo` }],

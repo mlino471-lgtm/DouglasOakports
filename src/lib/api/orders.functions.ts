@@ -277,7 +277,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
     let resolvedState = data.state || "SP";
     let estimatedDate = addBrazilianBusinessDays(0).isoDate;
     let estimatedDays = 0;
-    let shippingProvider = "Balcão Douglas Oakports RP";
+    let shippingProvider = "Balcão Douglas Xports RP";
 
     if (data.deliveryType !== "retirada_rp" && data.cep) {
       const shipInfo = await calculateCorreiosShipping({
@@ -454,7 +454,7 @@ export const createOrderFn = createServerFn({ method: "POST" })
 
     const pixCopyPaste =
       data.paymentMethod === "pix"
-        ? `00020126580014BR.GOV.BCB.PIX0130contato@douglasoakports.com.br5204000053039865406${total.toFixed(2)}5802BR5916DOUGLAS OAKPORTS6014RIBEIRAO PRETO62180514${order.code}6304A1B2`
+        ? `00020126580014BR.GOV.BCB.PIX0130contato@douglasxports.com.br5204000053039865406${total.toFixed(2)}5802BR5914DOUGLAS XPORTS6014RIBEIRAO PRETO62180514${order.code}6304A1B2`
         : null;
 
     let emailSent: { id: string; subject: string; toEmail: string } | null = null;

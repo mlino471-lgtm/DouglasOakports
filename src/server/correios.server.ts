@@ -476,7 +476,7 @@ export async function calculateCorreiosShipping(params: {
       price: 0,
       region: "Ribeirão Preto – SP",
       localRp: true,
-      provider: "Balcão Douglas Oakports RP",
+      provider: "Balcão Douglas Xports RP",
       weightGrams: specs.weightGrams,
       dimensions: specs.dimensions,
     });
@@ -593,7 +593,7 @@ export function buildInitialTrackingEvents(params: {
   if (params.paymentStatus === "aprovado") {
     events.push({
       date: now,
-      location: "Douglas Oakports — Centro RP",
+      location: "Douglas Xports — Centro RP",
       status: "Pagamento aprovado",
       detail: "Pedido liberado para separação e conferência óptica.",
     });
@@ -614,7 +614,7 @@ export function appendCorreiosTrackingEvent(
   const map: Record<string, TrackingEvent> = {
     confirmado: {
       date: now,
-      location: "Douglas Oakports — Ribeirão Preto/SP",
+      location: "Douglas Xports — Ribeirão Preto/SP",
       status: "Pagamento confirmado",
       detail: "Pedido validado e encaminhado para separação de estoque.",
     },
@@ -640,7 +640,7 @@ export function appendCorreiosTrackingEvent(
     },
     cancelado: {
       date: now,
-      location: "Douglas Oakports — Ribeirão Preto/SP",
+      location: "Douglas Xports — Ribeirão Preto/SP",
       status: "Pedido cancelado",
       detail: "Pedido cancelado no sistema.",
     },

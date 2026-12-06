@@ -44,7 +44,7 @@ export const Route = createFileRoute("/conta")({
   },
   head: () => ({
     meta: [
-      { title: "Portal do Cliente | Douglas Oakports" },
+      { title: "Portal do Cliente | Douglas Xports" },
       {
         name: "description",
         content:
@@ -221,7 +221,7 @@ function ContaPage() {
         <div className="rounded-3xl border border-border metal-plate p-7 md:p-9">
           <p className="text-xs uppercase tracking-widest text-primary">Portal do Cliente</p>
           <h1 className="mt-1 font-display text-3xl font-bold">
-            {mode === "login" ? "Entrar na sua conta" : "Cadastrar-se na Douglas Oakports"}
+            {mode === "login" ? "Entrar na sua conta" : "Cadastrar-se na Douglas Xports"}
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
             Acompanhe pedidos dos Correios, ordens da oficina e receba promoções exclusivas.

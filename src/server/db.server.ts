@@ -821,7 +821,7 @@ function seedIfEmpty(db: DatabaseSync) {
     insUser.run(
       "usr-admin-douglas",
       "Douglas Silva (Admin)",
-      "admin@douglasoakports.com.br",
+      "admin@douglasxports.com.br",
       "(16) 99386-2154",
       hashPassword("Douglas@2026"),
       "admin",
@@ -1090,7 +1090,7 @@ function seedIfEmpty(db: DatabaseSync) {
       "Thiago Rezende",
       "São Paulo – SP",
       5,
-      "Difícil achar Juliet revisada e com garantia real. A Douglas Oakports é referência!",
+      "Difícil achar Juliet revisada e com garantia real. A Douglas Xports é referência!",
     );
     insRev.run(
       "rev-6",
@@ -1177,7 +1177,7 @@ function seedIfEmpty(db: DatabaseSync) {
     smtp_port: "587",
     smtp_user: "",
     smtp_pass: "",
-    smtp_from: "Douglas Oakports <contato@douglasoakports.com.br>",
+    smtp_from: "Douglas Xports <contato@douglasxports.com.br>",
   };
   const insSetting = db.prepare(`
     INSERT OR IGNORE INTO store_settings (key, value) VALUES (?, ?)
@@ -1274,7 +1274,7 @@ function seedIfEmpty(db: DatabaseSync) {
       },
       {
         date: "2026-12-04 17:15",
-        location: "Oficina Douglas Oakports — Centro RP",
+        location: "Oficina Douglas Xports — Centro RP",
         status: "Em separação na bancada",
         detail: "Lentes separadas para instalação na retirada.",
       },

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/produto/$slug")({
     return data as { product: Product; reviews: Review[]; related: Product[] };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return { meta: [{ title: "Produto | Douglas Oakports" }] };
+    if (!loaderData) return { meta: [{ title: "Produto | Douglas Xports" }] };
     const p = loaderData.product;
     const url = `${SITE_URL}/produto/${params.slug}`;
     const priceTxt = formatBRL(p.price);
@@ -48,12 +48,12 @@ export const Route = createFileRoute("/produto/$slug")({
             : "https://schema.org/OutOfStock",
         itemCondition: "https://schema.org/NewCondition",
         areaServed: "BR",
-        seller: { "@type": "Organization", name: "Douglas Oakports" },
+        seller: { "@type": "Organization", name: "Douglas Xports" },
       },
     };
     return {
       meta: [
-        { title: `${p.name}${p.model ? ` ${p.model}` : ""} — ${p.brand} | Douglas Oakports` },
+        { title: `${p.name}${p.model ? ` ${p.model}` : ""} — ${p.brand} | Douglas Xports` },
         { name: "description", content: description },
         { property: "og:title", content: `${p.name} — ${p.brand}` },
         { property: "og:description", content: description },

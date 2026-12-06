@@ -27,7 +27,7 @@ export const Route = createFileRoute("/rastrear")({
   },
   head: () => ({
     meta: [
-      { title: "Rastrear Pedido Correios ou OS | Douglas Oakports" },
+      { title: "Rastrear Pedido Correios ou OS | Douglas Xports" },
       {
         name: "description",
         content:

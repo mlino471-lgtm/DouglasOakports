@@ -217,19 +217,6 @@ export function SiteHeader() {
               </svg>
             </Link>
 
-            {user?.role === "admin" && (
-              <Link
-                to="/admin"
-                title="Painel Administrativo"
-                aria-label="Painel Administrativo"
-                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:flex"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </Link>
-            )}
-
             <Link
               to="/conta"
               title={user ? `Minha Conta (${user.name})` : "Minha Conta"}
@@ -420,7 +407,7 @@ export function SiteHeader() {
 
               <div>
                 <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
-                  Conta &amp; Gestão
+                  Minha Conta
                 </p>
                 <div className="space-y-1">
                   <Link
@@ -432,14 +419,6 @@ export function SiteHeader() {
                     <span>
                       {user ? `Minha Conta (${user.name.split(" ")[0]})` : "Minha Conta"}
                     </span>
-                  </Link>
-                  <Link
-                    to="/admin"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
-                  >
-                    <span>🛡️</span>
-                    <span>Painel Administrativo</span>
                   </Link>
                 </div>
               </div>

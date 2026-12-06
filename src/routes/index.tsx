@@ -19,20 +19,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Douglas Oakports | Óculos Oakley, Ray-Ban e Manutenção em Ribeirão Preto – SP" },
+      { title: "Douglas Xports | Óculos Oakley, Ray-Ban e Manutenção em Ribeirão Preto – SP" },
       {
         name: "description",
         content:
           "Ótica e oficina especializada em Ribeirão Preto – SP: óculos Oakley, Ray-Ban, Prada, Carrera, lentes de reposição originais e manutenção completa.",
       },
-      { property: "og:title", content: "Douglas Oakports | Óculos, Lentes e Manutenção" },
+      { property: "og:title", content: "Douglas Xports | Óculos, Lentes e Manutenção" },
       {
         property: "og:description",
         content:
           "Catálogo Oakley e Ray-Ban + oficina profissional de óculos em Ribeirão Preto – SP.",
       },
       { property: "og:url", content: `${SITE_URL}/` },
-      { name: "twitter:title", content: "Douglas Oakports | Óculos Oakley e Ray-Ban" },
+      { name: "twitter:title", content: "Douglas Xports | Óculos Oakley e Ray-Ban" },
       {
         name: "twitter:description",
         content:

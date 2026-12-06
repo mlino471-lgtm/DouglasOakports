@@ -1,5 +1,5 @@
 export const SITE_URL =
-  import.meta.env.VITE_SITE_URL || "https://douglasoakports.com.br";
+  import.meta.env.VITE_SITE_URL || "https://douglasxports.com.br";
 
 export function abs(path: string) {
   if (!path) return SITE_URL;
@@ -13,16 +13,16 @@ export const FREE_SHIPPING_THRESHOLD = 600;
 export const RP_FREE_MOTOBOY_THRESHOLD = 400;
 
 export const BUSINESS = {
-  name: "Douglas Oakports",
-  shortBrand: "Douglas X-Ports",
-  legalName: "Douglas Oakports Ótica & Oficina Especializada",
+  name: "Douglas Xports",
+  shortBrand: "Douglas Xports",
+  legalName: "Douglas Xports Ótica & Oficina Especializada",
   cnpj: "66.488.387/0001-85",
   phone: "+55 16 99386-2154",
   phoneRaw: "5516993862154",
-  email: "contato@douglasoakports.com.br",
-  pixKey: "contato@douglasoakports.com.br",
+  email: "contato@douglasxports.com.br",
+  pixKey: "contato@douglasxports.com.br",
   whatsapp: "https://wa.me/5516993862154",
-  instagram: "https://www.instagram.com/douglasoakports",
+  instagram: "https://www.instagram.com/douglasxports",
   facebook: "https://www.facebook.com/douglasxports/",
   address: {
     street: "Rua Garibaldi, 190, Sala 2 — Centro",

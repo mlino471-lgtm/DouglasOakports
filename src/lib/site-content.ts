@@ -312,7 +312,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         initials: "LS",
         model: "Lente Radar EV Prizm Road",
         rating: 5,
-        text: "Lente original, encaixou perfeito. Recomendo o pessoal da Douglas Oakports demais.",
+        text: "Lente original, encaixou perfeito. Recomendo o pessoal da Douglas Xports demais.",
       },
     ],
   },
@@ -438,6 +438,30 @@ export function mergeSiteContent(partial?: Partial<SiteContent> | null): SiteCon
     business: {
       ...DEFAULT_SITE_CONTENT.business,
       ...(partial.business || {}),
+      name:
+        partial.business?.name &&
+        partial.business.name.trim() !== "" &&
+        partial.business.name !== "Douglas Oakports"
+          ? partial.business.name
+          : DEFAULT_SITE_CONTENT.business.name,
+      email:
+        partial.business?.email &&
+        partial.business.email.trim() !== "" &&
+        partial.business.email !== "contato@douglasoakports.com.br"
+          ? partial.business.email
+          : DEFAULT_SITE_CONTENT.business.email,
+      pixKey:
+        partial.business?.pixKey &&
+        partial.business.pixKey.trim() !== "" &&
+        partial.business.pixKey !== "contato@douglasoakports.com.br"
+          ? partial.business.pixKey
+          : DEFAULT_SITE_CONTENT.business.pixKey,
+      instagram:
+        partial.business?.instagram &&
+        partial.business.instagram.trim() !== "" &&
+        partial.business.instagram !== "https://www.instagram.com/douglasoakports"
+          ? partial.business.instagram
+          : DEFAULT_SITE_CONTENT.business.instagram,
       street:
         partial.business?.street &&
         partial.business.street.trim() !== "" &&

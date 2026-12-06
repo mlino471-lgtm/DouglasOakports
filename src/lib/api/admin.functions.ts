@@ -207,7 +207,7 @@ export const adminUpsertProductFn = createServerFn({ method: "POST" })
     if (data.notifyPromo && product.active) {
       await sendPromoCampaignToAll({
         title: `Oferta: ${product.brand} ${product.name}`,
-        subject: `Novidade em oferta: ${product.brand} ${product.name} na Douglas Oakports!`,
+        subject: `Novidade em oferta: ${product.brand} ${product.name} na Douglas Xports!`,
         headline: `${product.brand} ${product.name} com condição especial`,
         bodyText: `${product.description}\n\nPreço na loja: R$ ${product.price.toFixed(2).replace(".", ",")} (5% OFF no PIX ou até 12x sem juros).`,
         couponCode: "DOUGLAS10",
@@ -468,7 +468,7 @@ export const adminUpsertCouponFn = createServerFn({ method: "POST" })
           : `R$ ${coupon.value.toFixed(2).replace(".", ",")} OFF`;
       const res = await sendPromoCampaignToAll({
         title: `Novo Cupom ${coupon.code} (${discountTxt})`,
-        subject: `Promoção automática Douglas Oakports: ${discountTxt} com o cupom ${coupon.code}!`,
+        subject: `Promoção automática Douglas Xports: ${discountTxt} com o cupom ${coupon.code}!`,
         headline: `Desconto especial de ${discountTxt} liberado!`,
         bodyText: `${coupon.description || "Aproveite condições exclusivas em óculos Oakley, Ray-Ban e lentes originais."}\n\nVálido para pedidos a partir de R$ ${coupon.minOrder.toFixed(2).replace(".", ",")}.`,
         couponCode: coupon.code,
@@ -578,7 +578,7 @@ export const adminGetMarketingDataFn = createServerFn({ method: "GET" }).handler
       smtp_user: rawSettings.smtp_user || "",
       smtp_pass: rawSettings.smtp_pass ? "••••••••" : "",
       smtp_from:
-        rawSettings.smtp_from || "Douglas Oakports <contato@douglasoakports.com.br>",
+        rawSettings.smtp_from || "Douglas Xports <contato@douglasxports.com.br>",
     };
 
     return {
@@ -731,8 +731,8 @@ export const adminTestInfinitePayFn = createServerFn({ method: "POST" }).handler
       id: "test-ip",
       code: `TESTE-IP-${Date.now().toString().slice(-4)}`,
       userId: null,
-      customerName: "Teste InfinitePay Douglas Oakports",
-      customerEmail: "contato@douglasoakports.com.br",
+      customerName: "Teste InfinitePay Douglas Xports",
+      customerEmail: "contato@douglasxports.com.br",
       customerPhone: "16993862154",
       deliveryType: "retirada_rp",
       cep: "14010-170",

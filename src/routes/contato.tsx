@@ -8,13 +8,13 @@ import { BUSINESS, SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato e Loja em Ribeirão Preto | Douglas Oakports" },
+      { title: "Contato e Loja em Ribeirão Preto | Douglas Xports" },
       {
         name: "description",
         content:
-          "Fale com a Douglas Oakports em Ribeirão Preto – SP. Atendimento especializado em óculos Oakley, Ray-Ban, lentes originais e oficina de manutenção.",
+          "Fale com a Douglas Xports em Ribeirão Preto – SP. Atendimento especializado em óculos Oakley, Ray-Ban, lentes originais e oficina de manutenção.",
       },
-      { property: "og:title", content: "Contato — Douglas Oakports" },
+      { property: "og:title", content: "Contato — Douglas Xports" },
       { property: "og:url", content: `${SITE_URL}/contato` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/contato` }],
@@ -75,7 +75,7 @@ function ContatoPage() {
           <ContactCard
             icon="📷"
             title="Instagram"
-            value="@douglasoakports"
+            value="@douglasxports"
             href={BUSINESS.instagram}
           />
           <ContactCard

@@ -59,7 +59,7 @@ import type {
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Painel Administrativo | Douglas Oakports" },
+      { title: "Painel Administrativo | Douglas Xports" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -115,13 +115,13 @@ function AdminPage() {
     smtp_port: "587",
     smtp_user: "",
     smtp_pass: "",
-    smtp_from: "Douglas Oakports <contato@douglasoakports.com.br>",
+    smtp_from: "Douglas Xports <contato@douglasxports.com.br>",
   });
   const [loadingData, setLoadingData] = useState(false);
 
   const [promoForm, setPromoForm] = useState({
     title: "Semana Oakley & Lentes Ribeirão Preto",
-    subject: "Oferta Especial Douglas Oakports — 10% OFF + Frete Expresso!",
+    subject: "Oferta Especial Douglas Xports — 10% OFF + Frete Expresso!",
     headline: "Condição exclusiva para clientes cadastrados",
     bodyText:
       "Garanta seu novo Oakley, Ray-Ban ou renove suas lentes Prizm / Iridium na nossa oficina em Ribeirão Preto com 5% OFF no PIX e 12x sem juros.",
@@ -311,7 +311,7 @@ function AdminPage() {
             Acesso Restrito
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold">
-            Painel Douglas Oakports
+            Painel Douglas Xports
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">
             Entre como administrador para gerenciar produtos, editar a página inicial, criar cupons e acompanhar pedidos.
@@ -351,7 +351,7 @@ function AdminPage() {
             <p className="font-semibold text-foreground">
               Credenciais padrão de demonstração:
             </p>
-            <p className="mt-1 font-mono">admin@douglasoakports.com.br</p>
+            <p className="mt-1 font-mono">admin@douglasxports.com.br</p>
             <p className="font-mono">Douglas@2026</p>
           </div>
         </div>
@@ -448,7 +448,7 @@ function AdminPage() {
                 <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
                   Administração
                 </p>
-                <p className="font-display text-lg font-bold">Douglas Oakports</p>
+                <p className="font-display text-lg font-bold">Douglas Xports</p>
               </div>
               <button
                 type="button"
@@ -543,7 +543,7 @@ function AdminPage() {
                     Administração
                   </p>
                   <p className="mt-0.5 truncate font-display text-lg font-bold">
-                    Douglas Oakports
+                    Douglas Xports
                   </p>
                   <p className="truncate text-[11px] text-muted-foreground">
                     {user.email}
@@ -1264,7 +1264,7 @@ function AdminPage() {
                             infinitepay_handle: e.target.value.replace(/^\$+/, ""),
                           })
                         }
-                        placeholder="Ex: douglasoakports"
+                        placeholder="Ex: douglasxports"
                         className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                       />
                     </label>
@@ -1299,7 +1299,7 @@ function AdminPage() {
                             infinitepay_site_url: e.target.value,
                           })
                         }
-                        placeholder="https://douglasoakports.com.br"
+                        placeholder="https://douglasxports.com.br"
                         className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-xs"
                       />
                     </label>

@@ -24,7 +24,7 @@ function getSmtpConfig() {
   const pass = process.env.SMTP_PASS || getSetting("smtp_pass", "");
   const from =
     process.env.SMTP_FROM ||
-    getSetting("smtp_from", `Douglas Oakports <${BUSINESS.email}>`);
+    getSetting("smtp_from", `Douglas Xports <${BUSINESS.email}>`);
   return { host, port, user, pass, from };
 }
 
@@ -36,7 +36,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;">
     <tr>
       <td style="background:#14161a;padding:24px 28px;border-bottom:4px solid #dc2626;">
-        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ef4444;font-weight:700;">Douglas Oakports · Ribeirão Preto – SP</div>
+        <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ef4444;font-weight:700;">Douglas Xports · Ribeirão Preto – SP</div>
         <h1 style="margin:6px 0 0;font-size:22px;line-height:1.25;color:#ffffff;font-weight:700;">${escapeHtml(title)}</h1>
       </td>
     </tr>
@@ -47,7 +47,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
     </tr>
     <tr>
       <td style="background:#f9fafb;padding:18px 28px;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a;">
-        <strong>Douglas Oakports Ótica &amp; Oficina Especializada</strong><br>
+        <strong>Douglas Xports Ótica &amp; Oficina Especializada</strong><br>
         CNPJ: ${BUSINESS.cnpj} · ${BUSINESS.address.street} · ${BUSINESS.address.city} – ${BUSINESS.address.state}<br>
         WhatsApp: ${BUSINESS.phone} · <a href="${SITE_URL}" style="color:#dc2626;text-decoration:none;">Acessar loja</a>
       </td>
@@ -153,9 +153,9 @@ export async function sendWelcomeEmail(params: {
 }) {
   const coupon = params.couponCode || "DOUGLAS10";
   const firstName = params.toName?.split(" ")[0] || "Cliente";
-  const subject = `Bem-vindo à Douglas Oakports! Seu cupom ${coupon} (10% OFF)`;
+  const subject = `Bem-vindo à Douglas Xports! Seu cupom ${coupon} (10% OFF)`;
   const htmlBody = wrapEmailLayout(
-    "Bem-vindo à Douglas Oakports!",
+    "Bem-vindo à Douglas Xports!",
     `<p>Olá, <strong>${escapeHtml(firstName)}</strong>!</p>
      <p>Seu cadastro foi confirmado com sucesso. Agora você faz parte da nossa lista VIP em Ribeirão Preto – SP e receberá lançamentos Oakley, Ray-Ban e condições exclusivas.</p>
      <div style="margin:20px 0;padding:18px;border-radius:12px;background:#fef2f2;border:1px dashed #dc2626;text-align:center;">
@@ -298,7 +298,7 @@ export async function sendAbandonedCartEmail(cart: AbandonedCart) {
     )
     .join("");
 
-  const subject = `${firstName}, seus óculos ainda estão no carrinho na Douglas Oakports`;
+  const subject = `${firstName}, seus óculos ainda estão no carrinho na Douglas Xports`;
   const htmlBody = wrapEmailLayout(
     "Você deixou itens no seu carrinho",
     `<p>Olá, <strong>${escapeHtml(firstName)}</strong>!</p>
@@ -333,7 +333,7 @@ export function getOptedInRecipients(): Array<{ email: string; name: string | nu
   for (const u of users) {
     if (u.marketing_opt_in === 0) continue;
     const key = u.email.trim().toLowerCase();
-    if (key && key !== "admin@douglasoakports.com.br") {
+    if (key && key !== "admin@douglasxports.com.br") {
       map.set(key, u.name);
     }
   }

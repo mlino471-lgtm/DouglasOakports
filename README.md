@@ -1,6 +1,8 @@
-# Douglas Oakports — Ótica & Oficina Especializada (Ribeirão Preto – SP)
+# Douglas Xports — Ótica & Oficina Especializada (Ribeirão Preto – SP)
 
-Plataforma completa de e-commerce, catálogo técnico, logística integrada Correios, automação de e-mails/marketing e gestão de oficina para a **Douglas Oakports**, loja especializada em óculos **Oakley, Ray-Ban, Prada e Carrera**, lentes de reposição originais e manutenção profissional em **Ribeirão Preto – SP**.
+Plataforma completa de e-commerce, catálogo técnico, logística integrada Correios, automação de e-mails/marketing e gestão de oficina para a **Douglas Xports**, loja especializada em óculos **Oakley, Ray-Ban, Prada e Carrera**, lentes de reposição originais e manutenção profissional em **Ribeirão Preto – SP**.
+
+Site oficial: `https://douglasxports.com.br`
 
 ---
 
@@ -74,7 +76,7 @@ npm start
 
 ## Credenciais de Demonstração
 
-- **Painel Admin (`/admin`):** `admin@douglasoakports.com.br` / `Douglas@2026`
+- **Painel Admin (`/admin`):** `admin@douglasxports.com.br` / `Douglas@2026`
 - **Conta Cliente (`/conta`):** `cliente@exemplo.com` / `Cliente@123`
 - **Cupons pré-cadastrados:** `DOUGLAS10` (10% OFF), `OAKLEY15` (15% OFF acima de R$ 1.500), `RIBEIRAO50` (R$ 50 OFF acima de R$ 350)
 - **Localização:** Rua Garibaldi, 190, Sala 2 — Centro, Ribeirão Preto – SP (`14010-170`) · **CNPJ:** `66.488.387/0001-85` · WhatsApp `+55 16 99386-2154`
