@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { useCart } from "@/lib/cart";
 import { formatBRL } from "@/lib/products";
 import { useTheme } from "@/lib/theme";
+import { useSiteContent } from "@/lib/site-content";
 import type { SessionUser } from "@/lib/types";
 import { getCurrentUserFn } from "@/lib/api/auth.functions";
 
@@ -56,12 +57,22 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const { items, count, subtotal, setQty, remove, drawerOpen, setDrawerOpen } = useCart();
   const { theme, setTheme } = useTheme();
+  const { content } = useSiteContent();
 
   useEffect(() => {
     getCurrentUserFn()
       .then((u) => setUser(u))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   function onSearchSubmit(e: FormEvent) {
     e.preventDefault();
@@ -78,9 +89,23 @@ export function SiteHeader() {
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl transition-colors">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-2.5 md:px-6">
-          <Link to="/" aria-label="Página inicial" className="shrink-0">
-            <Logo />
-          </Link>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              title="Abrir menu lateral"
+              aria-label="Abrir menu lateral"
+              aria-expanded={open}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <Link to="/" aria-label="Página inicial" className="shrink-0">
+              <Logo />
+            </Link>
+          </div>
 
           <nav className="hidden items-center gap-2 lg:flex">
             {NAV.map((item) => {
@@ -238,17 +263,6 @@ export function SiteHeader() {
                 </span>
               )}
             </button>
-
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-label="Abrir menu"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border lg:hidden"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
-              </svg>
-            </button>
           </div>
         </div>
 
@@ -275,101 +289,199 @@ export function SiteHeader() {
             </form>
           </div>
         )}
+      </header>
 
-        {open && (
-          <nav className="border-t border-border bg-background lg:hidden">
-            <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-3">
-              <div className="mb-2 flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      {/* Slide-over Lateral Menu Drawer (Esquerda) */}
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex bg-black/65 backdrop-blur-sm animate-fade-in"
+          onClick={() => setOpen(false)}
+        >
+          <aside
+            aria-label="Menu do painel lateral"
+            className="flex h-full w-[340px] max-w-[88vw] flex-col border-r border-border bg-card shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+              <Link to="/" onClick={() => setOpen(false)} className="shrink-0 scale-90 origin-left">
+                <Logo />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Fechar menu lateral"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:border-primary hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+
+            <nav className="flex-1 space-y-5 overflow-y-auto px-4 py-5">
+              <div>
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+                  Catálogo
+                </p>
+                <div className="space-y-1">
+                  <Link
+                    to="/loja"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🛍️</span>
+                    <span>Todos os produtos</span>
+                  </Link>
+                  <Link
+                    to="/loja"
+                    search={{ categoria: "Óculos", marca: "Oakley" } as never}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🕶️</span>
+                    <span>Óculos Oakley</span>
+                  </Link>
+                  <Link
+                    to="/loja"
+                    search={{ categoria: "Óculos", marca: "Ray-Ban" } as never}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🕶️</span>
+                    <span>Óculos Ray-Ban</span>
+                  </Link>
+                  <Link
+                    to="/loja"
+                    search={{ categoria: "Óculos" } as never}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>✨</span>
+                    <span>Prada &amp; Carrera</span>
+                  </Link>
+                  <Link
+                    to="/loja"
+                    search={{ categoria: "Lentes" } as never}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🔍</span>
+                    <span>Lentes de reposição</span>
+                  </Link>
+                  <Link
+                    to="/loja"
+                    search={{ categoria: "Acessórios" } as never}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🧰</span>
+                    <span>Acessórios &amp; Kits</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div>
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+                  Oficina &amp; Atendimento
+                </p>
+                <div className="space-y-1">
+                  <Link
+                    to="/manutencao"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🔧</span>
+                    <span>Oficina &amp; Manutenção (OS)</span>
+                  </Link>
+                  <Link
+                    to="/identificar-modelo"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🔎</span>
+                    <span>Identificar Modelo por Código</span>
+                  </Link>
+                  <Link
+                    to="/rastrear"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>🚚</span>
+                    <span>Rastrear Pedido / Correios</span>
+                  </Link>
+                  <Link
+                    to="/contato"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>📍</span>
+                    <span>Contato &amp; Localização</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div>
+                <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+                  Conta &amp; Gestão
+                </p>
+                <div className="space-y-1">
+                  <Link
+                    to="/conta"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <span>👤</span>
+                    <span>
+                      {user ? `Minha Conta (${user.name.split(" ")[0]})` : "Minha Conta"}
+                    </span>
+                  </Link>
+                  <Link
+                    to="/admin"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <span>🛡️</span>
+                    <span>Painel Administrativo</span>
+                  </Link>
+                </div>
+              </div>
+            </nav>
+
+            <div className="space-y-3 border-t border-border bg-background/50 p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                   Tema de fundo
                 </span>
-                <div className="flex gap-1">
+                <div className="inline-flex rounded-full border border-border bg-card p-0.5">
                   <button
                     type="button"
                     onClick={() => setTheme("light")}
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
                       theme === "light"
                         ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    ☀ Branco
+                    ☀ Claro
                   </button>
                   <button
                     type="button"
                     onClick={() => setTheme("dark")}
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
                       theme === "dark"
                         ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     🌙 Escuro
                   </button>
                 </div>
               </div>
-
-              {NAV.map((item) =>
-                item.children ? (
-                  <div key={item.label} className="py-1">
-                    <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-widest text-primary">
-                      {item.label}
-                    </p>
-                    {item.children.map((c) => (
-                      <Link
-                        key={c.label}
-                        to={c.to}
-                        search={c.search as never}
-                        onClick={() => setOpen(false)}
-                        className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary"
-                      >
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <Link
-                    key={item.label}
-                    to={item.to!}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-primary"
-                    activeProps={{
-                      className:
-                        "rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-primary",
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                ),
-              )}
-              <Link
-                to="/conta"
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-primary"
-              >
-                {user ? `Minha Conta (${user.name.split(" ")[0]})` : "Minha Conta"}
-              </Link>
-              {MOBILE_EXTRA.map((m) => (
-                <Link
-                  key={m.to}
-                  to={m.to}
-                  onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground hover:bg-muted hover:text-primary"
-                >
-                  {m.label}
-                </Link>
-              ))}
-              <Link
-                to="/admin"
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-primary hover:bg-muted"
-              >
-                Painel Administrativo
-              </Link>
+              <p className="text-[11px] text-muted-foreground">
+                {content.business.street} · {content.business.city} – {content.business.state}
+              </p>
             </div>
-          </nav>
-        )}
-      </header>
+          </aside>
+        </div>
+      )}
 
       {/* Slide-over Cart Drawer */}
       {drawerOpen && (

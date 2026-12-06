@@ -86,6 +86,8 @@ function AdminPage() {
   const [authLoading, setAuthLoading] = useState(false);
 
   const [tab, setTab] = useState<AdminTab>("dashboard");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   const [overview, setOverview] = useState<OverviewData | null>(null);
@@ -357,111 +359,298 @@ function AdminPage() {
     );
   }
 
-  const navItems: Array<{
-    id: AdminTab;
-    icon: string;
-    label: string;
-    badge?: number | string;
+  const navGroups: Array<{
+    group: string;
+    items: Array<{
+      id: AdminTab;
+      icon: string;
+      label: string;
+      badge?: number | string;
+    }>;
   }> = [
-    { id: "dashboard", icon: "📊", label: "Visão Geral" },
-    { id: "produtos", icon: "🕶️", label: "Produtos", badge: products.length },
-    { id: "pagina_inicial", icon: "🎨", label: "Página Inicial" },
-    { id: "cupons", icon: "🏷️", label: "Cupons", badge: coupons.length },
-    { id: "pedidos", icon: "📦", label: "Pedidos", badge: orders.length },
-    { id: "oficina", icon: "🔧", label: "Oficina OS", badge: repairs.length },
     {
-      id: "marketing",
-      icon: "✉️",
-      label: "E-mails & Marketing",
-      badge: emails.length,
+      group: "Loja",
+      items: [
+        { id: "dashboard", icon: "📊", label: "Visão Geral" },
+        { id: "produtos", icon: "🕶️", label: "Produtos", badge: products.length },
+        { id: "pagina_inicial", icon: "🎨", label: "Página Inicial" },
+        { id: "cupons", icon: "🏷️", label: "Cupons", badge: coupons.length },
+      ],
     },
-    { id: "correios", icon: "💳", label: "Pagamentos, Correios & SMTP" },
     {
-      id: "leads",
-      icon: "👥",
-      label: "Leads & Contatos",
-      badge: leads.length + messages.length,
+      group: "Operação",
+      items: [
+        { id: "pedidos", icon: "📦", label: "Pedidos", badge: orders.length },
+        { id: "oficina", icon: "🔧", label: "Oficina OS", badge: repairs.length },
+        {
+          id: "leads",
+          icon: "👥",
+          label: "Leads & Contatos",
+          badge: leads.length + messages.length,
+        },
+      ],
+    },
+    {
+      group: "Integrações",
+      items: [
+        {
+          id: "marketing",
+          icon: "✉️",
+          label: "E-mails & Marketing",
+          badge: emails.length,
+        },
+        { id: "correios", icon: "💳", label: "Pagamentos, Correios & SMTP" },
+      ],
     },
   ];
+  const navItems = navGroups.flatMap((g) => g.items);
 
   const filteredEmails = emails.filter((e) =>
     emailFilter === "todos" ? true : e.type === emailFilter,
   );
 
+  function selectTab(id: AdminTab) {
+    setTab(id);
+    setMobileDrawerOpen(false);
+  }
+
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6 md:py-10">
-      <div className="grid gap-6 lg:grid-cols-[250px_1fr]">
-        {/* Sidebar de Navegação Fácil */}
-        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-20">
-          <div className="border-b border-border pb-3">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
-              Administração da Loja
-            </p>
-            <p className="mt-0.5 font-display text-xl font-bold">Douglas Oakports</p>
-            <p className="truncate text-[11px] text-muted-foreground">{user.email}</p>
-          </div>
+      {/* Mobile Top Bar (< md) */}
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3 md:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileDrawerOpen(true)}
+          className="flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary"
+        >
+          <span>☰</span>
+          <span>Menu do Painel</span>
+        </button>
+        <span className="truncate text-xs font-bold text-foreground">
+          {navItems.find((n) => n.id === tab)?.icon}{" "}
+          {navItems.find((n) => n.id === tab)?.label}
+        </span>
+      </div>
 
-          <nav className="flex flex-wrap gap-1.5 lg:flex-col">
-            {navItems.map((item) => {
-              const active = tab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTab(item.id)}
-                  className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition-colors ${
-                    active
-                      ? "bg-primary text-primary-foreground shadow"
-                      : "text-foreground hover:bg-background"
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span>{item.icon}</span>
-                    <span>{item.label}</span>
-                  </span>
-                  {item.badge !== undefined && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] ${
-                        active
-                          ? "bg-black/25 text-white"
-                          : "bg-background text-muted-foreground"
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="space-y-2 border-t border-border pt-3">
-            <Link
-              to="/"
-              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 py-2 text-xs font-bold uppercase text-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              👁️ Ver Loja Online
-            </Link>
-            <div className="flex gap-2">
+      {/* Mobile Slide-Over Sidebar Drawer */}
+      {mobileDrawerOpen && (
+        <div
+          className="fixed inset-0 z-50 flex bg-black/65 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileDrawerOpen(false)}
+        >
+          <aside
+            aria-label="Menu lateral administrativo"
+            className="flex h-full w-72 max-w-[85vw] flex-col border-r border-border bg-card p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                  Administração
+                </p>
+                <p className="font-display text-lg font-bold">Douglas Oakports</p>
+              </div>
               <button
                 type="button"
-                onClick={refreshAll}
-                disabled={loadingData}
-                className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold hover:border-primary"
+                onClick={() => setMobileDrawerOpen(false)}
+                aria-label="Fechar menu do painel"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-sm"
               >
-                {loadingData ? "..." : "↻ Atualizar"}
+                ✕
               </button>
+            </div>
+
+            <nav className="mt-4 flex-1 space-y-4 overflow-y-auto">
+              {navGroups.map((grp) => (
+                <div key={grp.group}>
+                  <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    {grp.group}
+                  </p>
+                  <div className="space-y-1">
+                    {grp.items.map((item) => {
+                      const active = tab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => selectTab(item.id)}
+                          className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition-colors ${
+                            active
+                              ? "bg-primary text-primary-foreground shadow"
+                              : "text-foreground hover:bg-background"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span>{item.icon}</span>
+                            <span>{item.label}</span>
+                          </span>
+                          {item.badge !== undefined && (
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] ${
+                                active
+                                  ? "bg-black/25 text-white"
+                                  : "bg-background text-muted-foreground"
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </nav>
+
+            <div className="space-y-2 border-t border-border pt-3">
+              <Link
+                to="/"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 py-2 text-xs font-bold uppercase text-primary"
+              >
+                👁️ Ver Loja Online
+              </Link>
               <button
                 type="button"
                 onClick={async () => {
                   await logoutFn();
                   window.location.reload();
                 }}
-                className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold text-muted-foreground hover:text-destructive"
+                className="w-full rounded-full border border-border py-1.5 text-xs font-semibold text-muted-foreground hover:text-destructive"
               >
                 Sair
               </button>
             </div>
+          </aside>
+        </div>
+      )}
+
+      <div
+        className={`grid gap-6 ${
+          sidebarCollapsed
+            ? "md:grid-cols-[76px_1fr]"
+            : "md:grid-cols-[248px_1fr]"
+        }`}
+      >
+        {/* Sidebar Lateral Permanente (Desktop & Tablet >= md) */}
+        <aside className="hidden h-fit max-h-[calc(100vh-6rem)] flex-col justify-between space-y-4 overflow-y-auto rounded-2xl border border-border bg-card p-3 md:sticky md:top-20 md:flex">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+              {!sidebarCollapsed && (
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                    Administração
+                  </p>
+                  <p className="mt-0.5 truncate font-display text-lg font-bold">
+                    Douglas Oakports
+                  </p>
+                  <p className="truncate text-[11px] text-muted-foreground">
+                    {user.email}
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed((c) => !c)}
+                title={
+                  sidebarCollapsed
+                    ? "Expandir menu lateral"
+                    : "Recolher menu lateral"
+                }
+                aria-label={
+                  sidebarCollapsed
+                    ? "Expandir menu lateral"
+                    : "Recolher menu lateral"
+                }
+                className="mx-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-bold text-muted-foreground hover:border-primary hover:text-primary"
+              >
+                {sidebarCollapsed ? "▶" : "◀"}
+              </button>
+            </div>
+
+            <nav className="space-y-4" aria-label="Menu lateral do administrador">
+              {navGroups.map((grp) => (
+                <div key={grp.group}>
+                  {!sidebarCollapsed && (
+                    <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                      {grp.group}
+                    </p>
+                  )}
+                  <div className="space-y-1">
+                    {grp.items.map((item) => {
+                      const active = tab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          title={item.label}
+                          onClick={() => selectTab(item.id)}
+                          className={`flex w-full items-center ${
+                            sidebarCollapsed
+                              ? "justify-center px-2"
+                              : "justify-between px-3"
+                          } gap-2 rounded-xl py-2.5 text-left text-xs font-bold transition-colors ${
+                            active
+                              ? "bg-primary text-primary-foreground shadow"
+                              : "text-foreground hover:bg-background"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="text-sm">{item.icon}</span>
+                            {!sidebarCollapsed && <span>{item.label}</span>}
+                          </span>
+                          {!sidebarCollapsed && item.badge !== undefined && (
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] ${
+                                active
+                                  ? "bg-black/25 text-white"
+                                  : "bg-background text-muted-foreground"
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          <div className="space-y-2 border-t border-border pt-3">
+            <Link
+              to="/"
+              title="Ver Loja Online"
+              className="flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 py-2 text-xs font-bold uppercase text-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              <span>👁️</span>
+              {!sidebarCollapsed && <span>Ver Loja Online</span>}
+            </Link>
+            {!sidebarCollapsed && (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={refreshAll}
+                  disabled={loadingData}
+                  className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold hover:border-primary"
+                >
+                  {loadingData ? "..." : "↻ Atualizar"}
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await logoutFn();
+                    window.location.reload();
+                  }}
+                  className="flex-1 rounded-full border border-border py-1.5 text-[11px] font-semibold text-muted-foreground hover:text-destructive"
+                >
+                  Sair
+                </button>
+              </div>
+            )}
           </div>
         </aside>
 
