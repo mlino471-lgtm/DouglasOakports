@@ -205,11 +205,25 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted-foreground md:flex-row md:px-8">
           <p>© {new Date().getFullYear()} {biz.name}. Todos os direitos reservados. · {biz.city} – {biz.state}</p>
-          <p>
-            Ótica &amp; Oficina Especializada ·{" "}
-            <Link to="/rastrear" className="underline hover:text-primary">
-              Acompanhe seu pedido ou OS
-            </Link>
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>
+              Ótica &amp; Oficina Especializada ·{" "}
+              <Link to="/rastrear" className="underline hover:text-primary">
+                Acompanhe seu pedido ou OS
+              </Link>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Criado por{" "}
+              <a
+                href="https://hightechsolutionsit.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-foreground underline hover:text-primary"
+              >
+                High Tech Solutions
+              </a>
+            </span>
           </p>
         </div>
       </div>
